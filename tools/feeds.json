@@ -4,23 +4,8 @@
   "surface_threshold": 5,
   "feeds": [
     {
-      "name": "FMCSA newsroom",
-      "url": "https://www.fmcsa.dot.gov/newsroom/feed",
-      "source_class": "regulator"
-    },
-    {
-      "name": "CVSA news",
-      "url": "https://www.cvsa.org/feed/",
-      "source_class": "regulator"
-    },
-    {
       "name": "CARB news",
-      "url": "https://ww2.arb.ca.gov/rss/news",
-      "source_class": "regulator"
-    },
-    {
-      "name": "Transport Canada",
-      "url": "https://www.canada.ca/en/transport-canada/news.atom.xml",
+      "url": "https://ww2.arb.ca.gov/rss.xml",
       "source_class": "regulator"
     },
     {
@@ -34,11 +19,6 @@
       "source_class": "industry_data"
     },
     {
-      "name": "Geotab blog",
-      "url": "https://www.geotab.com/blog/feed/",
-      "source_class": "ecosystem"
-    },
-    {
       "name": "ZenduIT blog",
       "url": "https://zenduit.com/feed/",
       "source_class": "company"
@@ -49,18 +29,8 @@
       "source_class": "company"
     },
     {
-      "name": "Samsara blog",
-      "url": "https://www.samsara.com/blog/rss.xml",
-      "source_class": "competitor"
-    },
-    {
       "name": "Motive blog",
       "url": "https://gomotive.com/blog/feed/",
-      "source_class": "competitor"
-    },
-    {
-      "name": "Lytx blog",
-      "url": "https://www.lytx.com/feed",
       "source_class": "competitor"
     },
     {
@@ -69,18 +39,18 @@
       "source_class": "trade_press"
     },
     {
-      "name": "Trucknews.com (Canada)",
-      "url": "https://www.trucknews.com/feed/",
-      "source_class": "trade_press"
-    },
-    {
-      "name": "Fleet Owner",
-      "url": "https://www.fleetowner.com/rss/all",
-      "source_class": "trade_press"
-    },
-    {
       "name": "Transport Topics",
       "url": "https://www.ttnews.com/rss.xml",
+      "source_class": "trade_press"
+    },
+    {
+      "name": "Heavy Duty Trucking",
+      "url": "https://www.truckinginfo.com/rss",
+      "source_class": "trade_press"
+    },
+    {
+      "name": "CCJ Digital",
+      "url": "https://www.ccjdigital.com/rss",
       "source_class": "trade_press"
     }
   ],
@@ -162,82 +132,63 @@
       "geotab"
     ]
   },
-  "candidates": [
+  "blocked": [
     {
-      "name": "FMCSA via DOT briefing room",
-      "url": "https://www.transportation.gov/rss/briefing-room.xml"
+      "name": "FMCSA newsroom",
+      "url": "https://www.fmcsa.dot.gov/newsroom/feed",
+      "source_class": "regulator",
+      "reason": "HTTP 403 to automated clients; three URLs tried, incl. the DOT briefing room",
+      "last_probed": "2026-12-03"
     },
     {
-      "name": "FMCSA rss.xml",
-      "url": "https://www.fmcsa.dot.gov/rss.xml"
+      "name": "CVSA news",
+      "url": "https://www.cvsa.org/feed/",
+      "source_class": "regulator",
+      "reason": "HTTP 403 to automated clients; two URLs tried",
+      "last_probed": "2026-12-03"
     },
     {
-      "name": "CVSA news path",
-      "url": "https://www.cvsa.org/news/feed/"
+      "name": "Transport Canada",
+      "url": "https://www.canada.ca/en/transport-canada/news.atom.xml",
+      "source_class": "regulator",
+      "reason": "the news.atom.xml path answers, but not with a feed; two URLs tried",
+      "last_probed": "2026-12-03"
     },
     {
-      "name": "CARB drupal feed",
-      "url": "https://ww2.arb.ca.gov/news/feed"
+      "name": "Geotab blog",
+      "url": "https://www.geotab.com/blog/feed/",
+      "source_class": "ecosystem",
+      "reason": "HTTP 404; three URLs tried, no public feed found",
+      "last_probed": "2026-12-03"
     },
     {
-      "name": "CARB rss.xml",
-      "url": "https://ww2.arb.ca.gov/rss.xml"
+      "name": "Samsara blog",
+      "url": "https://www.samsara.com/blog/rss.xml",
+      "source_class": "competitor",
+      "reason": "HTTP 404; three URLs tried, no public feed found",
+      "last_probed": "2026-12-03"
     },
     {
-      "name": "Geotab site feed",
-      "url": "https://www.geotab.com/feed/"
+      "name": "Lytx blog",
+      "url": "https://www.lytx.com/feed",
+      "source_class": "competitor",
+      "reason": "HTTP 404; three URLs tried, no public feed found",
+      "last_probed": "2026-12-03"
     },
     {
-      "name": "Geotab blog rss",
-      "url": "https://www.geotab.com/blog/rss/"
+      "name": "Trucknews.com (Canada)",
+      "url": "https://www.trucknews.com/feed/",
+      "source_class": "trade_press",
+      "reason": "HTTP 403 to automated clients; two URLs tried",
+      "last_probed": "2026-12-03"
     },
     {
-      "name": "Samsara blog feed",
-      "url": "https://www.samsara.com/blog/feed/"
-    },
-    {
-      "name": "Samsara rss",
-      "url": "https://www.samsara.com/rss.xml"
-    },
-    {
-      "name": "Lytx en-us feed",
-      "url": "https://www.lytx.com/en-us/feed"
-    },
-    {
-      "name": "Lytx blog rss",
-      "url": "https://www.lytx.com/blog/rss.xml"
-    },
-    {
-      "name": "Trucknews rss",
-      "url": "https://www.trucknews.com/rss"
-    },
-    {
-      "name": "FleetOwner rss root",
-      "url": "https://www.fleetowner.com/rss"
-    },
-    {
-      "name": "FleetOwner home rss",
-      "url": "https://www.fleetowner.com/home/rss"
-    },
-    {
-      "name": "Heavy Duty Trucking",
-      "url": "https://www.truckinginfo.com/rss"
-    },
-    {
-      "name": "Overdrive",
-      "url": "https://www.overdriveonline.com/rss"
-    },
-    {
-      "name": "CCJ Digital",
-      "url": "https://www.ccjdigital.com/rss"
-    },
-    {
-      "name": "NHTSA newsroom",
-      "url": "https://www.nhtsa.gov/rss/press-releases"
-    },
-    {
-      "name": "Canada Gazette TC",
-      "url": "https://www.canada.ca/en/news/web-feeds/transport-canada-news.atom.xml"
+      "name": "Fleet Owner",
+      "url": "https://www.fleetowner.com/rss/all",
+      "source_class": "trade_press",
+      "reason": "HTTP 404; three URLs tried, no public feed found",
+      "last_probed": "2026-12-03"
     }
-  ]
+  ],
+  "blocked_note": "Taps with no URL that answers an automated client. Probed 2026-12-03 with tools/signal_sweep.py --check-feeds. Listed here rather than deleted, because a source we cannot reach is a known gap, not an absence. Re-probe before assuming any of them is still shut."
 }

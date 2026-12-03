@@ -197,6 +197,22 @@ class TestRealConfigIsWellFormed(unittest.TestCase):
         urls = [f["url"] for f in self.cfg["feeds"]]
         self.assertEqual(len(urls), len(set(urls)))
 
+    def test_blocked_taps_say_why_and_when(self):
+        for b in self.cfg.get("blocked", []):
+            self.assertTrue(b.get("reason"), f"{b['name']} is shut but does not say why")
+            self.assertRegex(b.get("last_probed", ""), r"^\d{4}-\d{2}-\d{2}$",
+                             f"{b['name']} must record when it was last probed")
+
+    def test_a_blocked_tap_is_not_also_live(self):
+        live = {f["name"] for f in self.cfg["feeds"]}
+        for b in self.cfg.get("blocked", []):
+            self.assertNotIn(b["name"], live)
+
+    def test_still_enough_live_taps_to_be_worth_running(self):
+        classes = {f["source_class"] for f in self.cfg["feeds"]}
+        self.assertGreaterEqual(len(self.cfg["feeds"]), 8)
+        self.assertIn("regulator", classes, "losing every regulator makes this a press reader")
+
     def test_lexicons_are_lowercase(self):
         for lex in (self.cfg["pain_lexicon"], self.cfg["topic_lexicon"]):
             for words in lex.values():

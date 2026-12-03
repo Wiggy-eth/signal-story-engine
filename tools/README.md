@@ -92,12 +92,46 @@ gate exists.
 ## Tests
 
 ```bash
-cd tools/tests && python3 -m unittest discover -v     # 41 tests
+cd tools/tests && python3 -m unittest discover -v     # 47 tests
 node alerts/triage.test.js                            # 23 tests
 ```
 
 The sweep tests run entirely offline against fixture feeds, so they prove the
 parsing, the window, the dedupe and the scoring. **They cannot prove the live
-feed URLs in `feeds.json` are correct** — that is settled by the first scheduled
-run, which is visible in the Actions tab, and by the unreachable-feed list the
-sweep prints.
+feed URLs are correct.** That is what `--check-feeds` is for:
+
+```bash
+python3 tools/signal_sweep.py --check-feeds
+```
+
+It fetches every live URL and every candidate under test and prints a verdict
+per name — `OK 56 items, newest 0d old`, `DEAD HTTP 403`, `DEAD answered, but
+not with a feed`. Run it in CI with the **signal sweep** workflow and the
+`check_feeds` box ticked; the result lands in the run summary.
+
+### What the first live run found, 2026-12-03
+
+Eight of sixteen taps were shut, and the offline suite could not have known:
+
+| Tap | Verdict |
+|---|---|
+| FMCSA newsroom | 403 to automated clients. Three URLs tried, including the DOT briefing room. |
+| CVSA news | 403 to automated clients. Two URLs tried. |
+| Trucknews.com | 403 to automated clients. Two URLs tried. |
+| Transport Canada | Answers, but not with a feed. Two URLs tried. |
+| Geotab, Samsara, Lytx, Fleet Owner | 404 at every path tried — no public feed found. |
+
+Two things came out of that beyond the URLs.
+
+First, a correctness bug. A site answering 403 with a well-formed HTML error
+page was **parsing as valid XML with zero items**, which is indistinguishable
+from a live feed having a quiet week. The sweep now requires the root element
+to be `<rss>`, `<feed>` or `<RDF>`, and counts anything else as a dead tap.
+
+Second, a design decision. Those eight are listed in `feeds.json` under
+`blocked`, each with the reason and the date probed, rather than deleted. Every
+digest reports the count. A source we cannot reach is a gap in coverage, and a
+gap you have written down is not the same thing as one you have forgotten
+about. CARB's URL was corrected and two trade feeds that do answer — Heavy Duty
+Trucking and CCJ Digital — were added in their place, so the regulator class is
+still represented.

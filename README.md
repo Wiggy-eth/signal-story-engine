@@ -21,17 +21,21 @@ visibly.
 
 | | What it does | Where it runs |
 |---|---|---|
-| **[Signal sweep](tools/)** | Reads 16 public feeds, dedupes across sources, pre-scores mechanically, commits a dated digest. Emails it if you add SMTP secrets. | GitHub Actions, Mondays |
+| **[Signal sweep](tools/)** | Reads 10 public feeds, dedupes across sources, pre-scores mechanically, commits a dated digest. Emails it if you add SMTP secrets. | GitHub Actions, Mondays |
 | **[Claim gate](tools/)** | Fails the build when a number appears in an asset without a matching claim entry. | GitHub Actions, every push |
 | **[Alert triage](alerts/)** | Ranks fleet alerts by time-to-consequence, consequence, actionability and trust. Shows the arithmetic for every one. | [Live tool](https://wiggy-eth.github.io/signal-story-engine/alerts/) |
 
-**64 tests.** `cd tools/tests && python3 -m unittest discover` (41) and
+**70 tests.** `cd tools/tests && python3 -m unittest discover` (47) and
 `node alerts/triage.test.js` (23).
 
-Two of them earned their keep immediately. The sweep tests caught a real bug —
-an ElementTree element with no children is falsy, so an `or` chain was silently
-dropping every description and date. And the claim gate failed on four of this
-repository's own assets the first time it ran.
+Three things they caught. The sweep tests found that an ElementTree element
+with no children is falsy, so an `or` chain was silently dropping every
+description and date. The claim gate failed on four of this repository's own
+assets the first time it ran. And the first **live** run disagreed with all of
+them: eight of sixteen feeds were shut to automated clients, which no offline
+test could have known. That is written down in
+[`tools/feeds.json`](tools/feeds.json) with the reason and the date probed,
+rather than quietly patched over.
 
 ## The loop
 

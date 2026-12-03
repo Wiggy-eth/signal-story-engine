@@ -270,7 +270,7 @@ footer p{max-width:58ch;color:var(--muted);font-size:.9rem}
     <div class="sec-head">
       <p class="eyebrow">00 &middot; the part that is not a document</p>
       <h2>What actually runs</h2>
-      <p>Three pieces of this are code, not description. They have 64 tests between
+      <p>Three pieces of this are code, not description. They have 70 tests between
       them, they run on a schedule or on every push, and they can fail where
       anyone can see it.</p>
     </div>
@@ -279,14 +279,14 @@ footer p{max-width:58ch;color:var(--muted);font-size:.9rem}
       <article>
         <p class="where">GitHub Actions &middot; Mondays 08:12 ET</p>
         <h4>Signal sweep</h4>
-        <p>Reads 16 public feeds &mdash; regulators, industry data, the Geotab
+        <p>Reads 10 public feeds &mdash; regulators, industry data, the Geotab
         ecosystem, trade press, competitors. Collapses the same story told by
         four outlets down to one row and keeps the most authoritative source.
         Pre-scores what it can count: recency, source class, pain-word hits,
         how many independent outlets carried it. Commits a dated digest and
         emails it.</p>
         <p class="cta"><a href="https://github.com/Wiggy-eth/signal-story-engine/tree/main/tools">Read the code</a>
-        <span>&nbsp;&middot;&nbsp; 22 tests</span></p>
+        <span>&nbsp;&middot;&nbsp; 28 tests</span></p>
       </article>
 
       <article>
@@ -322,9 +322,19 @@ footer p{max-width:58ch;color:var(--muted);font-size:.9rem}
       summaries, no dates, a date window that filtered nothing. The code looked
       fine. A test that asserted one known fixture item had a summary is what
       found it.</p>
-      <p>And the triage engine had a row that said <em>not actionable</em> in the
+      <p>The triage engine had a row that said <em>not actionable</em> in the
       reason and <em>pull the footage and review it</em> in the recommendation. A
       test that read its own output for contradictions caught that one.</p>
+      <p>And then the first <em>live</em> run disagreed with the whole suite.
+      Eight of sixteen feeds were shut to automated clients &mdash; FMCSA, CVSA
+      and Trucknews return 403 to anything that isn't a browser; Geotab,
+      Samsara, Lytx and Fleet Owner have no public feed at the obvious paths.
+      No offline test could have known that. Worse, the ones answering 403 with
+      an HTML page were parsing as valid XML with zero items, so the digest was
+      counting them among the living. The config now names all eight, with the
+      reason and the date probed, and the sweep refuses anything whose root
+      element isn't <code>&lt;rss&gt;</code>, <code>&lt;feed&gt;</code> or
+      <code>&lt;RDF&gt;</code>.</p>
     </div>
   </div>
 </section>

@@ -254,8 +254,18 @@ def render(signals: list[dict], broken: list[str], cfg: dict, now: dt.datetime, 
     A("")
 
     if broken:
-        A(f"**Feeds that did not answer with a feed this run:** {', '.join(broken)}. Logged, not "
+        A(f"**Taps that did not answer with a feed this run:** {', '.join(broken)}. Logged, not "
           "substituted. A dead tap is reported rather than quietly replaced.")
+        A("")
+
+    blocked = cfg.get("blocked", [])
+    if blocked:
+        A(f"**{len(blocked)} taps are known-shut and were not attempted:** "
+          + ", ".join(b["name"] for b in blocked)
+          + f". Last probed {max(b.get('last_probed', '?') for b in blocked)}. "
+          "These have no URL that answers an automated client, so what they "
+          "publish has to reach us another way. That is a gap in coverage, not "
+          "a silent one.")
         A("")
 
     A("## Surfaced for the council")
@@ -403,8 +413,9 @@ def check_feeds(cfg: dict) -> int:
         for _, name, verdict in subset:
             print(f"  {name:<{width}}  {verdict}")
 
-    dead = [n for k, n, v in rows if k == "live" and not v.startswith("OK")]
-    print(f"\n{len(rows) - len(dead)} of {len([r for r in rows if r[0] == 'live'])} live feeds answered.")
+    live_rows = [r for r in rows if r[0] == "live"]
+    dead = [n for k, n, v in live_rows if not v.startswith("OK")]
+    print(f"\n{len(live_rows) - len(dead)} of {len(live_rows)} live feeds answered.")
     if dead:
         print("Dead: " + ", ".join(dead))
     return 0
