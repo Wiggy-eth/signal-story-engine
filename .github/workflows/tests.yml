@@ -1,0 +1,55 @@
+name: tests
+
+# Runs on every push and pull request. Two jobs, and the claim gate is one of
+# them: a content repository where unsourced numbers can merge is a content
+# repository with no gate.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  engine:
+    name: engine tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python tests (sweep + claim gate)
+        run: |
+          cd tools/tests
+          python3 -W error::ResourceWarning -m unittest discover -s . -p "test_*.py" -v
+
+      - name: Node tests (alert triage)
+        run: node alerts/triage.test.js
+
+  claim-gate:
+    name: claim gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Every number in outputs/ must be accounted for
+        run: python3 tools/claim_check.py --allow-blocked
+
+      - name: Assets marked BLOCKED are reported, not merged silently
+        if: always()
+        run: |
+          echo "### Claim gate" >> "$GITHUB_STEP_SUMMARY"
+          python3 tools/claim_check.py --json > /tmp/claims.json || true
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d = json.load(open("/tmp/claims.json"))
+          held = [f for f in d["findings"] if f.get("blocked_asset")]
+          print(f"- assets checked: **{d['checked']}**")
+          print(f"- unaccounted numbers: **{d['failing']}**")
+          print(f"- held in blocked assets: **{len(held)}**")
+          for f in held:
+              print(f"  - `{f['file']}:{f['line']}` {f['kind']} {f.get('token','')}")
+          if not d["findings"]:
+              print()
+              print("All numbers traceable. This does **not** mean the claims are true —")
+              print("that needs a human opening the primary source.")
+          PY

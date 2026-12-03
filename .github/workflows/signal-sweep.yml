@@ -1,0 +1,80 @@
+name: signal sweep
+
+# Routine 01, on a schedule. Reads the public feeds in tools/feeds.json,
+# dedupes, pre-scores mechanically, and commits a dated sweep to digests/.
+#
+# It does NOT decide what to publish. The council score needs judgement and is
+# left blank for a human or an AI routine to fill in.
+#
+# Timing note: GitHub's cron is UTC and does not follow daylight saving, so
+# 13:12 UTC is 08:12 in Toronto through the winter and 09:12 through the
+# summer. Stated here rather than silently drifting.
+
+on:
+  schedule:
+    - cron: "12 13 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print the sweep without committing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sanity-check the feed config before going near the network
+        run: |
+          cd tools/tests
+          python3 -m unittest test_sweep.TestRealConfigIsWellFormed -v
+
+      - name: Dry run
+        if: inputs.dry_run
+        run: python3 tools/signal_sweep.py --dry-run
+
+      - name: Sweep
+        if: ${{ !inputs.dry_run }}
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}
+        run: python3 tools/signal_sweep.py --email
+
+      - name: Summary
+        if: ${{ !inputs.dry_run }}
+        run: |
+          LATEST=$(ls -1 digests/*-sweep.md 2>/dev/null | tail -1)
+          if [ -n "$LATEST" ]; then
+            {
+              echo "### $LATEST"
+              echo
+              head -40 "$LATEST"
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No sweep file produced." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Commit the sweep
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add digests/
+          if git diff --staged --quiet; then
+            echo "Nothing new this run — not committing an empty change."
+            exit 0
+          fi
+          git commit -m "Signal sweep $(date -u +%Y-%m-%d)
+
+          Produced by tools/signal_sweep.py on the schedule in
+          .github/workflows/signal-sweep.yml. Mechanical pre-score only;
+          council scores are left blank for judgement."
+          git push
