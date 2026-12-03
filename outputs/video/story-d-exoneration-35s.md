@@ -5,6 +5,13 @@ voiceover: 89 words, timed aloud at 150wpm = 35.6s
 look_token: LOOK-ZI-01 (overcast morning, cool blue-grey, 35mm, slight handheld)
 generated: shots 1, 2, 4, 5 are AI-generated b-roll. Shot 3 is a built graphic.
 status: approved for generation
+claims: none
+claims_note: >
+  Every number in this file is a production spec — durations, word counts,
+  reading speed, lens. The only world claim in the script itself ("most of the
+  footage turns out to show your driver was in the right") is carried and
+  classified by the asset it was drafted from, li-post-02-exoneration.md, and
+  appears here as voiceover rather than as a new claim.
 hard_constraint: >
   No real footage. No driver face. No readable plate. No depiction of a
   collision. This is a video about driver trust and it cannot be made with
@@ -14,7 +21,7 @@ hard_constraint: >
 # Story D — 35s vertical
 
 ## Script, timed
-89 words. Read aloud at 150wpm = 35.6s. Trimmed from 104.
+89 words. Read aloud at 150wpm = 35.6s. Trimmed from 104. <!-- claim-check: ignore word count, not a claim about the world -->
 
 > (1) The camera rollout doesn't fail at the purchase order. It fails at the
 > driver meeting.

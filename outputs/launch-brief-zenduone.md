@@ -2,6 +2,12 @@
 channel: launch planning
 status: DRAFT — gated on confirmation that this is the launch
 story: C
+claims: none
+claims_note: >
+  Planning document, not a published asset. The one factual item — that the
+  ZenduONE "My Apps" marketplace was listed as Coming Soon in the April 2026
+  product update — is Class G and flagged in the body as needing confirmation
+  before any launch content is built on it.
 ---
 
 # Launch brief — ZenduONE marketplace

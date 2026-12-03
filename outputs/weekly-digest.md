@@ -1,3 +1,13 @@
+---
+channel: internal
+status: internal — not published
+claims: none
+claims_note: >
+  A council digest is an internal decision record, not a published asset. The
+  figures in it are scores and signal counts, not claims about the world. Any
+  claim that reaches a published asset is carried and classified by that asset.
+---
+
 # Weekly digest — week of 2026-11-30
 Produced by routine/02-story-council. Five stories promoted from publicly
 observable signals. Three internal taps unavailable (no company access yet) —

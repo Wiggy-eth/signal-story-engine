@@ -7,6 +7,26 @@ subject_line_tested:
   - "20 to 40% of what, exactly"
 status: clear-to-publish
 proprietary_data_required: none
+claims:
+  - text: "AI cameras cut at-fault collisions 20 to 40% in the first year"
+    class: S
+    handling: >
+      Reported as a claim I went looking for and could not trace to a primary
+      study. Not repeated as fact, not attributed to any named vendor (that
+      would be Class D and need legal). The newsletter's argument IS the
+      absence of a source, so the figure appears only as the thing being
+      questioned.
+    verified: 2026-12-02
+  - text: "most of the footage you review turns out to show your driver was in the right"
+    class: S
+    handling: >
+      Stated qualitatively as a pattern fleets report, with no number attached,
+      because no measured figure exists yet. Data request D-03 would make this
+      Class A and it would then lead the piece.
+    verified: 2026-12-02
+  - text: "Pull your three most recent reviewed video events"
+    class: not-a-claim
+    handling: An instruction to the reader, not an assertion about the world.
 ---
 
 # I went looking for the study
