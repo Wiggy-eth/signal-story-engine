@@ -5,11 +5,33 @@ the conversations that content starts back into signals.
 
 **→ [Read the full system](https://wiggy-eth.github.io/signal-story-engine/)**
 
+[![tests](https://github.com/Wiggy-eth/signal-story-engine/actions/workflows/tests.yml/badge.svg)](https://github.com/Wiggy-eth/signal-story-engine/actions/workflows/tests.yml)
+[![signal sweep](https://github.com/Wiggy-eth/signal-story-engine/actions/workflows/signal-sweep.yml/badge.svg)](https://github.com/Wiggy-eth/signal-story-engine/actions/workflows/signal-sweep.yml)
+
 Built as a working portfolio piece, with a case study applied to
 **GoZen / ZenduIT** — fleet telematics, driver-facing AI video and IoT, sold
 through a reseller channel and the Geotab Marketplace.
 
 ---
+
+## What actually runs
+
+Three things, not slideware. Each one is code with tests, and each one can fail
+visibly.
+
+| | What it does | Where it runs |
+|---|---|---|
+| **[Signal sweep](tools/)** | Reads 16 public feeds, dedupes across sources, pre-scores mechanically, commits a dated digest. Emails it if you add SMTP secrets. | GitHub Actions, Mondays |
+| **[Claim gate](tools/)** | Fails the build when a number appears in an asset without a matching claim entry. | GitHub Actions, every push |
+| **[Alert triage](alerts/)** | Ranks fleet alerts by time-to-consequence, consequence, actionability and trust. Shows the arithmetic for every one. | [Live tool](https://wiggy-eth.github.io/signal-story-engine/alerts/) |
+
+**64 tests.** `cd tools/tests && python3 -m unittest discover` (41) and
+`node alerts/triage.test.js` (23).
+
+Two of them earned their keep immediately. The sweep tests caught a real bug —
+an ElementTree element with no children is falsy, so an `or` chain was silently
+dropping every description and date. And the claim gate failed on four of this
+repository's own assets the first time it ran.
 
 ## The loop
 
@@ -37,9 +59,12 @@ Step 6 feeding step 1 is what makes it an engine rather than a content calendar.
 | [`measurement/`](measurement/) | Attribution model, both funnels, the handoff brief format, and a 60-day plan |
 | [`SYSTEM.md`](SYSTEM.md) | Full architecture notes |
 | [`OPEN-QUESTIONS.md`](OPEN-QUESTIONS.md) | What I couldn't verify, listed rather than guessed |
+| [`tools/`](tools/) | The sweep and the claim gate, as programs, with their tests |
+| [`alerts/`](alerts/) | The alert triage tool: engine, UI, sample data, tests |
+| [`digests/`](digests/) | Where the scheduled sweep lands |
 | `index.html` | The portfolio page, served by GitHub Pages |
 
-## The part worth looking at first
+## The part worth looking at first, if you only look at one
 
 [`outputs/li-post-03-BLOCKED-alert-fatigue.md`](outputs/li-post-03-BLOCKED-alert-fatigue.md)
 

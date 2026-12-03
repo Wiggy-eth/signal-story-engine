@@ -61,6 +61,20 @@ header.top{background:var(--surface);border-bottom:1px solid var(--line);margin-
 .spec dt{font-family:var(--mono);font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .spec dd{margin:.25rem 0 0;font-family:var(--display);font-size:1.02rem;font-weight:600;line-height:1.2}
 
+/* running */
+.runs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.runs article{background:var(--surface);padding:1.05rem;display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.runs .where{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.runs h4{font-size:1.15rem;text-transform:uppercase}
+.runs p{font-size:.91rem;color:var(--muted)}
+.runs .cta{margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line);font-family:var(--mono);font-size:.72rem}
+.runs .cta a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--amber);padding-bottom:1px}
+.runs .cta a:hover,.runs .cta a:focus-visible{color:var(--amber)}
+.runs .cta span{color:var(--muted)}
+.caught{margin-top:1.4rem;border-left:2px solid var(--cut);padding:.2rem 0 .2rem 1rem;max-width:58ch;display:flex;flex-direction:column;gap:.6rem}
+.caught p{font-size:.95rem;color:var(--muted)}
+.caught code{font-family:var(--mono);font-size:.85em;color:var(--ink)}
+
 /* nav */
 nav.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--surface-2);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:var(--surface-2)}
@@ -193,6 +207,7 @@ footer p{max-width:58ch;color:var(--muted);font-size:.9rem}
 <nav class="rail" aria-label="Sections">
   <div class="wrap">
     <a href="#read">What I read</a>
+    <a href="#running">What runs</a>
     <a href="#loop">The loop</a>
     <a href="#signals">Taps</a>
     <a href="#rubric">Scoring</a>
@@ -246,6 +261,70 @@ footer p{max-width:58ch;color:var(--muted);font-size:.9rem}
       <span>Direct page fetches were blocked in the environment this was built in</span>
       <span>&rarr; every company fact here came through search summaries</span>
       <span>&rarr; flagged <b style="color:var(--amber)">verify at primary</b> in the proof library</span>
+    </div>
+  </div>
+</section>
+
+<section id="running">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">00 &middot; the part that is not a document</p>
+      <h2>What actually runs</h2>
+      <p>Three pieces of this are code, not description. They have 64 tests between
+      them, they run on a schedule or on every push, and they can fail where
+      anyone can see it.</p>
+    </div>
+
+    <div class="runs">
+      <article>
+        <p class="where">GitHub Actions &middot; Mondays 08:12 ET</p>
+        <h4>Signal sweep</h4>
+        <p>Reads 16 public feeds &mdash; regulators, industry data, the Geotab
+        ecosystem, trade press, competitors. Collapses the same story told by
+        four outlets down to one row and keeps the most authoritative source.
+        Pre-scores what it can count: recency, source class, pain-word hits,
+        how many independent outlets carried it. Commits a dated digest and
+        emails it.</p>
+        <p class="cta"><a href="https://github.com/Wiggy-eth/signal-story-engine/tree/main/tools">Read the code</a>
+        <span>&nbsp;&middot;&nbsp; 22 tests</span></p>
+      </article>
+
+      <article>
+        <p class="where">GitHub Actions &middot; every push</p>
+        <h4>Claim gate</h4>
+        <p>The rule on the rest of this page, enforced by a program. Every
+        number in every published asset has to appear in that asset's claim
+        table with a source and a verification date, or the build goes red.
+        First time it ran against this repository it failed on four of my own
+        files.</p>
+        <p class="cta"><a href="https://github.com/Wiggy-eth/signal-story-engine/actions">See it run</a>
+        <span>&nbsp;&middot;&nbsp; 19 tests</span></p>
+      </article>
+
+      <article>
+        <p class="where">Live in the browser</p>
+        <h4>Alert triage</h4>
+        <p>The add-on idea: a fleet manager gets 26 alerts a shift and reads
+        none of them. This ranks by time-to-consequence, consequence,
+        whether anyone can act on it, and how often that alert type has been
+        wrong before &mdash; then shows the arithmetic for every row so a
+        disagreement is about the weights, not the magic.</p>
+        <p class="cta"><a href="alerts/">Open the tool</a>
+        <span>&nbsp;&middot;&nbsp; 23 tests</span></p>
+      </article>
+    </div>
+
+    <div class="caught">
+      <p><strong>What the tests caught, which is the point of having them.</strong></p>
+      <p>An <code>ElementTree</code> element with no children is falsy in Python.
+      So <code>kids.get("description") or kids.get("summary")</code> was silently
+      returning nothing for every single item in every feed &mdash; empty
+      summaries, no dates, a date window that filtered nothing. The code looked
+      fine. A test that asserted one known fixture item had a summary is what
+      found it.</p>
+      <p>And the triage engine had a row that said <em>not actionable</em> in the
+      reason and <em>pull the footage and review it</em> in the recommendation. A
+      test that read its own output for contradictions caught that one.</p>
     </div>
   </div>
 </section>
