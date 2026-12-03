@@ -1,0 +1,63 @@
+# Every routine reads this file. Target: GoZen / ZenduIT.
+company:
+  name: ZenduIT
+  also_trading_as: GoZen (name used in the job posting; not publicly verifiable — see OPEN QUESTIONS)
+  sibling: GoFleet — the fleet services business, "powered by ZenduIT"
+  hq: Mississauga, Ontario
+  founded: 2015
+  category: Fleet telematics, AI video, IoT
+  ecosystem: Geotab Marketplace partner (ZenduCONNECT, ZenduONE listings)
+
+go_to_market: CHANNEL-LED
+  # The single most important fact for content design. ZenduIT's published
+  # material is aimed at partners and resellers as much as at end fleets.
+  # Every asset therefore has to pass two tests, not one:
+  #   1. Would a fleet manager stop scrolling?
+  #   2. Could a reseller put their own logo beside it and send it to a prospect?
+
+product_lines:
+  video:
+    - ZenduCAM Z6 — dual-facing AI dash cam, night vision, distracted-driving detection, live streaming
+    - ZenduCAM ADAS — 3/4-channel, driver monitoring (DSC + face AI), 6-axis sensor
+    - ZenduCAM LITE / ZenCAM — GPS-based, real-time risk detection, in-cab coaching
+    - ZenduCAM 360 — DVR plus external and in-cabin cameras, 360° coverage
+  platform:
+    - ZenduONE — marketplace of 15+ telematics apps; resellers set their own pricing
+    - ZenduCONNECT — joins Geotab vehicle/driver data to TMS, CRM and ERP
+  operations:
+    - ZenduWork — dispatch and work-order management, driver mobile app
+    - ZenduMaintenance — PM scheduling by mileage/engine hours/time; auto work orders from faults
+    - ZenduForms — digital forms and submissions
+  iot:
+    - ZenBeacon / BLE mesh — asset visibility
+    - Cold chain — GPS plus temperature monitoring
+
+launch_candidate: ZenduONE "My Apps" Marketplace — listed as Coming Soon in their
+  April 2026 product update. Treated here as the launch this role supports.
+  CONFIRM before building launch content.
+
+audiences:
+  end_user: Fleet manager / safety manager / director of maintenance
+  channel: Reseller, Geotab partner, systems integrator
+  internal_handoff: Sales, customer success, partner managers
+
+cadence:
+  signal_sweep: daily 06:40 ET
+  story_council: Monday 08:12 ET
+  draft_factory: Tuesday 08:12 ET
+  conversation_harvest: Tuesday + Thursday 15:40 ET
+  impact_report: first Tuesday of the month 08:40 ET
+
+thresholds:
+  story_score_minimum: 18   # of 30
+  claims_per_asset_max: 6
+  unverified_claims_allowed: 0
+
+provenance:
+  built_by_candidate: true
+  company_data_access: none yet
+  rule: >
+    No figure is attributed to ZenduIT, GoFleet or any of their customers
+    anywhere in this build. Public facts carry their source and a
+    verify-at-primary flag. Everything that needs their warehouse is listed
+    as a data request, not written as a number.
