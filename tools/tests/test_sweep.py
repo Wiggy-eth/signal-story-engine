@@ -1,0 +1,175 @@
+"""Offline tests. No network: feeds are fixtures injected through the fetcher.
+
+What these cover: parsing both feed formats, the window filter, near-duplicate
+collapse across sources, the mechanical score, and that the renderer refuses to
+invent council scores. What they cannot cover: whether the live feed URLs in
+feeds.json are correct — that is proven or disproven by the first scheduled run,
+which is visible in the Actions tab.
+"""
+import datetime as dt
+import json
+import os
+import sys
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+
+import signal_sweep as ss  # noqa: E402
+
+NOW = dt.datetime(2026, 12, 3, 12, 0, tzinfo=dt.timezone.utc)
+
+
+def fx(name):
+    with open(os.path.join(HERE, "fixtures", name), "rb") as fh:
+        return fh.read()
+
+
+CFG = {
+    "window_days": 10,
+    "surface_threshold": 5,
+    "feeds": [
+        {"name": "Fixture regulator", "url": "regulator", "source_class": "regulator"},
+        {"name": "Fixture competitor", "url": "competitor", "source_class": "competitor"},
+    ],
+    "pain_lexicon": {
+        "alert_fatigue": ["alert", "notification", "ignored", "adoption", "dashboard"],
+        "driver_conversation": ["camera", "privacy", "consent", "driver"],
+        "downtime": ["out-of-service", "inspection", "brake"],
+    },
+    "topic_lexicon": {
+        "regulatory_dated": ["blitz", "enforcement", "rule", "comment period"],
+    },
+}
+
+
+def fake_fetch(url):
+    return {"regulator": fx("sample_feed.xml"), "competitor": fx("sample_atom.xml")}.get(url)
+
+
+class TestParsing(unittest.TestCase):
+    def test_rss(self):
+        items = ss.parse_feed(fx("sample_feed.xml"))
+        self.assertEqual(len(items), 3)
+        self.assertEqual(items[0]["title"], "CVSA announces 2027 International Roadcheck dates")
+        self.assertEqual(items[0]["url"], "https://example.org/roadcheck-2027")
+        self.assertNotIn("<p>", items[0]["summary"])
+        self.assertIn("inspection blitz", items[0]["summary"])
+
+    def test_atom(self):
+        items = ss.parse_feed(fx("sample_atom.xml"))
+        self.assertEqual(len(items), 2)
+        self.assertEqual(items[0]["url"], "https://competitor.example/roadcheck")
+
+    def test_bad_xml_is_survivable(self):
+        self.assertEqual(ss.parse_feed(b"<not xml"), [])
+
+    def test_dates(self):
+        self.assertEqual(ss.parse_date("Mon, 01 Dec 2026 09:00:00 +0000").year, 2026)
+        self.assertEqual(ss.parse_date("2026-12-02T08:00:00Z").month, 12)
+        self.assertIsNone(ss.parse_date("not a date"))
+        self.assertIsNone(ss.parse_date(""))
+
+
+class TestSweep(unittest.TestCase):
+    def setUp(self):
+        self.md, self.signals, self.broken = ss.run(CFG, NOW, fetcher=fake_fetch)
+        self.by_id = {s["title"]: s for s in self.signals}
+
+    def test_window_filters_old_items(self):
+        self.assertNotIn("Old item well outside the window", self.by_id)
+
+    def test_near_duplicate_collapses_across_sources(self):
+        roadcheck = [s for s in self.signals if "Roadcheck" in s["title"]]
+        self.assertEqual(len(roadcheck), 1, "same story from two feeds should be one signal")
+        self.assertEqual(roadcheck[0]["dupe_count"], 2)
+        self.assertIn("Fixture competitor", roadcheck[0]["also_in"])
+
+    def test_dedupe_keeps_the_primary_source_as_canonical(self):
+        roadcheck = [s for s in self.signals if "Roadcheck" in s["title"]][0]
+        self.assertEqual(roadcheck["source_class"], "regulator")
+        self.assertEqual(roadcheck["url"], "https://example.org/roadcheck-2027")
+
+    def test_score_components_are_bounded_and_sum(self):
+        for s in self.signals:
+            self.assertLessEqual(s["s_recency"], 3)
+            self.assertLessEqual(s["s_pain"], 3)
+            self.assertLessEqual(s["s_repetition"], 3)
+            self.assertLessEqual(s["s_source"], 3)
+            self.assertEqual(s["sweep_score"],
+                             s["s_recency"] + s["s_source"] + s["s_pain"] + s["s_repetition"])
+            self.assertLessEqual(s["sweep_score"], 12)
+
+    def test_regulator_outscores_competitor_on_source(self):
+        reg = [s for s in self.signals if s["source_class"] == "regulator"]
+        comp = [s for s in self.signals if s["source_class"] == "competitor"]
+        self.assertTrue(reg and comp)
+        self.assertGreater(reg[0]["s_source"], comp[0]["s_source"])
+
+    def test_pain_lexicon_matches(self):
+        privacy = self.by_id["Agency opens comment period on in-cab camera privacy rule"]
+        self.assertIn("driver_conversation", privacy["pains"])
+
+    def test_competitor_signal_is_labelled_in_output(self):
+        self.assertIn("never a source for our own claims", self.md)
+
+    def test_renderer_leaves_council_scores_blank(self):
+        self.assertIn("proof __", self.md)
+        self.assertNotIn("/35", self.md.split("Council score")[0][-200:])
+
+    def test_dead_feed_is_reported_not_substituted(self):
+        md, signals, broken = ss.run(CFG, NOW, fetcher=lambda u: None)
+        self.assertEqual(len(signals), 0)
+        self.assertEqual(sorted(broken), ["Fixture competitor", "Fixture regulator"])
+        self.assertIn("unreachable this run", md)
+        self.assertIn("Logged, not", md)
+
+    def test_empty_run_says_so_rather_than_looking_successful(self):
+        md, _, _ = ss.run(CFG, NOW, fetcher=lambda u: None)
+        self.assertIn("legitimate outcome", md)
+
+
+class TestJaccard(unittest.TestCase):
+    def test_identical(self):
+        self.assertEqual(ss.jaccard({"a", "b"}, {"a", "b"}), 1.0)
+
+    def test_disjoint(self):
+        self.assertEqual(ss.jaccard({"a"}, {"b"}), 0.0)
+
+    def test_empty_is_zero_not_an_error(self):
+        self.assertEqual(ss.jaccard(set(), {"a"}), 0.0)
+
+    def test_stopwords_dropped(self):
+        self.assertNotIn("the", ss.tokens("The brake inspection"))
+        self.assertIn("brake", ss.tokens("The brake inspection"))
+
+
+class TestRealConfigIsWellFormed(unittest.TestCase):
+    """Does not fetch. Checks the shipped config can't silently be nonsense."""
+
+    def setUp(self):
+        with open(os.path.join(os.path.dirname(HERE), "feeds.json")) as fh:
+            self.cfg = json.load(fh)
+
+    def test_every_feed_has_a_known_source_class(self):
+        for f in self.cfg["feeds"]:
+            self.assertIn(f["source_class"], ss.SOURCE_WEIGHT,
+                          f"{f['name']} has an unweighted source_class")
+
+    def test_every_feed_url_is_https(self):
+        for f in self.cfg["feeds"]:
+            self.assertTrue(f["url"].startswith("https://"), f["name"])
+
+    def test_no_duplicate_feeds(self):
+        urls = [f["url"] for f in self.cfg["feeds"]]
+        self.assertEqual(len(urls), len(set(urls)))
+
+    def test_lexicons_are_lowercase(self):
+        for lex in (self.cfg["pain_lexicon"], self.cfg["topic_lexicon"]):
+            for words in lex.values():
+                for w in words:
+                    self.assertEqual(w, w.lower(), f"{w!r} must be lowercase to match")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
