@@ -1,0 +1,188 @@
+{
+  "_synthetic": "SYNTHETIC SAMPLE DATA. Invented for demonstration. Not from ZenduIT, GoFleet or any real fleet. Vehicle IDs and readings are made up.",
+  "_reference_now": "2026-12-03T14:20:00Z",
+  "alerts": [
+    {
+      "id": "A-001",
+      "family": "dtc_critical",
+      "vehicle": "T-114",
+      "detail": "Aftertreatment pressure, derate imminent",
+      "at": "2026-12-03T14:08:00Z"
+    },
+    {
+      "id": "A-002",
+      "family": "out_of_service",
+      "vehicle": "T-207",
+      "detail": "Brake stroke out of adjustment, flagged at scale",
+      "at": "2026-12-03T13:46:00Z"
+    },
+    {
+      "id": "A-003",
+      "family": "temp_excursion",
+      "vehicle": "R-061",
+      "detail": "Reefer 3.4C above setpoint, 22 min",
+      "at": "2026-12-03T14:12:00Z"
+    },
+    {
+      "id": "A-004",
+      "family": "hos_violation",
+      "vehicle": "T-133",
+      "detail": "Driver at 10:55 of 11, two stops remaining",
+      "at": "2026-12-03T14:01:00Z"
+    },
+    {
+      "id": "A-005",
+      "family": "dvir_defect",
+      "vehicle": "T-088",
+      "detail": "Pre-trip: tyre sidewall damage, left drive",
+      "at": "2026-12-03T13:03:00Z"
+    },
+    {
+      "id": "A-006",
+      "family": "dtc_predictive",
+      "vehicle": "T-114",
+      "detail": "Aftertreatment code, modelled window 9-16 days",
+      "at": "2026-12-03T11:20:00Z"
+    },
+    {
+      "id": "A-007",
+      "family": "dtc_predictive",
+      "vehicle": "T-052",
+      "detail": "EGR differential pressure, modelled window 11-19 days",
+      "at": "2026-12-03T10:20:00Z"
+    },
+    {
+      "id": "A-008",
+      "family": "camera_drowsiness",
+      "vehicle": "T-091",
+      "detail": "Eye-closure flag, 04:10 local",
+      "at": "2026-12-03T09:10:00Z"
+    },
+    {
+      "id": "A-009",
+      "family": "camera_distraction",
+      "vehicle": "T-044",
+      "detail": "Phone-in-hand flag",
+      "at": "2026-12-03T13:36:00Z"
+    },
+    {
+      "id": "A-010",
+      "family": "camera_distraction",
+      "vehicle": "T-044",
+      "detail": "Phone-in-hand flag",
+      "at": "2026-12-03T13:29:00Z"
+    },
+    {
+      "id": "A-011",
+      "family": "camera_distraction",
+      "vehicle": "T-044",
+      "detail": "Phone-in-hand flag",
+      "at": "2026-12-03T13:14:00Z"
+    },
+    {
+      "id": "A-012",
+      "family": "harsh_event",
+      "vehicle": "T-019",
+      "detail": "Harsh braking, 0.42g",
+      "at": "2026-12-03T14:05:00Z"
+    },
+    {
+      "id": "A-013",
+      "family": "harsh_event",
+      "vehicle": "T-019",
+      "detail": "Harsh braking, 0.38g",
+      "at": "2026-12-03T13:39:00Z"
+    },
+    {
+      "id": "A-014",
+      "family": "harsh_event",
+      "vehicle": "T-176",
+      "detail": "Harsh cornering",
+      "at": "2026-12-03T13:58:00Z"
+    },
+    {
+      "id": "A-015",
+      "family": "harsh_event",
+      "vehicle": "T-176",
+      "detail": "Harsh cornering",
+      "at": "2026-12-03T13:51:00Z"
+    },
+    {
+      "id": "A-016",
+      "family": "harsh_event",
+      "vehicle": "T-201",
+      "detail": "Harsh braking, 0.35g",
+      "at": "2026-12-03T13:25:00Z"
+    },
+    {
+      "id": "A-017",
+      "family": "idling",
+      "vehicle": "T-063",
+      "detail": "42 min idle, yard",
+      "at": "2026-12-03T12:45:00Z"
+    },
+    {
+      "id": "A-018",
+      "family": "idling",
+      "vehicle": "T-063",
+      "detail": "38 min idle, yard",
+      "at": "2026-12-03T10:00:00Z"
+    },
+    {
+      "id": "A-019",
+      "family": "idling",
+      "vehicle": "T-158",
+      "detail": "51 min idle, customer site",
+      "at": "2026-12-03T12:20:00Z"
+    },
+    {
+      "id": "A-020",
+      "family": "geofence",
+      "vehicle": "T-077",
+      "detail": "Exited Terminal 2",
+      "at": "2026-12-03T14:13:00Z"
+    },
+    {
+      "id": "A-021",
+      "family": "geofence",
+      "vehicle": "T-012",
+      "detail": "Entered customer geofence",
+      "at": "2026-12-03T14:09:00Z"
+    },
+    {
+      "id": "A-022",
+      "family": "device_offline",
+      "vehicle": "T-145",
+      "detail": "No report for 6 h",
+      "at": "2026-12-03T08:20:00Z"
+    },
+    {
+      "id": "A-023",
+      "family": "battery_low",
+      "vehicle": "T-029",
+      "detail": "12.1 V at key-off",
+      "at": "2026-12-03T07:40:00Z"
+    },
+    {
+      "id": "A-024",
+      "family": "pm_due",
+      "vehicle": "T-183",
+      "detail": "B service due in 420 mi",
+      "at": "2026-12-03T04:20:00Z"
+    },
+    {
+      "id": "A-025",
+      "family": "pm_due",
+      "vehicle": "T-110",
+      "detail": "A service due in 180 mi",
+      "at": "2026-12-03T03:40:00Z"
+    },
+    {
+      "id": "A-026",
+      "family": "dtc_critical",
+      "vehicle": "T-207",
+      "detail": "Coolant temperature high",
+      "at": "2026-12-03T13:44:00Z"
+    }
+  ]
+}
