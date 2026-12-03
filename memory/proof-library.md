@@ -22,7 +22,7 @@ going to invent a number and put their name on it.
 | P-02 | CVSA International Roadcheck out-of-service rates by category | C | CVSA annual Roadcheck results release | Verify edition. Brake and tyre categories are the usable ones. |
 | P-03 | CARB Clean Truck Check annual compliance window and testing requirement | C | CARB programme page, cited by regulation section | Verify dates each year. Applies to California-operating fleets only — say so. |
 | P-04 | ZenduIT product capabilities as published: ZenduCAM Z6 dual-facing with distracted-driving detection; ADAS 3/4-channel with driver monitoring and 6-axis sensor; ZenduMaintenance auto-generates work orders from faults; ZenduONE marketplace of 15+ apps with reseller-set pricing | G | ZenduIT and GoFleet published product pages and Geotab Marketplace listings | **Verify against current spec sheets.** Model naming varies across sources (ZenCAM vs ZenduCAM) — confirm before publishing a model name. |
-| P-05 | ZenduIT company profile: Canadian, founded 2015, 10,000+ customers, 40,000+ connected vehicles | G | Company-published profile, reached via search summary | **Not yet verified at primary.** Found in a search summary, not on the page itself. Do not publish until confirmed on ZenduIT's own site or by the team. |
+| P-05 | ~~ZenduIT company profile: customer count and connected-vehicle count~~ | G | — | **RETIRED 2026-12-03.** Checked against the company's own website and could not be confirmed there. Moved to the retired list below. Do not use. |
 | P-06 | GoFleet secured $2.7M from FedDev Ontario | G | GoFleet product-update post, 2025 | Verify at primary. Useful for a partner-facing credibility line, not for a fleet-facing post. |
 
 ---
@@ -50,8 +50,22 @@ written as a spec, so it can be handed to whoever owns the warehouse.
 | D-04 | What does the channel actually win with? | Win/loss by partner, by objection recorded, 12 months. | Tells us which objection to write against instead of guessing. |
 | D-05 | Which assets precede a partner-sourced opportunity? | First-touch content asset on partner-registered deals. | Closes the measurement loop on the channel side, which is where the revenue is. |
 
-### Retired before first use
+### Retired
+- ~~"10,000+ customers, 40,000+ connected vehicles"~~ — Class G, retired
+  2026-12-03. Appeared in a search summary of a company profile. Checked
+  against ZenduIT's own website and not found there. It may well be accurate,
+  and it may be published somewhere I didn't reach — but a company-scale figure
+  that can't be traced to the company's own current material is not publishable,
+  least of all back at the company itself. If the team confirms it with a
+  source, it returns to Table 1 with that source attached.
+- ~~"Canadian, founded 2015"~~ — same source, same problem. Lower stakes, same
+  rule. Confirm before use.
 - ~~"20 to 40% fewer at-fault collisions in 12 months"~~ — Class S. Turned up
   in a vendor guide during research for this build, with no underlying study
   cited. Not usable. Logged here so nobody re-finds it and assumes it's clean.
 - ~~"Reduce downtime by up to 40%"~~ — Class E and "up to" is banned.
+
+### Why this list is in the repository
+Three entries, two of them retired by checking my own research rather than
+somebody else's. A proof library without a retired list is a library nobody
+has audited.

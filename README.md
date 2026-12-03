@@ -3,7 +3,7 @@
 An AI content operation that turns what a company hears into content, and turns
 the conversations that content starts back into signals.
 
-**→ [Read the full system](https://REPLACE-ME.github.io/signal-story-engine/)** *(enable GitHub Pages, then fix this link)*
+**→ [Read the full system](https://wiggy-eth.github.io/signal-story-engine/)**
 
 Built as a working portfolio piece, with a case study applied to
 **GoZen / ZenduIT** — fleet telematics, driver-facing AI video and IoT, sold
@@ -84,6 +84,10 @@ Built with no access to company systems. **No figure anywhere in this
 repository is attributed to ZenduIT, GoFleet or any of their customers.**
 Company facts came through web search summaries and each is flagged
 *verify at primary* in [`memory/proof-library.md`](memory/proof-library.md).
+One of them has since been checked and **retired** — a customer-count and
+connected-vehicle figure that could not be confirmed on the company's own
+site. The process ran on its own source material, which is the point of
+having one.
 Third-party sources named in the samples are real publications, cited the way
 the gate requires. What needs company data is written as a data request, not as
 a number.

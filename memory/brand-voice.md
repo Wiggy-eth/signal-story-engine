@@ -27,7 +27,7 @@ lines, and end on a question a fleet manager will actually answer.
 - Average under 18 words. Fragments are fine.
 - Active voice, named subjects. "We found," not "it was found."
 - No em-dash asides. No "not just X, but Y." No colon-then-reveal openers.
-- Numerals, in the units the fleet writes: 14 days, 40,000 vehicles, 3 channels.
+- Numerals, in the units the fleet writes: 14 days, 95 power units, 3 channels.
 - Never open on a rhetorical question.
 - Canadian spelling.
 
