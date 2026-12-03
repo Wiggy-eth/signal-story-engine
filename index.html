@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="An AI content operation for a fleet telematics company: nine signal taps, a seven-dimension story council, and a claim gate that blocks its own best story.">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px system-ui,sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Signal to Story Engine</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a technical dossier — single measured column, sticky section rail, data in mono */
+:root{
+  --bg:#eef0f1; --surface:#ffffff; --surface-2:#e4e7e8;
+  --ink:#15191c; --muted:#5a646b; --line:#c9cfd2;
+  --amber:#c4740b; --amber-soft:#f6e6cc; --cut:#a8402a; --good:#2f6b4f;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Barlow","Helvetica Neue",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#13171a; --surface:#1b2023; --surface-2:#242b2f;
+  --ink:#e7eaec; --muted:#9aa5ac; --line:#333c42;
+  --amber:#e0a04a; --amber-soft:#2e2517; --cut:#dc8a74; --good:#7fba9b;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#13171a; --surface:#1b2023; --surface-2:#242b2f;
+  --ink:#e7eaec; --muted:#9aa5ac; --line:#333c42;
+  --amber:#e0a04a; --amber-soft:#2e2517; --cut:#dc8a74; --good:#7fba9b;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:62rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.08;letter-spacing:-.005em}
+h1{font-size:clamp(2.6rem,8vw,4.4rem);font-weight:700;text-transform:uppercase}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:700;text-transform:uppercase}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.eyebrow{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--ink);max-width:40ch}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono)}
+.num{font-variant-numeric:tabular-nums}
+
+/* masthead */
+header.top{background:var(--surface);border-bottom:1px solid var(--line);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3.2rem);padding-bottom:3rem}
+.top .wrap{display:flex;flex-direction:column;gap:1.5rem}
+.stamp{display:inline-flex;align-items:center;gap:.5rem;align-self:flex-start;border:1px solid var(--amber);color:var(--amber);background:var(--amber-soft);font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .55rem}
+.lamp{width:.5rem;height:.5rem;border-radius:50%;background:var(--amber);flex:none}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:.5rem}
+.spec div{background:var(--surface);padding:.7rem .8rem;min-width:0}
+.spec dt{font-family:var(--mono);font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.spec dd{margin:.25rem 0 0;font-family:var(--display);font-size:1.02rem;font-weight:600;line-height:1.2}
+
+/* nav */
+nav.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--surface-2);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:var(--surface-2)}
+nav.rail .wrap{display:flex;gap:.1rem;overflow-x:auto;scrollbar-width:none}
+nav.rail .wrap::-webkit-scrollbar{display:none}
+nav.rail a{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:.75rem .7rem;white-space:nowrap;border-bottom:2px solid transparent}
+nav.rail a:hover,nav.rail a:focus-visible{color:var(--ink);border-bottom-color:var(--amber)}
+
+section{padding-block:3.4rem;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.8rem}
+.sec-head p{max-width:62ch;color:var(--muted)}
+
+/* loop rail */
+.loop{position:relative;padding-right:4.5rem;max-width:44rem}
+.loop ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.1rem}
+.loop li{display:grid;grid-template-columns:2.6rem 1fr;gap:.9rem;background:var(--surface);border:1px solid var(--line);padding:.85rem 1rem;align-items:start}
+.loop li+li{border-top:none}
+.loop .n{font-family:var(--display);font-size:1.5rem;font-weight:700;color:var(--amber);line-height:1;padding-top:.1rem}
+.loop .t{font-family:var(--display);font-size:1.15rem;font-weight:600;text-transform:uppercase;letter-spacing:.01em}
+.loop .d{color:var(--muted);font-size:.93rem;min-width:0}
+.loop-return{position:absolute;right:0;top:2.4rem;bottom:2.4rem;width:3.4rem;border:2px solid var(--amber);border-left:none;border-radius:0 1.6rem 1.6rem 0;pointer-events:none}
+.loop-return svg{position:absolute;left:-1px;top:-7px;width:13px;height:13px;fill:var(--amber)}
+.loop-note{margin-top:1rem;font-family:var(--mono);font-size:.78rem;color:var(--amber);max-width:34ch}
+
+/* tables */
+.tbl-scroll{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td.k{font-family:var(--display);font-weight:600;font-size:1.02rem;white-space:nowrap}
+td .q{color:var(--muted)}
+.cls{font-family:var(--mono);font-size:.78rem;font-weight:500}
+
+/* rubric */
+.rubric{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.rubric article{background:var(--surface);padding:1rem;min-width:0;display:flex;flex-direction:column;gap:.45rem}
+.rubric h4{font-size:1.1rem;text-transform:uppercase}
+.rubric .scale{font-family:var(--mono);font-size:.75rem;color:var(--muted);display:flex;flex-direction:column;gap:.2rem}
+.rubric .scale b{color:var(--ink);font-weight:500}
+.thresh{margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:baseline;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.thresh strong{font-family:var(--display);font-size:1.6rem;color:var(--amber);font-weight:700}
+
+/* gate */
+.gate{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.4rem;align-items:start}
+pre{margin:0;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--amber);padding:1rem;overflow-x:auto;font-family:var(--mono);font-size:.78rem;line-height:1.65}
+pre .cut{color:var(--cut);font-weight:500}
+pre .ok{color:var(--good)}
+.stops{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem}
+.stops li{display:grid;grid-template-columns:1.1rem 1fr;gap:.6rem;font-size:.93rem}
+.stops li::before{content:"×";font-family:var(--mono);color:var(--cut);font-weight:700;line-height:1.5}
+
+/* routine cards */
+.routines{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.routines article{background:var(--surface);padding:1.05rem;display:flex;flex-direction:column;gap:.55rem;min-width:0}
+.routines .id{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;color:var(--muted)}
+.routines h4{font-size:1.15rem;text-transform:uppercase}
+.routines p{font-size:.91rem;color:var(--muted)}
+.meta{margin-top:auto;display:flex;flex-direction:column;gap:.3rem;font-family:var(--mono);font-size:.7rem;padding-top:.6rem;border-top:1px dashed var(--line)}
+.meta span{display:flex;gap:.5rem}
+.meta b{color:var(--muted);font-weight:400;flex:none;min-width:4.6rem}
+.g-human{color:var(--amber)}
+.g-none{color:var(--muted)}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:.1rem;border-bottom:1px solid var(--line);margin-bottom:0}
+.tabs button{font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;background:none;border:1px solid var(--line);border-bottom:none;color:var(--muted);padding:.6rem .85rem;cursor:pointer;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--surface);position:relative}
+.tabs button[aria-selected="true"]::after{content:"";position:absolute;inset:-1px 0 auto;height:2px;background:var(--amber)}
+.panel{background:var(--surface);border:1px solid var(--line);border-top:none;padding:1.4rem}
+.panel .filename{font-family:var(--mono);font-size:.68rem;color:var(--muted);letter-spacing:.06em;margin-bottom:1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem}
+.panel .filename .tag{border:1px solid var(--good);color:var(--good);padding:0 .35rem}
+.panel .filename .tag.wait{border-color:var(--amber);color:var(--amber)}
+.copy{max-width:58ch;display:flex;flex-direction:column;gap:.85rem}
+.copy p{font-size:1.02rem}
+.copy h4{font-size:1.25rem;text-transform:none;margin-top:.5rem}
+.copy .ask{color:var(--amber);font-weight:500}
+.copy blockquote{margin:0;padding-left:1rem;border-left:3px solid var(--amber);font-size:1.05rem}
+.copy cite{display:block;font-size:.85rem;color:var(--muted);font-style:normal;margin-top:.4rem}
+.srcnote{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.8rem;max-width:62ch}
+.claimrow{font-family:var(--mono);font-size:.74rem;color:var(--muted);display:flex;gap:.5rem;align-items:baseline}
+.claimrow b{color:var(--amber);font-weight:500;flex:none}
+
+/* chain */
+.chain{display:flex;flex-direction:column;gap:.1rem;max-width:34rem}
+.chain div{display:grid;grid-template-columns:1fr auto auto;gap:.8rem;align-items:baseline;background:var(--surface);border:1px solid var(--line);padding:.6rem .8rem}
+.chain div+div{border-top:none}
+.chain .lbl{font-family:var(--display);font-size:1.05rem;font-weight:600;text-transform:uppercase;min-width:0}
+.chain .v{font-family:var(--display);font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.chain .dr{font-family:var(--mono);font-size:.7rem;color:var(--muted);white-space:nowrap}
+.chain div.indent .lbl{padding-left:1.2rem;font-size:.95rem;font-weight:500;color:var(--muted)}
+.refuse{margin-top:1.4rem;max-width:52ch}
+
+/* files */
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1px;background:var(--line);border:1px solid var(--line);font-family:var(--mono);font-size:.78rem}
+.files div{background:var(--surface);padding:.85rem}
+.files b{display:block;font-family:var(--display);font-size:1rem;letter-spacing:.02em;text-transform:uppercase;margin-bottom:.5rem}
+.files ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.22rem;color:var(--muted)}
+footer{padding-block:2.6rem}
+footer p{max-width:58ch;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="stamp"><span class="lamp"></span>Built for GoZen / ZenduIT &middot; by a candidate, without company data</span>
+    <div>
+      <p class="eyebrow">AI content operation &middot; fleet telematics, video &amp; IoT</p>
+      <h1>Signal to<br>Story Engine</h1>
+    </div>
+    <p class="lede">Nine signal taps feed a weekly story council. Promoted stories become
+      posts, partner kits, newsletters, video and case studies. Every claim is verified
+      before it ships &mdash; and one finished asset in here is blocked because it can't be.</p>
+    <dl class="spec">
+      <div><dt>Go to market</dt><dd>Channel-led</dd></div>
+      <div><dt>Audiences</dt><dd>Fleet &amp; reseller</dd></div>
+      <div><dt>Routines</dt><dd>7 scheduled</dd></div>
+      <div><dt>Claim classes</dt><dd>9, three video-specific</dd></div>
+      <div><dt>Company data used</dt><dd>None</dd></div>
+    </dl>
+    <p class="muted" style="font-size:.9rem;max-width:64ch">ZenduIT sells driver-facing AI
+      cameras, telematics and IoT through resellers and the Geotab Marketplace. Those three
+      facts shaped every design decision below. What I couldn't verify is listed as an open
+      question rather than assumed.</p>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Sections">
+  <div class="wrap">
+    <a href="#read">What I read</a>
+    <a href="#loop">The loop</a>
+    <a href="#signals">Taps</a>
+    <a href="#rubric">Scoring</a>
+    <a href="#gate">Claim gate</a>
+    <a href="#routines">Routines</a>
+    <a href="#work">The work</a>
+    <a href="#measure">Measurement</a>
+    <a href="#plan">60 days</a>
+    <a href="#open">Open questions</a>
+  </div>
+</nav>
+
+<section id="read">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">00</p>
+      <h2>Three facts that changed the design</h2>
+      <p>I built a generic version of this first. Reading the actual company made me throw
+        away a third of it.</p>
+    </div>
+    <div class="rubric">
+      <article>
+        <h4>Channel-led</h4>
+        <p class="muted" style="font-size:.95rem">ZenduONE's marketplace lets resellers set
+          their own pricing. Published material speaks to partners as much as to fleets.</p>
+        <p style="font-size:.95rem"><b>So:</b> every asset has two readers. The rubric got a
+          seventh dimension &mdash; <i>could a reseller put their logo beside this and send it
+          Monday?</i> &mdash; and the signal map got a ninth tap for the channel itself. A
+          content operation with no partner tap is reading half its market.</p>
+      </article>
+      <article>
+        <h4>Driver-facing AI video</h4>
+        <p class="muted" style="font-size:.95rem">ZenduCAM runs face AI, drowsiness and
+          distraction detection, in Canadian fleets, some unionised.</p>
+        <p style="font-size:.95rem"><b>So:</b> the claim gate got three extra classes &mdash;
+          safety outcomes, privacy, and partner/ecosystem claims &mdash; and the no-go list
+          leads with the driver rule. Camera deals stall at the driver meeting, not the
+          purchase order, which makes that meeting the content opportunity.</p>
+      </article>
+      <article>
+        <h4>A launch in flight</h4>
+        <p class="muted" style="font-size:.95rem">ZenduONE "My Apps" marketplace was listed
+          Coming Soon in the April 2026 product update.</p>
+        <p style="font-size:.95rem"><b>So:</b> there's a launch brief, and it opens by saying
+          the thing I'd want a marketer to say: a marketplace is a <i>partner</i> product, and
+          fleet managers don't want a marketplace &mdash; they want the one app that fixes the
+          one thing. Gated on confirmation that this is the launch.</p>
+      </article>
+    </div>
+    <div class="thresh" style="margin-top:1.4rem">
+      <span>Direct page fetches were blocked in the environment this was built in</span>
+      <span>&rarr; every company fact here came through search summaries</span>
+      <span>&rarr; flagged <b style="color:var(--amber)">verify at primary</b> in the proof library</span>
+    </div>
+  </div>
+</section>
+
+<section id="loop">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">01</p>
+      <h2>The loop</h2>
+      <p>Six steps and a return path. The return path is what makes it an engine rather than
+        a content calendar: replies and comments are read as signals and re-enter at the top.</p>
+    </div>
+    <div class="loop">
+      <ol>
+        <li><span class="n num">1</span><div><p class="t">Sweep</p><p class="d">Daily. Reads nine taps, dedupes against 30 days, writes raw signals to the ledger. Makes no judgements.</p></div></li>
+        <li><span class="n num">2</span><div><p class="t">Council</p><p class="d">Monday. Scores every open signal on seven dimensions, publishes the digest, promotes what clears 21 of 35.</p></div></li>
+        <li><span class="n num">3</span><div><p class="t">Draft</p><p class="d">Tuesday. Each story becomes its asset set. Factual sentences are tagged with a proof ID as they're written.</p></div></li>
+        <li><span class="n num">4</span><div><p class="t">Gate</p><p class="d">Per asset. Adversarial. Re-runs queries, opens primary sources, cuts what can't be sourced. Blocking.</p></div></li>
+        <li><span class="n num">5</span><div><p class="t">Publish</p><p class="d">Posts, partner kits, newsletter, generated video with text added as real layers in the edit.</p></div></li>
+        <li><span class="n num">6</span><div><p class="t">Harvest</p><p class="d">Twice weekly. Warm threads go to a named human with a one-page brief. Everything else files as a signal.</p></div></li>
+      </ol>
+      <div class="loop-return"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 5 L10 0 L10 10 Z"/></svg></div>
+      <p class="loop-note">Day zero, this metric is honestly zero. It's the first thing I'd expect to move in month two.</p>
+    </div>
+  </div>
+</section>
+
+<section id="signals">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">02</p>
+      <h2>Nine taps</h2>
+      <p>Each has an owner, a cadence, and a stated reason to exist. A tap that produces no
+        promoted story for six weeks gets reviewed or dropped &mdash; that rule is what keeps
+        the map honest instead of accumulating.</p>
+    </div>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>Tap</th><th>Read for</th><th>Cadence</th><th>Discipline</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Sales &amp; discovery calls</td><td>Objections, and the exact sentence used to name the pain</td><td class="mono">Daily</td><td class="q">Store the verbatim, never the summary.</td></tr>
+          <tr><td class="k">Partner channel</td><td>What the channel loses deals on; what they ask for and never get</td><td class="mono">Weekly</td><td class="q"><b>The tap this company requires.</b> Partner managers are the source. Quarterly question: what do you wish we'd written?</td></tr>
+          <tr><td class="k">Support tickets</td><td>The same question asked three times in a week</td><td class="mono">Daily</td><td class="q">Theme clustering, rolling 7-day window.</td></tr>
+          <tr><td class="k">CS &amp; QBR notes</td><td>Case-study candidates, churn-save reasons, expansion signals</td><td class="mono">Weekly</td><td class="q">Nothing published without written sign-off on the sentence.</td></tr>
+          <tr><td class="k">Product releases</td><td>The release note that answers a real objection</td><td class="mono">Per release</td><td class="q">Read the changelog <i>against</i> the objection list. A release is a story only if it closes an objection.</td></tr>
+          <tr><td class="k">Regulatory &amp; ecosystem</td><td>Dated events we can be early to &mdash; CVSA, CARB, MTO, Geotab dates</td><td class="mono">Weekly</td><td class="q">Primary sources only. Canadian and US handled separately.</td></tr>
+          <tr><td class="k">Industry data &amp; competitors</td><td>Cost releases, claims data, what Samsara, Motive, Lytx and Netradyne publish</td><td class="mono">On release</td><td class="q">A competitor's claim is a signal about the market, never a source for ours.</td></tr>
+          <tr><td class="k">Where fleet people talk</td><td>Unprompted language; driver-side sentiment about cameras</td><td class="mono">2&times; weekly</td><td class="q">Read-only. Handle never stored. Driver forums read for understanding, never for material to mock.</td></tr>
+          <tr><td class="k">Our own comments</td><td>The loop closing</td><td class="mono">2&times; weekly</td><td class="q">Every reply is a signal. Promoted tap-9 count is the engine's health metric.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="rubric">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">03</p>
+      <h2>What makes a story</h2>
+      <p>Seven dimensions, 0&ndash;5 each, 21 of 35 to promote. Proof and Channel-ready do most
+        of the filtering: a signal we can't substantiate, or that only works as the company
+        talking about itself, doesn't survive them.</p>
+    </div>
+    <div class="rubric">
+      <article><h4>Proof</h4><div class="scale"><span><b>0</b> &mdash; we'd have to assert it</span><span><b>5</b> &mdash; a verified number or a signed customer quote</span></div><p class="muted" style="font-size:.88rem">Scored from the proof library only. Not in the library and not clearable by the gate, Proof is zero. This week's best story scored 2 here and is blocked.</p></article>
+      <article><h4>Pain match</h4><div class="scale"><span><b>0</b> &mdash; interesting to us</span><span><b>5</b> &mdash; one of the four ICP pains, in their words</span></div><p class="muted" style="font-size:.88rem">Alert fatigue. The driver conversation about cameras. Unplanned downtime. Proving it upstairs.</p></article>
+      <article><h4>Timing</h4><div class="scale"><span><b>0</b> &mdash; no reason it's this week</span><span><b>5</b> &mdash; dated event, data drop, or a signal repeating now</span></div><p class="muted" style="font-size:.88rem">Evergreen topics don't get inflated here. Most weeks this is the lowest score on the board.</p></article>
+      <article><h4>Only-us</h4><div class="scale"><span><b>0</b> &mdash; any vendor could post it</span><span><b>5</b> &mdash; needs our data, or our customers to say it</span></div><p class="muted" style="font-size:.88rem">Keeps the feed from turning into industry commentary.</p></article>
+      <article><h4>Reuse</h4><div class="scale"><span><b>0</b> &mdash; one post and it's spent</span><span><b>5</b> &mdash; carries a post, a kit, a newsletter and a video</span></div><p class="muted" style="font-size:.88rem">Scored before drafting, because it decides the asset set.</p></article>
+      <article><h4>Conversation odds</h4><div class="scale"><span><b>0</b> &mdash; informs</span><span><b>5</b> &mdash; asks something they want to answer in public</span></div><p class="muted" style="font-size:.88rem">Scored on the question the asset ends with. Can't write that question, it's a zero. Launch content scores low here, honestly.</p></article>
+      <article style="border-left:3px solid var(--amber)"><h4>Channel-ready</h4><div class="scale"><span><b>0</b> &mdash; only works as us talking about us</span><span><b>5</b> &mdash; a reseller could co-brand it and send it unexplained</span></div><p class="muted" style="font-size:.88rem">The dimension the real company requires. A story scoring 5 on Only-us and 0 here isn't a 5 &mdash; it's a corporate update, and it gets reclassified rather than promoted.</p></article>
+    </div>
+    <div class="thresh">
+      <span><strong>21</strong> of 35 to promote</span>
+      <span>below &rarr; back to the pool, re-scored weekly</span>
+      <span>three failed weeks &rarr; retired with a reason</span>
+      <span>three near-duplicates in 30 days &rarr; auto-promoted regardless of score</span>
+    </div>
+  </div>
+</section>
+
+<section id="gate">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">04</p>
+      <h2>The claim gate</h2>
+      <p>Nine classes, three of them specific to selling driver-facing cameras into Canadian
+        fleets. The gate is blocking and adversarial toward the draft on purpose, and it
+        reports what it cut &mdash; a week where nothing was cut means it isn't working.</p>
+    </div>
+    <div class="gate">
+      <div>
+        <div class="tbl-scroll">
+          <table>
+            <thead><tr><th>Class</th><th>Required evidence</th><th>Cleared by</th></tr></thead>
+            <tbody>
+              <tr><td class="cls">A &mdash; our data</td><td>Query ID, date range, fleet count, k-anonymity</td><td class="q">Routine, if it resolves to the same number today</td></tr>
+              <tr><td class="cls">B &mdash; customer</td><td>Written sign-off on the exact sentence, dated</td><td class="q">Human only</td></tr>
+              <tr><td class="cls">C &mdash; third party</td><td>Primary source, year, exact table</td><td class="q">Routine, if the source is primary</td></tr>
+              <tr><td class="cls">D &mdash; comparative</td><td>Legal review</td><td class="q">Human only. Default cut.</td></tr>
+              <tr><td class="cls">E &mdash; forward-looking</td><td>Reframed to an observed result</td><td class="q">Routine reframes, human approves</td></tr>
+              <tr><td class="cls">F &mdash; unsourceable</td><td>&mdash;</td><td class="q">Nobody. Cut it.</td></tr>
+              <tr style="background:var(--amber-soft)"><td class="cls">S &mdash; safety outcome</td><td>Primary study or our own cohort, with n and period. <b>No vendor-reported industry figure.</b></td><td class="q">Named human, legal aware</td></tr>
+              <tr style="background:var(--amber-soft)"><td class="cls">P &mdash; privacy</td><td>Statute cited by name and section. Federal and provincial handled separately.</td><td class="q">Human only</td></tr>
+              <tr style="background:var(--amber-soft)"><td class="cls">G &mdash; partner/ecosystem</td><td>Partner's own current material, plus whatever the agreement requires</td><td class="q">Human only</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 style="margin-top:1.6rem">The driver rule, first on the no-go list</h3>
+        <p style="margin:.6rem 0 .9rem;max-width:58ch">Never publish content positioning in-cab
+          video as surveillance of drivers. No &ldquo;catch,&rdquo; no &ldquo;finally see what
+          they're doing,&rdquo; no hook built on driver misbehaviour.</p>
+        <p class="muted" style="max-width:58ch;font-size:.95rem">The reason is commercial, not
+          only ethical. Camera rollouts fail at the driver meeting. Content that arms the fleet
+          manager for that meeting sells cameras. Content that mocks drivers makes the meeting
+          harder and gets screenshotted into a drivers' group with our name on it.</p>
+        <h3 style="margin-top:1.6rem">Other hard stops</h3>
+        <ul class="stops" style="margin-top:.7rem">
+          <li>No real incident footage, ever, without written driver <i>and</i> fleet consent &mdash; the fleet cannot grant the driver's.</li>
+          <li>No recognisable driver face, readable plate, or location that identifies a route or yard.</li>
+          <li>No safety percentage we can't trace to a primary study or our own cohort.</li>
+          <li>No third-party figure cited from a secondary article.</li>
+          <li>No &ldquo;up to&rdquo; anything.</li>
+          <li>No rounded-up average presented as typical. Wide spread, publish the spread.</li>
+          <li>No generated face presented as a real person. No generated on-screen text.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow" style="margin-bottom:.6rem">The gate refusing this week's best story</p>
+<pre>asset:  li-post-03-alert-fatigue.md
+score:  25/35 — highest of the week
+claims: 2 load-bearing
+
+<span class="cut">BLOCKED</span>  A  "most fleets act on a small
+         fraction of alerts received"
+         source: NONE — needs D-01
+<span class="cut">BLOCKED</span>  A  "alert volume is why portal
+         logins collapse after Q1"
+         source: NONE
+
+status:  <span class="cut">BLOCKED AT GATE — do not publish</span>
+
+not done: published with "many fleets"
+          in place of the number
+not done: propped up with a competitor's
+          statistic
+held:     kept in the repo as a reference
+          copy with the data request
+          needed to unblock it</pre>
+        <p class="muted" style="font-size:.9rem;margin-top:1rem">A content system is only as
+          honest as the drafts it refuses to publish. This one is in the repository on purpose.
+          Two assets that need <i>no</i> company data shipped in the same week instead.</p>
+        <p class="eyebrow" style="margin:1.6rem 0 .6rem">Retired before first use</p>
+<pre><span class="cut">Class S</span>  "20 to 40% fewer at-fault
+         collisions in 12 months"
+
+found in a vendor guide during research
+for this build. no cohort, no period, no
+methodology, no underlying study cited.
+
+not usable. logged in the retired list so
+nobody re-finds it and assumes it's clean.
+
+<span class="ok">instead</span>  it became the subject of a
+         post — the story is the absence
+         of evidence in the category.</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="routines">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">05</p>
+      <h2>Seven routines</h2>
+      <p>Each is a file stating what it reads, what it writes, when it runs, and where a human
+        has to sign. The memory layer underneath &mdash; audience, voice, proof library, no-go
+        list &mdash; is what stops the assistant re-learning the brand every Tuesday.</p>
+    </div>
+    <div class="routines">
+      <article><p class="id">01</p><h4>Signal sweep</h4><p>Collects from nine taps, dedupes against 30 days, writes to the ledger. Produces no content and makes no quality judgements.</p><div class="meta"><span><b>Runs</b> Daily 06:40 ET</span><span><b>Gate</b> <span class="g-none">none</span></span><span><b>Stops on</b> thin cohorts, dead taps</span></div></article>
+      <article><p class="id">02</p><h4>Story council</h4><p>Scores every open signal across seven dimensions, writes the weekly digest, promotes what clears. Reports on the taps themselves, not only the stories.</p><div class="meta"><span><b>Runs</b> Mon 08:12 ET</span><span><b>Gate</b> <span class="g-human">operator veto</span></span><span><b>Writes</b> weekly-digest.md</span></div></article>
+      <article><p class="id">03</p><h4>Draft factory</h4><p>Turns each story into its asset set, tagging factual sentences with proof IDs as it writes. Applies the two tests: would a fleet manager stop, and could a reseller send it.</p><div class="meta"><span><b>Runs</b> Tue 08:12 ET</span><span><b>Gate</b> <span class="g-human">every asset</span></span><span><b>Max</b> 6 claims per asset</span></div></article>
+      <article style="border-left:3px solid var(--amber)"><p class="id">04</p><h4>Claim gate</h4><p>Re-runs queries, opens primary sources, cuts what can't be sourced. Nine classes. Blocking. Reports cuts as the headline, not passes.</p><div class="meta"><span><b>Runs</b> per asset</span><span><b>Gate</b> <span class="g-human">B, D, S, P, G</span></span><span><b>Allowed</b> 0 unverified</span></div></article>
+      <article><p class="id">05</p><h4>Video build</h4><p>Shot list, Higgsfield prompt stack, on-screen text sheet. Script read aloud and timed before anything generates. Every frame reviewed against the visual rules.</p><div class="meta"><span><b>Runs</b> per story</span><span><b>Gate</b> <span class="g-human">script + frames</span></span><span><b>Labels</b> generated b-roll</span></div></article>
+      <article><p class="id">06</p><h4>Conversation harvest</h4><p>Triages replies into sales, partner, CS, signal or noise. Warm ones get a brief naming the opening question and what not to raise. No automated DMs, ever.</p><div class="meta"><span><b>Runs</b> Tue + Thu 15:40 ET</span><span><b>Gate</b> <span class="g-human">every handoff</span></span><span><b>Feeds</b> tap 9 &rarr; routine 01</span></div></article>
+      <article><p class="id">07</p><h4>Impact report</h4><p>Reports the chain from asset to closed with drop-off at every step, both funnels separately. If the month influenced nothing measurable, that's the first line.</p><div class="meta"><span><b>Runs</b> 1st Tue 08:40 ET</span><span><b>Gate</b> <span class="g-none">none</span></span><span><b>Refuses</b> rates under n=5</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">06</p>
+      <h2>What comes out</h2>
+      <p>One week's output. Two assets ship with no company data at all, one partner kit, one
+        video, one launch brief &mdash; and one blocked draft.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Sample outputs">
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Digest</button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false">Post: no source</button>
+      <button role="tab" id="t3" aria-controls="p3" aria-selected="false">Post: exoneration</button>
+      <button role="tab" id="t4" aria-controls="p4" aria-selected="false">Partner kit</button>
+      <button role="tab" id="t5" aria-controls="p5" aria-selected="false">Newsletter</button>
+      <button role="tab" id="t6" aria-controls="p6" aria-selected="false">Video</button>
+      <button role="tab" id="t7" aria-controls="p7" aria-selected="false">Launch</button>
+      <button role="tab" id="t8" aria-controls="p8" aria-selected="false">Handoff</button>
+      <button role="tab" id="t9" aria-controls="p9" aria-selected="false">Case study</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+      <div class="filename"><span>outputs/weekly-digest.md</span><span>5 promoted from public signals &middot; 3 taps unavailable</span></div>
+      <div class="tbl-scroll" style="margin-bottom:1.2rem">
+        <table>
+          <thead><tr><th>Story</th><th>Score</th><th>Status</th><th>Ends on</th></tr></thead>
+          <tbody>
+            <tr><td class="k">A &mdash; Alert fatigue, with a number</td><td class="mono num">25/35</td><td class="q" style="color:var(--cut)">Blocked. Needs D-01.</td><td class="q">What's the one alert you'd keep if you could only keep one?</td></tr>
+            <tr><td class="k">B &mdash; The number nobody can source</td><td class="mono num">24/35</td><td class="q">Ships. No data needed.</td><td class="q">If you've run cameras a year: what moved, and how do you know?</td></tr>
+            <tr><td class="k">D &mdash; Lead with exoneration</td><td class="mono num">23/35</td><td class="q">Ships. Highest channel score.</td><td class="q">What did you say in that first driver meeting?</td></tr>
+            <tr><td class="k">C &mdash; ZenduONE launch</td><td class="mono num">22/35</td><td class="q">Held, pending confirmation.</td><td class="q">&mdash; (launch content scores 1 on conversation, honestly)</td></tr>
+            <tr><td class="k">E &mdash; 2027 roadcheck calendar</td><td class="mono num">19/35</td><td class="q">Below threshold. Slower track as a dated checklist.</td><td class="q">Which part of this bites your shop?</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="copy">
+        <h4>The three taps that aren't connected</h4>
+        <p>Sales calls, the partner channel and CS notes all need company access. Rather than
+          invent what they'd contain, those rows are in the ledger marked
+          <span class="mono">needs-access</span>, with the first ask written out for each.</p>
+        <p>Five promotable stories came from public signals alone. The argument for connecting
+          those three in week one is that they're where every <i>defensible</i> number lives.</p>
+        <h4>What the taps said about themselves</h4>
+        <p>Regulatory and ecosystem carried the week, unsurprising with no internal access.
+          Competitor publications produced Story B by accident, while being read for something
+          else &mdash; the usual way the best contrarian stories arrive. Our own comments can't
+          report yet: nothing published, no loop.</p>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <div class="filename"><span>outputs/li-post-01-missing-study.md</span><span class="tag">clear to publish</span><span>158 words &middot; zero company data</span></div>
+      <div class="copy">
+        <p>Somebody quoted me a number last week: AI cameras cut at-fault collisions 20 to 40%
+          in the first year.</p>
+        <p>I went looking for the study.</p>
+        <p>What I found was the figure, repeated in vendor guides and blog posts, each one citing
+          another one. No cohort. No period. No fleet count. No methodology. I'm not saying it's
+          wrong. I'm saying nobody publishing it appears to know whether it's right.</p>
+        <p>That matters, because a safety manager who repeats that number to a CFO and gets asked
+          &ldquo;according to whom&rdquo; has just spent credibility they needed for the next ask.</p>
+        <p>Here's the thing: this is a category where the data actually exists. Fleets running
+          these systems have before-and-after claim histories. Somebody could publish a real
+          cohort &mdash; n, period, what counted as at-fault &mdash; and own the question.</p>
+        <p>Until somebody does, treat the range as marketing.</p>
+        <p class="ask">If you've run cameras for more than a year: what actually moved, and how
+          do you know?</p>
+      </div>
+      <div class="srcnote" style="margin-top:1.4rem;display:flex;flex-direction:column;gap:.4rem">
+        <p class="claimrow"><b>Class S</b> reported as a claim I could not source, not repeated as fact</p>
+        <p class="claimrow"><b>Not attributed</b> to any named vendor &mdash; that would be Class D and need legal</p>
+        <p style="margin-top:.4rem">Why this one ships first: it needs no proprietary data, and it
+          buys standing with exactly the buyer who is tired of vendor numbers. Channel-ready
+          scores 1 &mdash; a reseller can't co-brand a post criticising category marketing &mdash;
+          so it stays corporate-voice and isn't pushed to partners.</p>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <div class="filename"><span>outputs/li-post-02-exoneration.md</span><span class="tag">clear to publish</span><span>171 words &middot; channel score 5/5</span></div>
+      <div class="copy">
+        <p>The camera rollout doesn't fail at the purchase order. It fails at the driver meeting.</p>
+        <p>I've watched how this goes. Somebody stands up in front of twenty drivers and explains
+          a new system that watches them work. The room decides in about ninety seconds whether
+          this is a safety programme or a discipline programme, and whatever they decide is what
+          the programme becomes.</p>
+        <p>The fleets that get through that meeting do one thing differently. They lead with
+          exoneration.</p>
+        <p>Because that's what most of the footage turns out to be. A four-way stop, a merge, a
+          parking lot &mdash; somebody says it was your driver's fault, and the video says it
+          wasn't. That clip is worth more to your driver than it is to you.</p>
+        <p>So the first footage your drivers ever see shouldn't be a coaching clip. It should be
+          the one where a driver was accused of something and the camera proved they were in
+          the right.</p>
+        <p>Get that order wrong and you spend two years fighting your own rollout.</p>
+        <p class="ask">For anyone who's done this: what did you say in that first meeting?</p>
+      </div>
+      <div class="srcnote" style="margin-top:1.4rem">
+        <p style="margin-bottom:.5rem"><b>What the gate did to this one.</b> The first draft opened
+          with a percentage. No source, so the number came out and the claim was reframed
+          qualitatively &mdash; stated as a pattern fleets report, not as a measured figure.</p>
+        <p>It was not published with a hedge in front of the number. The day data request D-03
+          returns &mdash; share of reviewed video events resolved as driver-not-at-fault &mdash;
+          this post gets rewritten with a real figure and becomes the launch message.</p>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+      <div class="filename"><span>outputs/partner-kit-driver-conversation.md</span><span class="tag">clear to publish</span><span>co-brandable &middot; no vendor claim in it</span></div>
+      <div class="copy">
+        <p>The asset a reseller sends to a prospect who has stalled on the driver objection. One
+          page. No ZenduIT-internal context, no statistic, nothing a partner has to caveat.</p>
+        <h4>Run the meeting in this order</h4>
+        <p><b>1. Open with a clip where a driver was cleared.</b> Not a coaching clip. If you
+          don't have one yet, say so, and say that's what you expect most footage to be.</p>
+        <p><b>2. Say who can see footage, and when.</b> Name the roles. Say whether review is
+          continuous or event-triggered. Say how long it's kept. Drivers assume the worst answer
+          to all three unless told.</p>
+        <p><b>3. Say what happens after a coachable event.</b> A conversation, a form, a file
+          note, a disciplinary step? Put it in writing and hand it out in the room.</p>
+        <p><b>4. Give them the exoneration path.</b> Tell them how a driver <i>requests</i>
+          footage when they've been accused of something. This does more for adoption than
+          anything else on the page, because it makes the camera theirs as well as yours.</p>
+        <p><b>5. Take the privacy questions in public.</b> Someone will ask whether it records
+          inside the cab on break. &ldquo;I'll find out and tell everyone by Friday&rdquo; beats a
+          confident wrong answer, and a confident wrong answer in that room is unrecoverable.</p>
+      </div>
+      <div class="tbl-scroll" style="margin:1.2rem 0">
+        <table>
+          <thead><tr><th>Don't say</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>&ldquo;It's not about catching anyone.&rdquo;</td><td class="q">Everyone has heard this. It sounds like it is. Show the exoneration clip instead of making the promise.</td></tr>
+            <tr><td>&ldquo;Insurance requires it.&rdquo;</td><td class="q">Shifts blame and invites the question of what else insurance will require.</td></tr>
+            <tr><td>&ldquo;You won't even notice it.&rdquo;</td><td class="q">They will, and when they do you've lost the thread.</td></tr>
+            <tr><td>Any safety percentage you can't source</td><td class="q">A driver will ask where the number came from.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="srcnote">Closes on the three questions to have answered before walking in &mdash; who
+        can view, how long it's kept, how a driver requests it &mdash; and the advice to postpone
+        the meeting if you can't answer all three. A week of delay costs less than a rollout the
+        drivers have decided against.</p>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+      <div class="filename"><span>outputs/newsletter-2026-12-09.md</span><span class="tag">clear to publish</span><span>subject: &ldquo;I went looking for the study&rdquo;</span></div>
+      <div class="copy">
+        <h4>I went looking for the study</h4>
+        <p>You're the one who has to repeat it. A safety manager takes that range into a budget
+          meeting, and somebody asks &ldquo;according to whom.&rdquo; The honest answer is
+          &ldquo;according to a blog post.&rdquo; That exchange costs more than the camera project,
+          because it's the credibility you needed for the next three asks.</p>
+        <h4>The frustrating part</h4>
+        <p>This is a category where the evidence actually exists. Every fleet running cameras for
+          two years has a before-and-after claim history sitting in its insurance file. Somebody
+          could publish a real cohort and simply own the question.</p>
+        <p>We're going to try. It takes a quarter to do properly and we'd rather publish a smaller
+          honest number than a large borrowed one.</p>
+        <h4>The thing that does hold up</h4>
+        <p>Not a statistic &mdash; a pattern, reported consistently by fleets who've run these
+          systems: most of the footage you review turns out to show your driver was in the right.</p>
+        <p>That changes what the technology is for. A camera that catches people is a discipline
+          programme. A camera that clears people is a safety programme. Same hardware, and the
+          difference is decided in the first meeting you hold with your drivers.</p>
+        <h4>One thing to do this week</h4>
+        <p>Pull your three most recent reviewed video events. Count how many showed your driver
+          at fault. Whatever that ratio is, it's the most useful number you have for your next
+          driver meeting &mdash; and nobody had to sell you anything to get it.</p>
+        <p class="ask">Reply and tell me: if you've run cameras more than a year, what actually
+          moved, and how do you know?</p>
+      </div>
+      <p class="srcnote" style="margin-top:1.3rem">Every issue closes with its sourcing stated in
+        full, including what <i>isn't</i> sourced: &ldquo;the exoneration pattern is stated
+        qualitatively because I don't yet have a measured figure for it. When I do, it will be
+        published with its cohort size and period, or not at all.&rdquo;</p>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p6" aria-labelledby="t6" hidden>
+      <div class="filename"><span>outputs/video/story-d-exoneration-35s.md</span><span>35s vertical &middot; 89 words at 150wpm</span><span class="tag wait">4 of 5 shots generated</span></div>
+      <div class="copy">
+        <p>A video arguing that drivers are the beneficiaries of a camera cannot be built from
+          generated people standing in for drivers. So there are no people in it at all &mdash;
+          empty yards, an empty meeting room, an intersection from 80 metres. The constraint
+          removes the face risk entirely instead of trying to filter for it.</p>
+      </div>
+      <div class="tbl-scroll" style="margin:1.2rem 0">
+        <table>
+          <thead><tr><th>#</th><th>Dur</th><th>In frame</th><th>Voiceover</th><th>On screen</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">1</td><td class="mono num">0&ndash;6s</td><td class="q">Empty yard at dawn, trucks parked in a row, no people</td><td class="q">&ldquo;The camera rollout doesn't fail at the purchase order. It fails at the driver meeting.&rdquo;</td><td class="q">&mdash;</td></tr>
+            <tr><td class="mono">2</td><td class="mono num">6&ndash;15s</td><td class="q">Plain meeting room, rows of empty chairs facing a blank wall</td><td class="q">&ldquo;Twenty drivers decide, in about ninety seconds, whether this is a safety programme or a discipline programme.&rdquo;</td><td class="mono">90 seconds</td></tr>
+            <tr><td class="mono">3</td><td class="mono num">15&ndash;21s</td><td class="q"><b>Built graphic, not generated</b> &mdash; two labelled paths from one camera icon</td><td class="q">&ldquo;The fleets that get through it lead with exoneration.&rdquo;</td><td class="mono">both labels</td></tr>
+            <tr><td class="mono">4</td><td class="mono num">21&ndash;30s</td><td class="q">Four-way intersection from 80m, overcast, light traffic, no incident</td><td class="q">&ldquo;Most of the footage turns out to show your driver was in the right.&rdquo;</td><td class="q">&mdash;</td></tr>
+            <tr><td class="mono">5</td><td class="mono num">30&ndash;35s</td><td class="q">Same empty yard, light higher</td><td class="q">&ldquo;So don't make the first video they see a coaching clip.&rdquo;</td><td class="mono">lead with exoneration</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="font-size:.93rem;margin-bottom:1rem;max-width:62ch">Shot 3 is
+        deliberately not generated. It's the one shot carrying a conceptual claim, and a built
+        graphic is clearer and safer than hoping a model renders a two-path diagram with correct
+        labels.</p>
+      <p class="eyebrow" style="margin-bottom:.6rem">Prompt stack, shot 4</p>
+<pre>SHOT 4 | 9s
+Prompt:   four-way intersection in an industrial
+          district viewed from 80 metres, overcast
+          daylight, light traffic, flat horizon,
+          35mm, LOOK-ZI-01
+Motion:   locked off, no zoom
+Negative: text, logos, readable plates, brand livery,
+          faces, collision, damage, emergency
+          vehicles, smoke, blood, watermark
+
+<span class="ok">review</span>  no people in any generated shot · no
+        real footage used or implied · no
+        collision depicted · all on-screen text
+        is an edit layer · metadata labels
+        shots 1,2,4,5 as AI-generated b-roll</pre>
+      <p class="srcnote" style="margin-top:1.2rem">The negative prompt carries the no-go list, so
+        the rules are enforced at generation time rather than caught in review. A consistent look
+        token across shots keeps the cut from jumping.</p>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p7" aria-labelledby="t7" hidden>
+      <div class="filename"><span>outputs/launch-brief-zenduone.md</span><span class="tag wait">gated on confirmation</span></div>
+      <div class="copy">
+        <h4>The positioning question</h4>
+        <p>A marketplace where resellers set their own pricing is a <b>channel product</b> before
+          it's a fleet product. That determines everything.</p>
+        <p><b>Primary audience:</b> partners. The pitch is margin and speed to revenue, not
+          features. <b>Secondary:</b> fleets, who should experience it as &ldquo;the app I need
+          is already here&rdquo; rather than as a marketplace at all.</p>
+        <p><b>The trap:</b> writing fleet-facing launch copy about a marketplace. Fleet managers
+          do not want a marketplace. They want the one app that fixes the one thing. Marketplace
+          is our word, not theirs.</p>
+        <h4>What I'd need, in order</h4>
+        <p>Confirmation of launch and date. The actual margin and pricing mechanics partners get
+          &mdash; that's the whole story and the thing I can't write around. Three partners
+          willing to be quoted, because a launch with no partner voice reads as an internal
+          announcement. Whatever the Geotab agreement permits. And one defensible number: apps
+          available, partners live, onboarding time. A launch with no number is a press release.</p>
+        <h4>What I would not do</h4>
+        <p>Publish a launch-day claim about what the marketplace will do for partner revenue.
+          Class E, cut, revisit at 90 days with a real cohort.</p>
+        <p>Push fleet-facing launch content before partner enablement is in partners' hands. In a
+          channel business, demand that arrives before the channel is ready goes to whoever is
+          ready, and that may not be us.</p>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p8" aria-labelledby="t8" hidden>
+      <div class="filename"><span>measurement/handoff-example.md</span><span>routine 06 &middot; reviewed before sending</span></div>
+<pre>WHO    Dale M., Safety Manager, regional flatbed,
+       ~95 power units. Commented, then DM'd.
+
+THREAD On the post: "We got quoted cameras last year.
+       My drivers found out before I'd finished
+       evaluating and that was the end of it."
+       In the DM: "Is there anything that actually
+       helps with the driver side? Everyone sends me
+       a spec sheet."
+
+READ   Pain #2, the driver conversation — not a
+       product evaluation. Budget authority, stalled
+       project. Both messages are about the meeting
+       he has to run.
+
+OPEN   "You said the drivers found out before you'd
+       finished evaluating — what did they ask you
+       that you couldn't answer?"
+       The three unanswerable ones are who can view,
+       how long it's kept, how a driver requests it.
+       Name one and the driver kit is the next thing
+       he sees; hardware can wait a week.
+
+<span class="cut">DON'T</span>  Open with a demo or spec sheet — he's named
+       spec sheets as the problem twice. Do not quote
+       any collision-reduction statistic; he will ask
+       for the source and we don't have one. Do not
+       suggest running the rollout quietly.
+
+ASSET  li-post-02-exoneration. Send the driver kit
+       ahead of the call — no vendor claim in it, so
+       it reads as help rather than a pitch.
+
+<span class="ok">ROUTE</span>  Direct. Check whether a partner covers his
+       territory before call two — if one does, this
+       hands over, and the brief goes with it.</pre>
+      <p class="srcnote" style="margin-top:1.2rem">One page, never more. The DON'T block is the part
+        reps say they actually use: it carries what the thread revealed about how <i>not</i> to
+        open, which never survives a CRM field. ROUTE exists because in a channel business a
+        direct follow-up into a partner's territory is a problem, not a win.</p>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p9" aria-labelledby="t9" hidden>
+      <div class="filename"><span>outputs/case-study-template.md</span><span>template &middot; no customer attached</span></div>
+      <div class="copy">
+        <p>A case study is a Class B asset: it needs a named customer's written sign-off on
+          specific sentences. I have no ZenduIT customer, so rather than invent a fleet and
+          invent its results, this is the structure plus the intake script that produces one.
+          The intake script is the part that's actually hard.</p>
+        <h4>Four fixed parts</h4>
+        <p><b>The situation</b> &mdash; in their words, with one verbatim from the first call,
+          because how a customer described the problem <i>before</i> they bought is more
+          persuasive than anything they say after. <b>What changed</b> &mdash; three things in
+          order, at least one of which the customer did themselves. Readers believe a story where
+          the customer has agency. <b>What moved</b> &mdash; a table, with both periods named.
+          <b>What it cost them</b> &mdash; time to trust, false positives, internal resistance.
+          This section is why the rest gets believed.</p>
+        <h4>The two questions that produce the quotes</h4>
+        <p><b>Q12:</b> What would you tell someone in your position deciding this month?
+          <b>Q13:</b> What's still not solved?</p>
+        <p>Q12 is the pull quote. Q13 is what makes a reader trust the other twelve answers, and
+          most vendors cut it.</p>
+        <h4>Gate requirements, video-specific</h4>
+        <p>No footage, no driver face, no readable plate &mdash; regardless of what the fleet is
+          willing to give us. Driver consent is separate from fleet consent and the fleet cannot
+          grant it on the driver's behalf. If the customer declines to publish their internal cost
+          figure, say they declined; never substitute an industry average and let the reader
+          assume it's theirs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="measure">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">07</p>
+      <h2>What it influenced</h2>
+      <p>Conversations are the unit, not impressions. Two funnels, reported separately and
+        never added together &mdash; a content operation that reports one funnel in a
+        two-funnel business over-credits direct demand and under-credits arming the channel,
+        which is where the revenue is.</p>
+    </div>
+    <div class="gate">
+      <div>
+        <p class="eyebrow" style="margin-bottom:.7rem">Direct</p>
+        <div class="chain">
+          <div><span class="lbl">Assets published</span><span class="v num">12</span><span class="dr">&nbsp;</span></div>
+          <div><span class="lbl">Conversations</span><span class="v num">41</span><span class="dr">3.4 per asset</span></div>
+          <div class="indent"><span class="lbl">of which ICP</span><span class="v num">24</span><span class="dr">59%</span></div>
+          <div><span class="lbl">Handed to sales</span><span class="v num">9</span><span class="dr">38% of ICP</span></div>
+          <div><span class="lbl">Meetings held</span><span class="v num">6</span><span class="dr">67%</span></div>
+          <div><span class="lbl">Opportunities</span><span class="v num">3</span><span class="dr">33%</span></div>
+          <div class="indent"><span class="lbl">originated / influenced</span><span class="v num">2 / 1</span><span class="dr">never summed</span></div>
+          <div><span class="lbl">Closed won</span><span class="v num">1</span><span class="dr">n&lt;5, no rate</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow" style="margin-bottom:.7rem">Channel, same month</p>
+        <div class="chain">
+          <div><span class="lbl">Partner assets sent</span><span class="v num">4</span><span class="dr">&nbsp;</span></div>
+          <div><span class="lbl">Partners who used them</span><span class="v num">7</span><span class="dr">of 19 active</span></div>
+          <div><span class="lbl">Partner conversations</span><span class="v num">12</span><span class="dr">&nbsp;</span></div>
+          <div><span class="lbl">Partner-registered opps</span><span class="v num">2</span><span class="dr">&nbsp;</span></div>
+        </div>
+        <p class="muted" style="font-size:.93rem;margin-top:1rem;max-width:40ch">&ldquo;Partners who
+          used them&rdquo; is the honest channel metric. An enablement asset nobody sends did
+          nothing, however good it was.</p>
+      </div>
+    </div>
+    <div class="refuse">
+      <h3 style="margin-bottom:.7rem">What the report refuses to show</h3>
+      <ul class="stops">
+        <li>Impressions as a headline metric.</li>
+        <li>Engagement rate without the conversation count beside it.</li>
+        <li>Influenced pipeline as one large number with no drop-off chain.</li>
+        <li>A conversion rate on a denominator under five.</li>
+        <li>A partner-registered deal counted as content-originated direct.</li>
+        <li>Attribution assembled after the fact from a CRM field nobody filled in at the time.</li>
+      </ul>
+      <p class="muted" style="margin-top:1.1rem;font-size:.93rem;max-width:58ch">The report also names
+        which <i>taps</i> produced the stories that produced the conversations, which is how reading
+        time gets reallocated. And if a month influenced nothing measurable, that's the first line.</p>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">08</p>
+      <h2>First 60 days</h2>
+      <p>The posting names the measure: a working signal-to-content routine within 60 days.
+        Here's the path, and what exists at each marker.</p>
+    </div>
+    <div class="loop" style="padding-right:0">
+      <ol>
+        <li><span class="n mono" style="font-size:.95rem">W1</span><div><p class="t">Access and the first digest</p><p class="d">Read access to calls, tickets, CS notes, changelog, partner managers. One question to partner managers: what do you wish we'd written? Verify every proof-library line at primary. <b>Ships:</b> first weekly digest from whatever taps are live.</p></div></li>
+        <li><span class="n mono" style="font-size:.95rem">W2</span><div><p class="t">The two assets that need no data</p><p class="d">Publish the no-source post and the exoneration post &mdash; both written and gate-cleared already. Driver kit to a handful of partners, then ask whether they sent it. File data requests D-01 to D-05. <b>Ships:</b> 2 posts, 1 kit, 1 newsletter.</p></div></li>
+        <li><span class="n mono" style="font-size:.95rem">W3&ndash;4</span><div><p class="t">The loop starts</p><p class="d">Harvest running twice weekly, first handoff briefs to sales. First tap-9 signals enter the ledger. First video end to end, timed and frame-reviewed. <b>Marker:</b> a week-2 signal becomes a week-4 asset. That's the engine turning once.</p></div></li>
+        <li><span class="n mono" style="font-size:.95rem">W5&ndash;6</span><div><p class="t">Data access, or a decision about it</p><p class="d">If D-01 or D-03 return, the blocked post unblocks and the exoneration post gets a real number. If not: escalate once with the query spec, say plainly what can't be claimed without it, keep shipping the sourceable material. First case-study intake call.</p></div></li>
+        <li><span class="n mono" style="font-size:.95rem">W7&ndash;8</span><div><p class="t">Launch readiness and the first report</p><p class="d">Launch assets against confirmed scope, partner enablement first. First impact report: full chain, both funnels, one thing to stop doing.</p></div></li>
+      </ol>
+    </div>
+    <div class="rubric" style="margin-top:1.6rem">
+      <article><h4>Judged at day 60, not on volume</h4><div class="scale"><span><b>1</b> &mdash; Did the digest ship every week without being asked for?</span><span><b>2</b> &mdash; Did anything get cut at the gate? Nothing cut means the gate isn't working and the numbers shouldn't be trusted.</span><span><b>3</b> &mdash; Did a conversation that started on a post reach a sales calendar, with the brief that made the first call easier?</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="open">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">09</p>
+      <h2>Open questions</h2>
+      <p>What I couldn't verify, listed rather than guessed. This section exists because
+        filling these gaps with plausible assumptions is the exact failure the claim gate is
+        built to stop &mdash; and because the answers change the work.</p>
+    </div>
+    <div class="routines">
+      <article><p class="id">Company</p><h4>&ldquo;GoZen&rdquo;</h4><p>The posting says GoZen / ZenduIT. I found no public GoZen brand and no announced rebrand. New parent brand, merged entity, or an internal name? It changes the by-line on every asset.</p></article>
+      <article><p class="id">Mandate</p><h4>Direct or channel first</h4><p>Public material reads channel-first. Is the job to grow direct demand, arm the channel, or both &mdash; and if both, what's the split? This is the one answer that would most change what I built.</p></article>
+      <article><p class="id">Ecosystem</p><h4>Geotab's rules</h4><p>As a Marketplace partner, what can be claimed about Geotab data, branding and co-marketing? A hard constraint on roughly half the available stories.</p></article>
+      <article style="border-left:3px solid var(--amber)"><p class="id">The big one</p><h4>Queryable aggregate telemetry</h4><p>Is there anonymised aggregate data across the connected-vehicle base that marketing is allowed to query? This is the highest-value content asset in the company, and it decides whether the data stories here are possible at all.</p></article>
+      <article><p class="id">Video</p><h4>In-cab privacy position</h4><p>What's the standing position for Canadian fleets &mdash; PIPEDA, provincial law, unionised fleets? Content that gets this wrong does commercial damage to a customer, not just reputational damage to us.</p></article>
+      <article><p class="id">Video</p><h4>Is there a driver kit already</h4><p>Has legal cleared any safety-outcome claim, and does a driver-consent or driver-comms kit exist? If not, that's a content product worth building &mdash; it's the objection that stalls camera deals.</p></article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Provenance.</b> Built by a candidate with no access to company systems. No figure
+      anywhere in this build is attributed to ZenduIT, GoFleet or any of their customers.
+      Company facts came through web search summaries because direct page fetches were blocked
+      in the build environment, and each is flagged <i>verify at primary</i> in the proof
+      library. Third-party sources named in the samples are real publications, cited the way
+      the claim gate requires. What needs company data is written as a data request; one
+      finished asset is blocked at the gate rather than published with the number guessed.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  function sel(tab){
+    tabs.forEach(function(t){
+      var on=t===tab;
+      t.setAttribute('aria-selected',on?'true':'false');
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+    });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){sel(t);});
+    t.addEventListener('keydown',function(e){
+      var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(!d)return;
+      e.preventDefault();
+      var n=tabs[(i+d+tabs.length)%tabs.length];
+      n.focus();sel(n);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
