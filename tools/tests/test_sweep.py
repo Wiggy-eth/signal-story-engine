@@ -44,7 +44,16 @@ CFG = {
 
 
 def fake_fetch(url):
-    return {"regulator": fx("sample_feed.xml"), "competitor": fx("sample_atom.xml")}.get(url)
+    body = {"regulator": fx("sample_feed.xml"), "competitor": fx("sample_atom.xml")}.get(url)
+    return ss.Fetched(body) if body else ss.Fetched(None, "HTTP 404")
+
+
+def dead(reason="HTTP 403"):
+    return lambda url: ss.Fetched(None, reason)
+
+
+def serves(blob):
+    return lambda url: ss.Fetched(blob)
 
 
 class TestParsing(unittest.TestCase):
@@ -61,8 +70,11 @@ class TestParsing(unittest.TestCase):
         self.assertEqual(len(items), 2)
         self.assertEqual(items[0]["url"], "https://competitor.example/roadcheck")
 
-    def test_bad_xml_is_survivable(self):
-        self.assertEqual(ss.parse_feed(b"<not xml"), [])
+    def test_a_body_that_is_not_xml_is_not_an_empty_feed(self):
+        # It used to return [], which the digest then counted as a live tap
+        # that simply had nothing to say. An HTML error page is a dead tap.
+        self.assertIsNone(ss.parse_feed(b"<not xml"))
+        self.assertIsNone(ss.parse_feed(b"<!DOCTYPE html><html><body>403</body></html>"))
 
     def test_dates(self):
         self.assertEqual(ss.parse_date("Mon, 01 Dec 2026 09:00:00 +0000").year, 2026)
@@ -118,14 +130,35 @@ class TestSweep(unittest.TestCase):
         self.assertNotIn("/35", self.md.split("Council score")[0][-200:])
 
     def test_dead_feed_is_reported_not_substituted(self):
-        md, signals, broken = ss.run(CFG, NOW, fetcher=lambda u: None)
+        md, signals, broken = ss.run(CFG, NOW, fetcher=dead())
         self.assertEqual(len(signals), 0)
-        self.assertEqual(sorted(broken), ["Fixture competitor", "Fixture regulator"])
-        self.assertIn("unreachable this run", md)
+        self.assertEqual(sorted(broken),
+                         ["Fixture competitor (HTTP 403)", "Fixture regulator (HTTP 403)"])
+        self.assertIn("did not answer with a feed", md)
         self.assertIn("Logged, not", md)
 
+    def test_a_dead_tap_is_named_with_its_reason(self):
+        # The first live run printed nine failures and zero feed names.
+        _, _, broken = ss.run(CFG, NOW, fetcher=dead("HTTP 404"))
+        for entry in broken:
+            self.assertIn("HTTP 404", entry)
+            self.assertTrue(entry.split(" (")[0] in ("Fixture regulator", "Fixture competitor"),
+                            f"every dead tap must name itself, got {entry!r}")
+
+    def test_a_feed_that_answers_with_html_counts_as_dead(self):
+        md, signals, broken = ss.run(CFG, NOW, fetcher=serves(b"<!DOCTYPE html><h1>Forbidden</h1>"))
+        self.assertEqual(len(signals), 0)
+        self.assertEqual(len(broken), 2)
+        for entry in broken:
+            self.assertIn("not a feed", entry)
+        self.assertIn("did not answer with a feed", md)
+
+    def test_the_source_table_marks_the_dead_ones(self):
+        md, _, _ = ss.run(CFG, NOW, fetcher=dead("HTTP 500"))
+        self.assertIn("(HTTP 500)", md)
+
     def test_empty_run_says_so_rather_than_looking_successful(self):
-        md, _, _ = ss.run(CFG, NOW, fetcher=lambda u: None)
+        md, _, _ = ss.run(CFG, NOW, fetcher=dead())
         self.assertIn("legitimate outcome", md)
 
 

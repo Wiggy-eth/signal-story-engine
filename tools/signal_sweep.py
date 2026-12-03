@@ -23,6 +23,7 @@ import re
 import sys
 import urllib.error
 import urllib.request
+from typing import NamedTuple
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
@@ -47,14 +48,27 @@ STOPWORDS = {
 
 # ---------------------------------------------------------------- fetch/parse
 
-def fetch(url: str) -> bytes | None:
+class Fetched(NamedTuple):
+    """Body, or the reason there is no body.
+
+    The first live run printed nine failures and not one feed name, because
+    progress went to stdout and errors went to stderr and CI interleaved them
+    into two useless blocks. A diagnostic that does not name its subject is
+    not a diagnostic.
+    """
+    body: bytes | None
+    error: str = ""
+
+
+def fetch(url: str) -> Fetched:
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*"})
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-            return r.read()
-    except (urllib.error.URLError, urllib.error.HTTPError, OSError, ValueError) as e:
-        print(f"  ! unreachable: {type(e).__name__}: {e}", file=sys.stderr)
-        return None
+            return Fetched(r.read())
+    except urllib.error.HTTPError as e:
+        return Fetched(None, f"HTTP {e.code}")
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        return Fetched(None, f"{type(e).__name__}: {e}".split(chr(10))[0][:80])
 
 
 def _text(el) -> str:
@@ -95,13 +109,23 @@ def parse_date(raw: str) -> dt.datetime | None:
     return None
 
 
-def parse_feed(blob: bytes) -> list[dict]:
-    """Handle RSS 2.0 and Atom without a third-party parser."""
+def parse_feed(blob: bytes) -> list[dict] | None:
+    """Handle RSS 2.0 and Atom without a third-party parser.
+
+    Returns None when the body is not a feed at all. A tap that answers with
+    an HTML error page is dead; before this returned [], and the digest
+    counted it among the living.
+    """
     try:
         root = ET.fromstring(blob)
-    except ET.ParseError as e:
-        print(f"  ! unparseable: {e}", file=sys.stderr)
-        return []
+    except ET.ParseError:
+        return None
+
+    # A well-formed HTML error page parses as XML perfectly happily and yields
+    # zero items, which is indistinguishable from a quiet feed unless you look
+    # at the root tag. <rss>, <feed> (Atom) and <RDF> (RSS 1.0) are feeds.
+    if root.tag.split("}")[-1] not in ("rss", "feed", "RDF"):
+        return None
 
     def tag(el):
         return el.tag.split("}")[-1]
@@ -230,7 +254,7 @@ def render(signals: list[dict], broken: list[str], cfg: dict, now: dt.datetime, 
     A("")
 
     if broken:
-        A(f"**Feeds unreachable this run:** {', '.join(broken)}. Logged, not "
+        A(f"**Feeds that did not answer with a feed this run:** {', '.join(broken)}. Logged, not "
           "substituted. A dead tap is reported rather than quietly replaced.")
         A("")
 
@@ -285,7 +309,8 @@ def render(signals: list[dict], broken: list[str], cfg: dict, now: dt.datetime, 
     for f in cfg["feeds"]:
         n = by_src.get(f["name"], 0)
         up = len([s for s in surfaced if s["source"] == f["name"]])
-        note = " (unreachable)" if f["name"] in broken else ""
+        note = next((f" ({b.split('(', 1)[1]}" for b in broken
+                     if b.startswith(f["name"] + " (")), "")
         A(f"| {f['name']}{note} | {n} | {up} |")
     A("")
     A("A tap that surfaces nothing for six weeks gets reviewed or dropped. That "
@@ -323,12 +348,18 @@ def run(cfg: dict, now: dt.datetime, fetcher=fetch) -> tuple[str, list[dict], li
     raw: list[dict] = []
     broken: list[str] = []
     for f in cfg["feeds"]:
-        print(f"- {f['name']}")
-        blob = fetcher(f["url"])
-        if blob is None:
-            broken.append(f["name"])
+        got = fetcher(f["url"])
+        if got.body is None:
+            broken.append(f"{f['name']} ({got.error or 'unreachable'})")
+            print(f"  DEAD  {f['name']:<24} {got.error or 'unreachable'}", file=sys.stderr)
             continue
-        for item in parse_feed(blob):
+        items = parse_feed(got.body)
+        if items is None:
+            broken.append(f"{f['name']} (not a feed)")
+            print(f"  DEAD  {f['name']:<24} answered, but not with XML", file=sys.stderr)
+            continue
+        print(f"  ok    {f['name']:<24} {len(items)} items", file=sys.stderr)
+        for item in items:
             if item["published"] and (now - item["published"]) > window:
                 continue
             item.update(source=f["name"], source_class=f.get("source_class", "trade_press"))
@@ -337,16 +368,63 @@ def run(cfg: dict, now: dt.datetime, fetcher=fetch) -> tuple[str, list[dict], li
     return render(signals, broken, cfg, now, len(raw)), signals, broken
 
 
+def check_feeds(cfg: dict) -> int:
+    """Probe every configured feed, and every candidate under test, by name.
+
+    The point is to replace a dead URL with one that has been observed to
+    work, rather than with another guess. Candidates live in the config under
+    "candidates" and are deleted once one of them has been promoted.
+    """
+    rows: list[tuple[str, str, str]] = []
+    targets = ([(f["name"], f["url"], "live") for f in cfg["feeds"]]
+               + [(c["name"], c["url"], "candidate") for c in cfg.get("candidates", [])])
+
+    for name, url, kind in targets:
+        got = fetch(url)
+        if got.body is None:
+            rows.append((kind, name, f"DEAD    {got.error}"))
+            continue
+        items = parse_feed(got.body)
+        if items is None:
+            rows.append((kind, name, "DEAD    answered, but not with a feed"))
+        elif not items:
+            rows.append((kind, name, "EMPTY   parsed as a feed, zero items"))
+        else:
+            newest = max((i["published"] for i in items if i["published"]), default=None)
+            age = f", newest {(dt.datetime.now(dt.timezone.utc) - newest).days}d old" if newest else ""
+            rows.append((kind, name, f"OK      {len(items)} items{age}"))
+
+    width = max(len(n) for _, n, _ in rows)
+    for kind in ("live", "candidate"):
+        subset = [r for r in rows if r[0] == kind]
+        if not subset:
+            continue
+        print(f"\n{kind.upper()} FEEDS")
+        for _, name, verdict in subset:
+            print(f"  {name:<{width}}  {verdict}")
+
+    dead = [n for k, n, v in rows if k == "live" and not v.startswith("OK")]
+    print(f"\n{len(rows) - len(dead)} of {len([r for r in rows if r[0] == 'live'])} live feeds answered.")
+    if dead:
+        print("Dead: " + ", ".join(dead))
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=os.path.join(os.path.dirname(__file__), "feeds.json"))
     ap.add_argument("--out-dir", default=os.path.join(os.path.dirname(__file__), "..", "digests"))
     ap.add_argument("--email", action="store_true")
     ap.add_argument("--dry-run", action="store_true", help="print, write nothing")
+    ap.add_argument("--check-feeds", action="store_true",
+                    help="probe every feed and candidate URL and report, fetch nothing else")
     args = ap.parse_args()
 
     with open(args.config) as fh:
         cfg = json.load(fh)
+    if args.check_feeds:
+        return check_feeds(cfg)
+
     now = dt.datetime.now(dt.timezone.utc)
     md, signals, broken = run(cfg, now)
 

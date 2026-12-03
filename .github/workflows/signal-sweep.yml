@@ -15,6 +15,10 @@ on:
     - cron: "12 13 * * 1"
   workflow_dispatch:
     inputs:
+      check_feeds:
+        description: "Probe every feed and candidate URL and report, sweep nothing"
+        type: boolean
+        default: false
       dry_run:
         description: "Print the sweep without committing"
         type: boolean
@@ -34,12 +38,24 @@ jobs:
           cd tools/tests
           python3 -m unittest test_sweep.TestRealConfigIsWellFormed -v
 
+      - name: Probe every feed and candidate
+        if: inputs.check_feeds
+        run: |
+          python3 tools/signal_sweep.py --check-feeds | tee /tmp/probe.txt
+          {
+            echo "### Feed probe"
+            echo
+            echo '```'
+            cat /tmp/probe.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Dry run
-        if: inputs.dry_run
+        if: ${{ inputs.dry_run && !inputs.check_feeds }}
         run: python3 tools/signal_sweep.py --dry-run
 
       - name: Sweep
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && !inputs.check_feeds }}
         env:
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
@@ -49,7 +65,7 @@ jobs:
         run: python3 tools/signal_sweep.py --email
 
       - name: Summary
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && !inputs.check_feeds }}
         run: |
           LATEST=$(ls -1 digests/*-sweep.md 2>/dev/null | tail -1)
           if [ -n "$LATEST" ]; then
@@ -63,7 +79,7 @@ jobs:
           fi
 
       - name: Commit the sweep
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && !inputs.check_feeds }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
