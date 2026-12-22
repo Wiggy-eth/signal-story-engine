@@ -36,13 +36,13 @@ This routine is adversarial toward the draft on purpose.
 The gate reports what it cut, not only what it passed. A week where nothing was
 cut means the gate is not working, and that gets flagged to the operator.
 
-Example gate output:
+Example gate output (made up, to show the format):
 ```
 Asset: li-post-fault-codes-cleared.md
 Claims found: 5
   P-04 Class A — re-ran q_clear_noop_1026 → 61% confirmed, n=1,207, k-anon pass
   P-03 Class A — confirmed, 14 days median
-  P-01 Class C — ATRI 2024 Table 7 opened, figure confirmed
+  P-01 Class C — primary table opened, figure confirmed
   "most fleets never look at them" — Class F — CUT
   "this will cut your tow bill" — Class E — rewritten to P-02 observed result
 Status: clear-to-publish. 1 cut, 1 rewritten.

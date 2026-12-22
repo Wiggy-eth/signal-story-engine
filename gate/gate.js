@@ -12,6 +12,10 @@
   "_comment": "The claim gate's rules, in one place. tools/claim_check.py (the check that runs on every push) and gate/gate.js (the box on the page) both use this file, and gate/cases.json proves they agree. Patterns must work in both Python and JavaScript. All are case-insensitive.",
   "numbers": [
     {
+      "kind": "ratio",
+      "pattern": "\\b\\d+(?:\\.\\d+)? (?:out of|in) \\d{1,3}\\b(?!,?\\d)"
+    },
+    {
       "kind": "percentage",
       "pattern": "\\b\\d{1,3}(?:\\.\\d+)?\\s?(?:%|per ?cent\\b)"
     },

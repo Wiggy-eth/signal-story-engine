@@ -1,40 +1,38 @@
 ---
 story: D — the driver conversation
 channel: linkedin
-status: clear-to-publish
-word_count: 171
-proprietary_data_required: none (strengthened materially by D-03)
+status: ready for a person to approve
+proprietary_data_required: none
 claims:
-  - text: "Most reviewed footage shows the driver was not at fault"
-    class: S
-    handling: "Stated as a pattern reported by fleets, not as a measured figure. Would become Class A and lead the post if data request D-03 resolves."
-    status: "softened to a qualitative claim deliberately — see gate notes"
-    verified: 2026-12-02
+  - text: "650 drivers who already use a driver-facing camera rate it 2.24 on a scale of 0 to 10 (2.24 out of 10)"
+    class: C
+    source: American Transportation Research Institute (ATRI), 12 April 2023, https://truckingresearch.org/2023/04/new-atri-research-identifies-strategies-for-improving-driver-facing-camera-approval-and-utilization/
+    verified: 2026-12-22
 gate_notes: >
-  Original draft opened with a percentage. No source, so the number was cut and
-  the claim reframed qualitatively rather than published with a hedge. This post
-  gets rewritten the day D-03 returns a real number.
+  Rewritten 2026-12-22. The first version said most of the footage clears the
+  driver. No public study we could find says that, so the line is cut, along
+  with "I've watched how this goes", which was not true. Data request D-03
+  would give us the real figure. Until then the post rests on ATRI's survey.
 ---
 
-The camera rollout doesn't fail at the purchase order. It fails at the driver
-meeting.
+Drivers who already work with a cab camera rate it 2.24 out of 10.
 
-I've watched how this goes. Somebody stands up in front of twenty drivers and
-explains a new system that watches them work. The room decides in about ninety
-seconds whether this is a safety programme or a discipline programme, and
-whatever they decide is what the programme becomes.
+That's 650 drivers, asked by the American Transportation Research Institute in
+2023. If you're planning a camera rollout, that's the room you're walking into.
 
-The fleets that get through that meeting do one thing differently. They lead
-with exoneration.
+So think about the first clip you show them.
 
-Because that's what most of the footage turns out to be. A four-way stop, a
-merge, a parking lot — somebody says it was your driver's fault, and the video
-says it wasn't. That clip is worth more to your driver than it is to you.
+Open with a coaching clip and you've told them what the camera is for.
 
-So the first footage your drivers ever see shouldn't be a coaching clip. It
-should be the one where a driver was accused of something and the camera proved
-they were in the right.
+Open with the other kind instead. Somebody said it was your driver's fault. The
+video says it wasn't. Now the camera is their witness.
 
-Get that order wrong and you spend two years fighting your own rollout.
+Then answer three questions before anyone has to ask:
 
-For anyone who's done this: what did you say in that first meeting?
+Who can see the footage.
+How long it's kept.
+How a driver gets a clip when they're the one being blamed.
+
+If you can't answer all three yet, move the meeting.
+
+For anyone who has run that first meeting: what did you open with?

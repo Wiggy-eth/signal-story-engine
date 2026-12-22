@@ -62,11 +62,6 @@ def numbers(text: str) -> set[str]:
     return out
 
 
-def normalise(token: str) -> str:
-    n = re.sub(r"[^\d.]", "", token).replace(",", "")
-    return n[:-2] if n.endswith(".0") else n
-
-
 def scan(text: str) -> list[dict]:
     """Every claim-shaped thing in the text. Overlaps are removed, so
     "up to 40%" is one problem. gate/gate.js does exactly the same."""
@@ -118,7 +113,7 @@ def is_backed(finding: dict, entries: list[dict]) -> bool:
             continue
         if finding["group"] == "words" and finding["token"].lower() in e.get("text", "").lower():
             return True
-        if finding["group"] == "numbers" and normalise(finding["token"]) in numbers(e.get("text", "")):
+        if finding["group"] == "numbers" and numbers(finding["token"]) <= numbers(e.get("text", "")):
             return True
     return False
 

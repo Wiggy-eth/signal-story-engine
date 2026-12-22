@@ -5,6 +5,8 @@
   {"text": "The rule will save $18 billion.", "expect": ["currency"]},
   {"text": "We looked at 1,207 events.", "expect": ["count"]},
   {"text": "The spread was 11x.", "expect": ["multiple"]},
+  {"text": "Drivers rate it 2.24 out of 10.", "expect": ["ratio"]},
+  {"text": "1 in 6 loads was turned away.", "expect": ["ratio"]},
   {"text": "Most of the footage turns out to show your driver was in the right.", "expect": ["vague-most"]},
   {"text": "Most fleets never look at them.", "expect": ["vague-most"]},
   {"text": "Most reviewed footage shows the driver was not at fault.", "expect": ["vague-most"]},
@@ -20,5 +22,6 @@
   {"text": "The 2024 edition and the 2026 update.", "expect": []},
   {"text": "Three trucks, two drivers, one yard.", "expect": []},
   {"text": "Up to you whether you bring it to the meeting.", "expect": []},
-  {"text": "New trucks swap the slowdown for a light and a sound.", "expect": []}
+  {"text": "New trucks swap the slowdown for a light and a sound.", "expect": []},
+  {"text": "The rule starts in 2027 and there were 3 in 2026.", "expect": []}
 ]

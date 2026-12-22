@@ -88,7 +88,7 @@ class TestPassesWhenItShould(unittest.TestCase):
         self.assertEqual(kinds(p), [])
 
     def test_comma_and_currency_forms_normalise_to_the_same_number(self):
-        p = write("---\nclaims:\n  - text: \"median 1840 dollars\"\n    class: C\n    source: ATRI 2024, Table 7\n---\n\nA tow runs $1,840.\n")
+        p = write("---\nclaims:\n  - text: \"median 1840 dollars\"\n    class: C\n    source: made up for this test\n---\n\nA tow runs $1,840.\n")
         self.assertEqual(kinds(p), [])
 
     def test_en_dash_range_in_table_covers_a_single_figure_in_body(self):
@@ -136,11 +136,6 @@ class TestSharedRules(unittest.TestCase):
 
 
 class TestHelpers(unittest.TestCase):
-    def test_normalise(self):
-        self.assertEqual(cc.normalise("$1,840"), "1840")
-        self.assertEqual(cc.normalise("61%"), "61")
-        self.assertEqual(cc.normalise("11x"), "11")
-
     def test_numbers_extracts_from_front_matter(self):
         self.assertEqual(cc.numbers("n=1,207 over 90 days"), {"1207", "90"})
 

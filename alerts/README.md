@@ -35,8 +35,8 @@ list. The count of missed-window alerts is alert fatigue stated as a number
 instead of as a feeling, and it is the most useful diagnostic on the page.
 
 **Driver-conduct events route to coaching review, never to a discipline queue.**
-Recommended actions lead with exoneration, because most reviewed footage shows
-the driver was in the right. A tool that sorted drivers by badness would make
+Recommended actions lead with exoneration: check whether the clip clears the
+driver first. A tool that sorted drivers by badness would make
 the camera rollout harder, which is the opposite of useful. This is enforced in
 the tests, not just in the copy.
 

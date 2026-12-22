@@ -34,7 +34,7 @@ lines, and end on a question a fleet manager will actually answer.
 ## Do / don't
 | Don't | Do |
 |---|---|
-| "Unplanned downtime is a major challenge for today's fleets." | "A roadside breakdown costs a mid-size fleet about $1,840 before anyone picks up a wrench." |
+| "Driver acceptance is a key challenge for today's fleets." | "Drivers who already work with a cab camera rate it 2.24 out of 10." (ATRI, 2023) |
 | "Our AI-powered platform leverages predictive analytics." | "We read the fault codes you're already generating and tell you which truck goes next." |
 | "Improve driver behaviour with AI monitoring." | "Give your drivers the footage first. The ones who were in the right have been waiting for it." |
 | "Excited to announce..." | "New thing, and the reason we built it:" |

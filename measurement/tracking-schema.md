@@ -48,6 +48,9 @@ are counted, reported and credited separately, and a partner-registered deal is
 never counted as content-originated direct.
 
 ## The chain, reported monthly
+
+**Sample numbers, to show the format. Nothing has been published yet.**
+
 ```
 assets published        →  12
 conversations started   →  41   (3.4 per asset)

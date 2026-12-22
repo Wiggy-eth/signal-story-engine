@@ -19,8 +19,9 @@ meeting, not at the purchase order. Content that arms the fleet manager for
 that meeting sells cameras. Content that mocks drivers makes that meeting
 harder and gets screenshotted into a drivers' group with our name on it.
 
-The frame that works: **exoneration first.** Most footage proves the driver was
-in the right. Lead with that and the rest of the conversation is possible.
+The frame that works: **exoneration first.** Lead with the clip that clears a
+driver. Do not say how often footage clears drivers: no public study we could
+find measures it (checked 2026-12-22). Data request D-03 would.
 
 ## Never publish
 - Any accident, injury or fatality used as a hook.

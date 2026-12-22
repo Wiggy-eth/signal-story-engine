@@ -66,4 +66,4 @@ Run this as a 30-minute call. Record it. The goal is verbatims, not a summary.
 
 ## Question 12 and question 13
 Those two produce the quotes that get used. Q12 is the pull quote. Q13 is what
-makes a reader trust the other twelve answers, and most vendors cut it.
+makes a reader trust the other twelve answers, and it's the tempting one to cut.

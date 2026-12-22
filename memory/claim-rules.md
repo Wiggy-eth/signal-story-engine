@@ -44,6 +44,9 @@ generic content process doesn't have:
 - No single customer's result stated as a product capability.
 - No third-party figure cited from a secondary article. Primary table or nothing.
 - No "up to" anything.
+- No claim with the number left out: "most fleets", "studies show". It needs a
+  source exactly like a number does.
+- No invented anecdote. "Somebody told me last week" is a claim too.
 - No safety or compliance claim without the regulation or study cited precisely.
 - **No content that frames in-cab video as catching drivers.** Not as a joke,
   not as a hook, not implied. It is wrong on the facts of how fleets succeed with
@@ -60,11 +63,10 @@ Each asset carries its claim table in front matter:
 
 ```
 claims:
-  - text: "A roadside breakdown costs a mid-size fleet about $1,840 before anyone picks up a wrench."
+  - text: "650 drivers who already use a driver-facing camera rate it 2.24 out of 10"
     class: C
-    source: ATRI, An Analysis of the Operational Costs of Trucking, 2024 ed., Table 7
-    verified: 2026-12-02
-    verified_by: routine/04-claim-gate
+    source: ATRI, 12 April 2023, https://truckingresearch.org/2023/04/new-atri-research-identifies-strategies-for-improving-driver-facing-camera-approval-and-utilization/
+    verified: 2026-12-22
 ```
 
 ## Escalation

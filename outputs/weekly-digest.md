@@ -1,7 +1,11 @@
 ---
 channel: internal
 status: internal — not published
-claims: none
+claims:
+  - text: "650 drivers who already use a driver-facing camera rate it 2.24 out of 10"
+    class: C
+    source: ATRI, 12 April 2023, https://truckingresearch.org/2023/04/new-atri-research-identifies-strategies-for-improving-driver-facing-camera-approval-and-utilization/
+    verified: 2026-12-22
 claims_note: >
   A council digest is an internal decision record, not a published asset. The
   figures in it are scores and signal counts, not claims about the world. Any
@@ -48,10 +52,9 @@ this one stays corporate-voice and is not pushed to partners.
 ## Story D — Lead with exoneration
 **23/35** · Proof 3 · Pain 5 · Timing 2 · Only-us 3 · Reuse 5 · Conversation 4 · Channel 5
 
-Driver-side forums discuss in-cab cameras in terms of mistrust almost
-exclusively. Fleets that succeed with cameras lead with the footage that
-clears the driver. Most vendors hand the fleet manager nothing for the meeting
-where this is decided.
+650 drivers who already use a driver-facing camera rate it 2.24 out of 10 (ATRI,
+2023). The fleet manager has to stand up in front of that room. The story: open
+with the clip that clears a driver, not a coaching clip.
 
 **Highest channel score of the week.** This is the asset a reseller has been
 waiting for, because the driver objection is where camera deals stall.

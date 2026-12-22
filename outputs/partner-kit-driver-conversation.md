@@ -7,7 +7,7 @@ purpose: >
   The asset a reseller sends to a prospect who has stalled on the driver
   objection. No ZenduIT-internal context. Nothing in it that a partner would
   have to explain or caveat.
-claims: none requiring internal data
+claims: none
 ---
 
 # The driver conversation: a one-page kit
@@ -15,22 +15,21 @@ claims: none requiring internal data
 **For:** the fleet manager who has to stand up in front of their drivers and
 explain an in-cab camera.
 
-**Why this exists:** camera projects don't stall at the quote. They stall here.
+**Why this exists:** a spec sheet doesn't help with this meeting. This page does.
 
 ---
 
-## The ninety seconds that decide it
+## What the room is deciding
 
-A room of drivers decides, early in that meeting, whether this is a safety
-programme or a discipline programme. Whatever they decide is what the programme
-becomes, regardless of how it was specified or what the policy says.
+Is this a safety programme or a discipline programme? The first clip you show
+them answers that before you do.
 
 ## Run the meeting in this order
 
 **1. Open with a clip where a driver was cleared.**
 Not a coaching clip. Not a near-miss. A case where somebody said it was your
 driver's fault and the footage said otherwise. If you don't have one of your
-own yet, say so, and say that's what you expect most of the footage to be.
+own yet, say so, and say that's the kind of clip you want to be able to hand them.
 
 **2. Say who can see footage, and when.**
 Name the roles. Say whether footage is reviewed continuously or only on an
@@ -44,8 +43,7 @@ and hand it out in the room.
 
 **4. Give them the exoneration path.**
 Tell them how a driver *requests* footage when they've been accused of
-something. This single point does more for adoption than anything else on the
-page, because it makes the camera theirs as well as yours.
+something. This is the point that makes the camera theirs as well as yours.
 
 **5. Take the privacy questions seriously and in public.**
 Someone will ask whether it records inside the cab on break. Answer precisely.

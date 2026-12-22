@@ -1,95 +1,69 @@
 ---
 channel: newsletter
 issue: 2026-12-09
-subject_line_tested:
-  - "I went looking for the study"   # chosen
+subject_line_options:
+  - "Where did that number come from?"
   - "The number nobody can source"
-  - "20 to 40% of what, exactly"
-status: clear-to-publish
+status: ready for a person to approve
 proprietary_data_required: none
 claims:
-  - text: "AI cameras cut at-fault collisions 20 to 40% in the first year"
+  - text: "A dash cam vendor's blog gives 40% fewer accidents as a planning benchmark, names no study, fleet count or period, and says it is not a guarantee"
     class: S
-    handling: >
-      Reported as a claim I went looking for and could not trace to a primary
-      study. Not repeated as fact, not attributed to any named vendor (that
-      would be Class D and need legal). The newsletter's argument IS the
-      absence of a source, so the figure appears only as the thing being
-      questioned.
-    verified: 2026-12-02
-  - text: "most of the footage you review turns out to show your driver was in the right"
-    class: S
-    handling: >
-      Stated qualitatively as a pattern fleets report, with no number attached,
-      because no measured figure exists yet. Data request D-03 would make this
-      Class A and it would then lead the piece.
-    verified: 2026-12-02
-  - text: "Pull your three most recent reviewed video events"
-    class: not-a-claim
-    handling: An instruction to the reader, not an assertion about the world.
+    source: https://www.safetytrack.com/blog/camera_blog/q4-budget-planning-how-a-small-business-owner-justifies-ai-dash-cams-before-year-end/ (opened 2026-12-22)
+    handling: The figure appears only as the thing being questioned. The vendor is not named in the body.
+    verified: 2026-12-22
+  - text: "650 drivers who already use a driver-facing camera rate it 2.24 out of 10. Approval rose 87% when carriers used footage for specific proactive safety measures"
+    class: C
+    source: American Transportation Research Institute (ATRI), 12 April 2023, https://truckingresearch.org/2023/04/new-atri-research-identifies-strategies-for-improving-driver-facing-camera-approval-and-utilization/
+    verified: 2026-12-22
+gate_notes: >
+  Rewritten 2026-12-22 after the gate learned to read words as well as numbers.
+  It stopped "most of the footage turns out to show your driver was in the
+  right", which had no source, and an opening anecdote that never happened.
 ---
 
-# I went looking for the study
+# Where did that number come from?
 
-Somebody quoted me a number: AI cameras cut at-fault collisions 20 to 40% in
-the first year.
+40% fewer accidents. That's a benchmark on one dash cam vendor's blog, written
+to help small fleets budget for cameras.
 
-So I went looking for the study behind it. What I found was the figure, repeated
-across vendor guides, each citing another guide. No cohort size. No period. No
-definition of what counted as at-fault. I'm not saying the range is wrong. I'm
-saying nobody publishing it seems to know whether it is.
+The page names no study, no fleet count and no time period. It does say the
+number isn't a guarantee.
 
-## Why this is worth your attention and not just mine
+## Why this is your problem
 
 You're the one who has to repeat it.
 
-A safety manager takes that range into a budget meeting, and somebody asks
-"according to whom." The honest answer is "according to a blog post." That
-exchange costs more than the camera project, because it's the credibility you
-needed for the next three asks.
+You take that number into a budget meeting and somebody asks where it came from.
+"A blog post" is a bad answer. You'll need that person to believe your next
+number too.
 
-## The frustrating part
+## Use the number you already have
 
-This is a category where the evidence actually exists. Every fleet running
-cameras for two years has a before-and-after claim history sitting in its
-insurance file. Somebody could publish a real cohort — how many fleets, over
-what period, what counted, what didn't — and simply own the question.
+It's in your claims file. Count last year's claims. Then count how many you paid
+because nobody could prove what happened.
 
-We're going to try. It takes a quarter to do properly and we'd rather publish a
-smaller honest number than a large borrowed one.
+That's a case for a camera with a source nobody can argue with: you.
 
-## The thing that does hold up
+## A camera number that does have a source
 
-Not a statistic — a pattern, reported consistently by fleets who've run these
-systems: most of the footage you review turns out to show your driver was in
-the right.
+650 drivers who already use a driver-facing camera rate it 2.24 out of 10. The
+American Transportation Research Institute asked them in 2023.
 
-That changes what the technology is for. A camera that catches people is a
-discipline programme. A camera that clears people is a safety programme. Same
-hardware, and the difference is decided in the first meeting you hold with your
-drivers.
+The same study found something more useful. Approval rose 87% when carriers used
+the footage for specific, proactive safety measures.
 
-Which is why the rollouts that work lead with exoneration. The first footage
-drivers ever see is the clip where one of them was accused of something and the
-video proved otherwise. Get that order wrong and you spend two years fighting
-your own rollout.
+Same camera. What changed is what it was used for. So show drivers the clip that
+clears one of them before you show them a coaching clip.
 
 ## One thing to do this week
 
-Pull your three most recent reviewed video events. Count how many showed your
-driver at fault.
+Pull your three most recent video events. For each one, write down what the
+driver would say it shows.
 
-Whatever that ratio is, it's the most useful number you have for your next
-driver meeting — and nobody had to sell you anything to get it.
+If you can't guess, that's the conversation to have first.
 
 ---
 
 **Reply and tell me:** if you've run cameras for more than a year, what actually
-moved, and how do you know? I'm collecting these and I'll publish the pattern,
-fleets unnamed.
-
-*On sources: the 20–40% range is reported here as a claim I could not trace to a
-primary study, not repeated as a fact, and it is not attributed to any named
-vendor. The exoneration pattern is stated qualitatively because I don't yet have
-a measured figure for it. When I do, it will be published with its cohort size
-and period, or not at all.*
+changed, and how do you know?
