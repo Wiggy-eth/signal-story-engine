@@ -4,3 +4,5 @@ Thumbs.db
 *.tar.gz
 __pycache__/
 *.pyc
+node_modules/
+*.gguf

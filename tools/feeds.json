@@ -54,51 +54,73 @@
       "source_class": "trade_press"
     }
   ],
+  "_comment_lexicon": "Whole words only, plural s allowed. A trailing * matches the start of a word (derate* finds derated). Before 2026-12-22 these matched inside other words, so 'union' picked up the Union Pacific rail merger and 'tow' picked up 'toward'.",
   "pain_lexicon": {
     "alert_fatigue": [
-      "alert",
-      "notification",
+      "alert fatigue",
       "false positive",
+      "false alarm",
       "nuisance",
-      "dashboard",
-      "adoption",
       "ignored",
-      "noise"
+      "bypass*",
+      "dashboard",
+      "warning light",
+      "too many alerts",
+      "notification"
     ],
     "driver_conversation": [
-      "driver",
-      "privacy",
+      "dashcam",
+      "dash cam",
       "camera",
       "in-cab",
-      "dashcam",
+      "driver-facing",
+      "privacy",
       "consent",
-      "union",
+      "unioniz*",
+      "unionis*",
+      "labor union",
+      "labour union",
+      "teamsters",
       "surveillance",
       "coaching",
-      "exonerat"
+      "exonerat*",
+      "driver training",
+      "driver retention"
     ],
     "downtime": [
-      "breakdown",
+      "breakdowns",
+      "broke down",
+      "broken down",
       "downtime",
       "maintenance",
       "roadside",
       "tow",
+      "towed",
+      "towing",
       "fault code",
       "repair",
       "out-of-service",
       "out of service",
-      "inspection"
+      "inspection",
+      "derate*",
+      "def",
+      "diesel exhaust fluid",
+      "check engine",
+      "recall",
+      "technician"
     ],
     "proving_it": [
       "cost per mile",
       "total cost",
+      "operating cost",
       "budget",
       "roi",
       "insurance",
+      "insurer",
       "premium",
-      "claim",
-      "finance",
-      "capex"
+      "at-fault",
+      "fraudulent claim",
+      "nuclear verdict"
     ]
   },
   "topic_lexicon": {

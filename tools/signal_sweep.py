@@ -46,6 +46,15 @@ STOPWORDS = {
 }
 
 
+# Words that turn up in every trucking headline, so sharing them means nothing.
+COMMON = {
+    "2026", "2027", "2028", "truck", "trucks", "trucking", "truckers", "trucker", "fleet",
+    "fleets", "freight", "carrier", "carriers", "november", "december", "january", "year",
+    "million", "billion", "says", "record", "high", "market", "class", "drivers", "driver",
+    "shippers", "rates", "rate", "costs", "cost", "plan", "plans", "report", "first",
+}
+
+
 # ---------------------------------------------------------------- fetch/parse
 
 class Fetched(NamedTuple):
@@ -196,9 +205,39 @@ def dedupe(signals: list[dict], threshold: float = 0.6) -> list[dict]:
 
 # ------------------------------------------------------------------- scoring
 
+def word_pattern(word: str) -> re.Pattern:
+    """Whole words only. It used to be `word in text`, which found "union" in
+    "Union Pacific" and "tow" in "toward", and put a rail merger in the digest
+    as a story about talking to drivers."""
+    stem = word.endswith("*")
+    return re.compile(r"\b" + re.escape(word.rstrip("*")) + (r"\w*" if stem else r"(?:s|es)?\b"))
+
+
 def lexicon_hits(text: str, lexicon: dict[str, list[str]]) -> list[str]:
     low = text.lower()
-    return sorted({name for name, words in lexicon.items() if any(w in low for w in words)})
+    return sorted({name for name, words in lexicon.items()
+                   if any(word_pattern(w).search(low) for w in words)})
+
+
+def mark_coverage(signals: list[dict]) -> None:
+    """Which other outlets are covering the same event in different words?
+
+    dedupe() only merges near-identical headlines. On 2026-12-21 four outlets
+    covered one EPA rule under four different headlines, so each one looked like
+    a lonely story and scored 3 of 12. Two headlines count as the same event
+    when they share two uncommon words. They stay separate rows; the row just
+    records who else is on it.
+    """
+    df: dict[str, int] = {}
+    for s in signals:
+        for t in s["_tokens"]:
+            df[t] = df.get(t, 0) + 1
+    limit = max(3, len(signals) // 10)
+    rare = [{t for t in s["_tokens"] if 1 < df[t] <= limit and t not in COMMON} for s in signals]
+    for i, s in enumerate(signals):
+        others = {o["source"] for j, o in enumerate(signals)
+                  if j != i and o["source"] != s["source"] and len(rare[i] & rare[j]) >= 2}
+        s["also_covered_by"] = sorted(others | set(s["also_in"]))
 
 
 def score(sig: dict, now: dt.datetime, cfg: dict) -> dict:
@@ -216,7 +255,7 @@ def score(sig: dict, now: dt.datetime, cfg: dict) -> dict:
 
     src = SOURCE_WEIGHT.get(sig["source_class"], 1)
     pain = min(3, len(pains) * 2)
-    repetition = min(3, sig["dupe_count"] - 1 + len(sig["also_in"]))
+    repetition = min(3, len(sig.get("also_covered_by", sig["also_in"])))
 
     sig.update({
         "pains": pains,
@@ -285,7 +324,7 @@ def render(signals: list[dict], broken: list[str], cfg: dict, now: dt.datetime, 
             f"recency {s['s_recency']}/3" + (f" ({s['age_days']}d old)" if s["age_days"] is not None else " (no date)"),
             f"source {s['s_source']}/3 ({s['source_class']})",
             f"pain {s['s_pain']}/3" + (f" ({', '.join(s['pains'])})" if s["pains"] else " (none matched)"),
-            f"repetition {s['s_repetition']}/3" + (f" (also: {', '.join(s['also_in'])})" if s["also_in"] else ""),
+            f"repetition {s['s_repetition']}/3" + (f" (also: {', '.join(s['also_covered_by'])})" if s.get("also_covered_by") else ""),
         ]
         A("· ".join(b + " " for b in bits))
         A("")
@@ -374,8 +413,22 @@ def run(cfg: dict, now: dt.datetime, fetcher=fetch) -> tuple[str, list[dict], li
                 continue
             item.update(source=f["name"], source_class=f.get("source_class", "trade_press"))
             raw.append(item)
-    signals = [score(s, now, cfg) for s in dedupe(raw)]
+    signals = dedupe(raw)
+    mark_coverage(signals)
+    signals = [score(s, now, cfg) for s in signals]
     return render(signals, broken, cfg, now, len(raw)), signals, broken
+
+
+def save_signals(signals: list[dict], path: str, now: dt.datetime) -> None:
+    """The same list as data, best first, for tools/draft.py to read."""
+    keep = ("id", "title", "url", "source", "source_class", "summary", "pains",
+            "also_covered_by", "sweep_score")
+    rows = [{**{k: s[k] for k in keep},
+             "published": s["published"].isoformat() if s["published"] else None}
+            for s in sorted(signals, key=lambda x: -x["sweep_score"])]
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump({"swept": f"{now:%Y-%m-%d}", "signals": rows}, fh, indent=1, ensure_ascii=False)
+        fh.write("\n")
 
 
 def check_feeds(cfg: dict) -> int:
@@ -447,6 +500,7 @@ def main() -> int:
     path = os.path.join(args.out_dir, f"{now:%Y-%m-%d}-sweep.md")
     with open(path, "w") as fh:
         fh.write(md)
+    save_signals(signals, os.path.join(args.out_dir, "latest.json"), now)
     print(f"\nwrote {path} — {len(signals)} signals, {len(broken)} feeds unreachable")
 
     if args.email:

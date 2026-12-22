@@ -44,7 +44,7 @@ with open(RULES_PATH, encoding="utf-8") as _fh:
     RULES = json.load(_fh)
 for _group in ("never", "words", "numbers"):
     for _rule in RULES[_group]:
-        _rule["rx"] = re.compile(_rule["pattern"], re.I)
+        _rule["rx"] = re.compile(_rule["pattern"], 0 if _rule.get("case") else re.I)
 
 NUMBER_WHY = "A number needs a source you can name and open."
 NOT_A_SOURCE = re.compile(r"^\W*(?:none|n/?a|tbd|todo|unknown|needs?|pending)\b", re.I)

@@ -1,0 +1,9 @@
+{
+  "name": "signal-story-engine-model",
+  "private": true,
+  "type": "module",
+  "description": "Runs an open-source model locally for tools/draft.py",
+  "dependencies": {
+    "node-llama-cpp": "3.22.4"
+  }
+}

@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Python tests (sweep + claim gate)
+      - name: Python tests (sweep, claim gate, drafting)
         run: |
           cd tools/tests
           python3 -W error::ResourceWarning -m unittest discover -s . -p "test_*.py" -v
@@ -25,13 +25,16 @@ jobs:
       - name: Node tests (alert triage)
         run: node alerts/triage.test.js
 
+      - name: Node tests (claim gate, browser version)
+        run: node gate/gate.test.js
+
   claim-gate:
     name: claim gate
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
 
-      - name: Every number in outputs/ must be accounted for
+      - name: Every claim in outputs/ must have a source
         run: python3 tools/claim_check.py --allow-blocked
 
       - name: Assets marked BLOCKED are reported, not merged silently
@@ -44,12 +47,12 @@ jobs:
           d = json.load(open("/tmp/claims.json"))
           held = [f for f in d["findings"] if f.get("blocked_asset")]
           print(f"- assets checked: **{d['checked']}**")
-          print(f"- unaccounted numbers: **{d['failing']}**")
+          print(f"- unsourced claims: **{d['failing']}**")
           print(f"- held in blocked assets: **{len(held)}**")
           for f in held:
               print(f"  - `{f['file']}:{f['line']}` {f['kind']} {f.get('token','')}")
           if not d["findings"]:
               print()
-              print("All numbers traceable. This does **not** mean the claims are true —")
+              print("Every claim it can recognise has a source. This does **not** mean the claims are true —")
               print("that needs a human opening the primary source.")
           PY

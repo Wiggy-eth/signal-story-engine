@@ -162,6 +162,50 @@ class TestSweep(unittest.TestCase):
         self.assertIn("legitimate outcome", md)
 
 
+class TestWholeWords(unittest.TestCase):
+    """Two real misses from the 2026-12-21 digest."""
+
+    def hits(self, text, words):
+        return bool(ss.lexicon_hits(text, {"x": words}))
+
+    def test_a_word_inside_another_word_does_not_count(self):
+        self.assertFalse(self.hits("moving toward autonomy in Detroit", ["tow", "roi"]))
+        self.assertFalse(self.hits("The default setting", ["def"]))
+
+    def test_whole_words_and_plurals_count(self):
+        self.assertTrue(self.hits("Two tows and a repair", ["tow"]))
+        self.assertTrue(self.hits("Camera inspections are up", ["inspection"]))
+
+    def test_a_star_matches_the_start_of_a_word(self):
+        self.assertTrue(self.hits("EPA ends DEF derates", ["derate*"]))
+        self.assertTrue(self.hits("the driver was exonerated", ["exonerat*"]))
+
+    def test_the_rail_merger_is_not_a_driver_story(self):
+        with open(os.path.join(HERE, "..", "feeds.json")) as fh:
+            lex = json.load(fh)["pain_lexicon"]
+        self.assertEqual(ss.lexicon_hits(
+            "Support statements withdrawn in Union Pacific-Norfolk Southern merger", lex), [])
+
+
+class TestCoverage(unittest.TestCase):
+    def rows(self, *pairs):
+        rows = [{"title": t, "source": s, "also_in": [], "_tokens": ss.tokens(t)} for t, s in pairs]
+        ss.mark_coverage(rows)
+        return [r["also_covered_by"] for r in rows]
+
+    def test_one_event_under_different_headlines_is_noticed(self):
+        got = self.rows(
+            ("EPA finalizes truck emissions rules for 2027, ends DEF derates", "CCJ Digital"),
+            ("Final EPA 2027 Diesel Emissions Rule Sticks Closely to July Proposal", "Heavy Duty Trucking"),
+            ("Emerging Leader Addie Stout: Putting the Dispatch Puzzle Together", "Heavy Duty Trucking"))
+        self.assertEqual(got, [["Heavy Duty Trucking"], ["CCJ Digital"], []])
+
+    def test_one_outlet_repeating_itself_is_not_evidence(self):
+        got = self.rows(("UniUni suspends parcel deliveries", "FreightWaves"),
+                        ("UniUni parcel shutdown strands Christmas", "FreightWaves"))
+        self.assertEqual(got, [[], []])
+
+
 class TestJaccard(unittest.TestCase):
     def test_identical(self):
         self.assertEqual(ss.jaccard({"a", "b"}, {"a", "b"}), 1.0)

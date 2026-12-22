@@ -9,7 +9,7 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
   var RULES = /*RULES*/{
-  "_comment": "The claim gate's rules, in one place. tools/claim_check.py (the check that runs on every push) and gate/gate.js (the box on the page) both use this file, and gate/cases.json proves they agree. Patterns must work in both Python and JavaScript. All are case-insensitive.",
+  "_comment": "The claim gate's rules, in one place. tools/claim_check.py (the check that runs on every push) and gate/gate.js (the box on the page) both use this file, and gate/cases.json proves they agree. Patterns must work in both Python and JavaScript. They ignore capitals unless a rule says \"case\": true.",
   "numbers": [
     {
       "kind": "ratio",
@@ -69,6 +69,12 @@
       "kind": "hype",
       "pattern": "\\b(?:game[- ]chang(?:ing|er)|best[- ]in[- ]class|industry[- ]leading|revolutionary|cutting[- ]edge)\\b",
       "why": "Hype. Say what it does instead."
+    },
+    {
+      "kind": "competitor",
+      "case": true,
+      "pattern": "\\b(?:Samsara|Lytx|Netradyne|Verizon Connect|Motive)\\b",
+      "why": "No named competitors. Say \"the camera system you already have\"."
     }
   ]
 }/*END*/;
@@ -82,7 +88,7 @@
     var found = [];
     function run(list, group) {
       list.forEach(function (rule) {
-        var rx = new RegExp(rule.pattern, "gi"), m;
+        var rx = new RegExp(rule.pattern, rule.case ? "g" : "gi"), m;
         while ((m = rx.exec(text))) {
           if (!m[0]) { rx.lastIndex++; continue; }
           var start = m.index, end = start + m[0].length;

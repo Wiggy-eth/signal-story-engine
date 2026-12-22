@@ -2,9 +2,10 @@ name: signal sweep
 
 # Routine 01, on a schedule. Reads the public feeds in tools/feeds.json,
 # dedupes, pre-scores mechanically, and commits a dated sweep to digests/.
+# Then a small open-source model picks one story and drafts a post, the claim
+# gate checks it, and the draft lands in drafts/ marked "not approved".
 #
-# It does NOT decide what to publish. The council score needs judgement and is
-# left blank for a human or an AI routine to fill in.
+# It does NOT publish, and it does not decide what is good enough. A person does.
 #
 # Timing note: GitHub's cron is UTC and does not follow daylight saving, so
 # 13:12 UTC is 08:12 in Toronto through the winter and 09:12 through the
@@ -94,3 +95,55 @@ jobs:
           .github/workflows/signal-sweep.yml. Mechanical pre-score only;
           council scores are left blank for judgement."
           git push
+
+  # The sweep is already committed by the time this starts, so a bad day for the
+  # model never costs the week its digest.
+  draft:
+    name: pick a story, draft it, run the gate
+    needs: sweep
+    if: ${{ !inputs.dry_run && !inputs.check_feeds }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # An open-source model (Apache 2.0) that runs on the build machine: no
+      # API key and no bill. Pinned to one exact file and checked before use.
+      MODEL_FILE: Qwen3.5-9B-Q4_K_M.gguf
+      MODEL_URL: https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf
+      MODEL_SHA256: 03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}   # includes the sweep just committed
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/model
+          key: ${{ env.MODEL_SHA256 }}
+
+      - name: Get the model
+        run: |
+          mkdir -p ~/model && cd ~/model
+          [ -f "$MODEL_FILE" ] || curl -fsSL --retry 3 -o "$MODEL_FILE" "$MODEL_URL"
+          echo "$MODEL_SHA256  $MODEL_FILE" | sha256sum -c
+
+      - run: npm ci --no-audit --no-fund
+        working-directory: tools/model
+
+      - name: Pick, draft, check
+        run: python3 tools/draft.py --model ~/model/"$MODEL_FILE"
+
+      - name: Commit the draft
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add drafts/
+          git diff --staged --quiet && exit 0
+          git commit -m "Draft $(date -u +%Y-%m-%d), not approved
+
+          Written by tools/draft.py from this week's sweep. Nobody has read it."
+          git push
+          cat "$(ls -1 drafts/20*.md | tail -1)" >> "$GITHUB_STEP_SUMMARY"

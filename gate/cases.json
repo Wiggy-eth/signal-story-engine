@@ -23,5 +23,7 @@
   {"text": "Three trucks, two drivers, one yard.", "expect": []},
   {"text": "Up to you whether you bring it to the meeting.", "expect": []},
   {"text": "New trucks swap the slowdown for a light and a sound.", "expect": []},
-  {"text": "The rule starts in 2027 and there were 3 in 2026.", "expect": []}
+  {"text": "The rule starts in 2027 and there were 3 in 2026.", "expect": []},
+  {"text": "Better than Samsara.", "expect": ["competitor"]},
+  {"text": "The motive was simple.", "expect": []}
 ]
