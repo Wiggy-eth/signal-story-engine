@@ -1,6 +1,7 @@
 # signal-story-engine
 
-A portfolio piece: an AI content operation, with a case study applied to GoZen / ZenduIT. README.md says what each
+An independent concept: an AI content operation, with ZenduIT as the worked example. It stands alone, so no links
+to or branding from anyone's portfolio. README.md says what each
 part does and SYSTEM.md how they fit. The repo is public and GitHub Pages serves `main` from the root, so anything
 merged to `main` is published.
 
@@ -13,6 +14,7 @@ merged to `main` is published.
 - `gate/`: the claim gate's rules, shared by `tools/claim_check.py` and the page. After editing `rules.json`, run
   `node gate/sync.js`.
 - `index.html`: the short page, in plain words for people who don't code. `full-system.html`: the long version.
+  `skin.css`: the shared look for the long version and `alerts/`.
 - `measurement/`: the 60-day plan and tracking schema.
 - `alerts/`: the alert triage tool (served on Pages). `tools/`: the sweep and the claim gate, with their tests.
 - `OPEN-QUESTIONS.md`: company facts that public sources can't confirm. Add to it instead of guessing.

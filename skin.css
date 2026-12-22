@@ -1,0 +1,41 @@
+/* The product's look, for the two longer pages. Loaded after each page's own
+   styles, so it only has to say what changes. index.html carries its own copy
+   of the colours because it has a different layout. */
+:root,:root:not([data-theme="light"]){
+  --bg:#fff; --surface:#fff; --surface-2:#f0f3f5;
+  --ink:#16202a; --muted:#4a5661; --line:#d5dce1;
+  --amber:#16202a; --amber-soft:#ffc72c; --cut:#c8281e; --good:#17704a;
+  --mono:var(--body);
+  color-scheme:light;
+}
+body{font-size:1.1rem}
+h1,h2,h3,h4,.eyebrow,.stamp,.synth,.spec dt,.metrics dt,.where,nav.rail a,thead th,.ctl label,button,summary,
+.t,.lbl,.lab,.pill,.back,.tabs button,.files b{text-transform:none!important;letter-spacing:0!important}
+.eyebrow,.stamp,.synth,.spec dt,.metrics dt,.runs .where,nav.rail a,thead th,.ctl label,button,summary,.pill,
+.runs .cta,.loop-note,.cls,.rubric .scale,.thresh,.routines .id,.meta,.tabs button,.panel .filename,.srcnote,
+.claimrow,.chain .dr,.row .veh,.row .age,.row details summary,.arith,.metrics dd small,.muted,.mono,
+.runs p,.routines p,.caught p,.loop .d,.stops li,table,footer p{font-size:1rem!important}
+pre{font:.95rem/1.6 ui-monospace,"SF Mono",Menlo,monospace;border-left-color:var(--amber-soft);border-left-width:8px}
+code{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+
+.bar{background:#ffc72c;color:#16202a;font-weight:500;font-size:1.05rem}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.8rem;padding-top:1.1rem;padding-bottom:1.1rem;max-width:62rem}
+.bar a{color:inherit;text-decoration:none}
+.bar a:hover{text-decoration:underline}
+.bar .name{display:flex;align-items:center;gap:.6rem;font:700 1.5rem/1 var(--display);margin-right:auto}
+.bar svg{width:2.1rem;height:1.5rem}
+header.top,.bar+header{background:#ffc72c;border-bottom:0;padding-top:1.4rem}
+.bar+header .wrap{color:#16202a}
+.stamp,.synth{background:#fff;color:#16202a;border-color:#16202a;font-weight:500}
+.lamp{background:#17704a}
+.loop .n,.runs .where,.g-human{font-weight:600}
+.loop-return{border-color:#ffc72c}.loop-return svg{fill:#ffc72c}
+nav.rail a:hover,nav.rail a:focus-visible,.tabs button[aria-selected="true"]::after{border-bottom-color:#ffc72c;background-color:#ffc72c}
+.tabs button[aria-selected="true"]{background:#ffc72c;border-color:#ffc72c;color:#16202a}
+.row .act{border-left:6px solid #ffc72c}
+.meta b{min-width:5.4rem}
+[style*="amber-soft"]{background:#fff4d1!important}
+.runs{grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))}
+.runs h4,.rubric h4,.routines h4{font-size:1.45rem}
+header.top .muted,header.top a{color:#16202a}
+.bar:has(+header:not(.top)) .wrap{max-width:64rem}

@@ -10,7 +10,7 @@ body{margin:0;font:14px system-ui,sans-serif}
 img{max-width:100%}
 [hidden]{display:none!important}
 </style>
-<title>Signal to Story Engine</title>
+<title>The full system, Signal Story Engine</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -178,15 +178,16 @@ footer p{max-width:58ch;color:var(--muted);font-size:.9rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc72c'/%3E%3Cpath d='M24 6h4v20h-4z' fill='%2316202a'/%3E%3Cpath d='M3 11h21v6H3z' fill='%23fff'/%3E%3Cpath d='M3 11h5l-3 6H3zM12 11h5l-3 6H9zM21 11h3v3l-1.500 3H18z' fill='%23c8281e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="skin.css">
 </head>
 <body>
-<a class="dw-back" href="https://wiggy-eth.github.io/Dan-Wignall/" style="display:block;padding:10px max(5vw,16px);font:500 14px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d4ed8;background:#fff;border-bottom:1px solid #e3e5e8;text-decoration:none">&larr; Dan Wignall &middot; Portfolio</a>
+<nav class="bar" aria-label="Main"><div class="wrap"><a class="name" href="./"><svg viewBox="0 0 42 30" aria-hidden="true"><path fill="#16202a" d="M35 0h7v30h-7z"/><path fill="#fff" stroke="#16202a" stroke-width="2" d="M1 8h34v10H1z"/><path fill="#c8281e" d="M4 9h7l-5 8H2v-5zM17 9h7l-5 8h-7zM30 9h4v5l-2 3h-7z"/></svg>Signal Story Engine</a><a href="./#check">Try the check</a><a href="./#story">See an example</a><a href="./#jobs">Who does what</a></div></nav>
 <header class="top">
   <div class="wrap">
-    <span class="stamp"><span class="lamp"></span>Built for GoZen / ZenduIT &middot; by a candidate, without company data</span>
+    <span class="stamp"><span class="lamp"></span>Uses public sources only, no company data</span>
     <div>
-      <p class="eyebrow">AI content operation &middot; fleet telematics, video &amp; IoT</p>
-      <h1>Signal to<br>Story Engine</h1>
+            <h1>The full system</h1>
     </div>
     <p class="lede">This is the long version: the whole plan, including the parts that need a company
       around them. Today the news sweep, a first draft and the claim gate run by themselves.
@@ -198,8 +199,8 @@ footer p{max-width:58ch;color:var(--muted);font-size:.9rem}
       <div><dt>Claim classes</dt><dd>9, three video-specific</dd></div>
       <div><dt>Company data used</dt><dd>None</dd></div>
     </dl>
-    <p class="muted" style="font-size:.9rem;max-width:64ch">ZenduIT sells driver-facing AI
-      cameras, telematics and IoT through resellers and the Geotab Marketplace. Those three
+    <p class="muted" style="font-size:.9rem;max-width:64ch">The worked example is ZenduIT, which
+      sells driver-facing AI cameras, telematics and IoT through resellers and the Geotab Marketplace. Those three
       facts shaped every design decision below. What I couldn't verify is listed as an open
       question rather than assumed.</p>
   </div>
@@ -224,7 +225,6 @@ footer p{max-width:58ch;color:var(--muted);font-size:.9rem}
 <section id="read">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">00</p>
       <h2>Three facts that changed the design</h2>
       <p>I built a generic version of this first. Reading the actual company made me throw
         away a third of it.</p>
@@ -258,18 +258,13 @@ footer p{max-width:58ch;color:var(--muted);font-size:.9rem}
           one thing. Gated on confirmation that this is the launch.</p>
       </article>
     </div>
-    <div class="thresh" style="margin-top:1.4rem">
-      <span>Direct page fetches were blocked in the environment this was built in</span>
-      <span>&rarr; every company fact here came through search summaries</span>
-      <span>&rarr; flagged <b style="color:var(--amber)">verify at primary</b> in the proof library</span>
-    </div>
+    <p class="muted" style="margin-top:1.4rem;max-width:62ch">These company facts came from web searches. Each one is marked to be checked on the company's own site.</p>
   </div>
 </section>
 
 <section id="running">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">00 &middot; the part that is not a document</p>
       <h2>What actually runs</h2>
       <p>Four pieces of this are code, not description. They have tests, and they
       can fail where anyone can see it. Everything else on this page is a written plan.</p>
@@ -348,7 +343,6 @@ footer p{max-width:58ch;color:var(--muted);font-size:.9rem}
 <section id="loop">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">01</p>
       <h2>The loop</h2>
       <p>The plan: six steps and a return path. The return path is what makes it an engine rather than
         a content calendar: replies and comments are read as signals and re-enter at the top.</p>
@@ -371,7 +365,6 @@ footer p{max-width:58ch;color:var(--muted);font-size:.9rem}
 <section id="signals">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">02</p>
       <h2>Nine taps</h2>
       <p>Three are partly live through public feeds: regulators, industry news and competitors. The
         rest need access to a company. Each has an owner, a cadence, and a stated reason to exist. A tap that produces no
@@ -400,7 +393,6 @@ footer p{max-width:58ch;color:var(--muted);font-size:.9rem}
 <section id="rubric">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">03</p>
       <h2>What makes a story</h2>
       <p>Seven dimensions, 0&ndash;5 each, 21 of 35 to promote. Proof and Channel-ready do most
         of the filtering: a signal we can't substantiate, or that only works as the company
@@ -427,7 +419,6 @@ footer p{max-width:58ch;color:var(--muted);font-size:.9rem}
 <section id="gate">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">04</p>
       <h2>The claim gate</h2>
       <p>Nine classes, three of them specific to selling driver-facing cameras into Canadian
         fleets. The gate is blocking and adversarial toward the draft on purpose, and it
@@ -517,7 +508,6 @@ nobody re-finds it and assumes it's clean.
 <section id="routines">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">05</p>
       <h2>Seven routines</h2>
       <p>The times below are the plan. Only the Monday sweep, the first draft and the gate run without
         anyone starting them. Each is a file stating what it reads, what it writes, when it runs, and where a human
@@ -539,7 +529,6 @@ nobody re-finds it and assumes it's clean.
 <section id="work">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">06</p>
       <h2>What comes out</h2>
       <p>Sample work, written with Claude. None of it has been published, and one draft is
         blocked.</p>
@@ -833,7 +822,6 @@ ASSET  li-post-02-exoneration. Send the driver kit
 <section id="measure">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">07</p>
       <h2>What it influenced</h2>
       <p>Conversations are the unit, not impressions. Two funnels, reported separately and
         never added together &mdash; a content operation that reports one funnel in a
@@ -888,9 +876,8 @@ ASSET  li-post-02-exoneration. Send the driver kit
 <section id="plan">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">08</p>
       <h2>First 60 days</h2>
-      <p>The posting names the measure: a working signal-to-content routine within 60 days.
+      <p>The target is a working signal-to-content routine within 60 days.
         Here's the path, and what exists at each marker.</p>
     </div>
     <div class="loop" style="padding-right:0">
@@ -911,14 +898,12 @@ ASSET  li-post-02-exoneration. Send the driver kit
 <section id="open">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">09</p>
       <h2>Open questions</h2>
       <p>What I couldn't verify, listed rather than guessed. This section exists because
         filling these gaps with plausible assumptions is the exact failure the claim gate is
         built to stop &mdash; and because the answers change the work.</p>
     </div>
     <div class="routines">
-      <article><p class="id">Company</p><h4>&ldquo;GoZen&rdquo;</h4><p>The posting says GoZen / ZenduIT. I found no public GoZen brand and no announced rebrand. New parent brand, merged entity, or an internal name? It changes the by-line on every asset.</p></article>
       <article><p class="id">Mandate</p><h4>Direct or channel first</h4><p>Public material reads channel-first. Is the job to grow direct demand, arm the channel, or both &mdash; and if both, what's the split? This is the one answer that would most change what I built.</p></article>
       <article><p class="id">Ecosystem</p><h4>Geotab's rules</h4><p>As a Marketplace partner, what can be claimed about Geotab data, branding and co-marketing? A hard constraint on roughly half the available stories.</p></article>
       <article style="border-left:3px solid var(--amber)"><p class="id">The big one</p><h4>Queryable aggregate telemetry</h4><p>Is there anonymised aggregate data across the connected-vehicle base that marketing is allowed to query? This is the highest-value content asset in the company, and it decides whether the data stories here are possible at all.</p></article>
@@ -930,7 +915,7 @@ ASSET  li-post-02-exoneration. Send the driver kit
 
 <footer>
   <div class="wrap">
-    <p><b>Provenance.</b> Built by a candidate with no access to company systems. No figure
+    <p><b>Provenance.</b> An independent concept, built with no access to company systems. No figure
       anywhere in this build is attributed to ZenduIT, GoFleet or any of their customers.
       Company facts came through web search summaries because direct page fetches were blocked
       in the build environment, and each is flagged <i>verify at primary</i> in the proof

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Alert Triage</title>
+<title>Alert sorter, Signal Story Engine</title>
 <meta name="description" content="Ranks fleet alerts by time-to-consequence, consequence, actionability and trust — and shows the arithmetic for every one.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -100,21 +100,19 @@ footer .wrap{display:flex;flex-direction:column;gap:.7rem;max-width:64rem}
 footer p{max-width:64ch}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc72c'/%3E%3Cpath d='M24 6h4v20h-4z' fill='%2316202a'/%3E%3Cpath d='M3 11h21v6H3z' fill='%23fff'/%3E%3Cpath d='M3 11h5l-3 6H3zM12 11h5l-3 6H9zM21 11h3v3l-1.500 3H18z' fill='%23c8281e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../skin.css">
 </head>
 <body>
-<a class="dw-back" href="https://wiggy-eth.github.io/Dan-Wignall/" style="display:block;padding:10px max(5vw,16px);font:500 14px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d4ed8;background:#fff;border-bottom:1px solid #e3e5e8;text-decoration:none">&larr; Dan Wignall &middot; Portfolio</a>
+<nav class="bar" aria-label="Main"><div class="wrap"><a class="name" href="../"><svg viewBox="0 0 42 30" aria-hidden="true"><path fill="#16202a" d="M35 0h7v30h-7z"/><path fill="#fff" stroke="#16202a" stroke-width="2" d="M1 8h34v10H1z"/><path fill="#c8281e" d="M4 9h7l-5 8H2v-5zM17 9h7l-5 8h-7zM30 9h4v5l-2 3h-7z"/></svg>Signal Story Engine</a><a href="../#story">See an example</a><a href="../full-system.html">The full system</a></div></nav>
 
 <header>
   <div class="wrap">
-    <p class="eyebrow">Signal → Story Engine · working tool</p>
-    <h1>Alert Triage</h1>
-    <p class="lede">A fleet alerting system that sends everything with the same weight stops
-      being read by week three. That isn't a notification-settings problem, it's a ranking
-      problem. This ranks — and shows the arithmetic for every decision, including the ones
-      to stay quiet.</p>
-    <span class="synth">Synthetic sample data — not from any real fleet</span>
+    <h1>Alert sorter</h1>
+    <p class="lede">When every alert looks the same, the important one is easy to miss. This puts a
+      fleet's alerts in the order to act on them, and shows why for each one.</p>
+    <span class="synth">Made-up sample data</span>
     <dl class="metrics" id="metrics"></dl>
-    <p class="back"><a href="../">← back to the system</a></p>
   </div>
 </header>
 

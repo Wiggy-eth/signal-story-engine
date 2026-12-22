@@ -4,217 +4,271 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Signal Story Engine</title>
-<meta name="description" content="Reads the fleet news every Monday, picks a story, drafts a post, and stops any claim that has no source. A person decides what goes out.">
+<meta name="description" content="Reads the trucking news every Monday, picks one story and drafts a LinkedIn post. Numbers and claims with no source get stopped. A person decides what goes out.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc72c'/%3E%3Cpath d='M24 6h4v20h-4z' fill='%2316202a'/%3E%3Cpath d='M3 11h21v6H3z' fill='%23fff'/%3E%3Cpath d='M3 11h5l-3 6H3zM12 11h5l-3 6H9zM21 11h3v3l-1.500 3H18z' fill='%23c8281e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#121a24; --soft:#4b5866; --line:#cfd9e3; --tint:#ebf4fb; --paper:#fff;
-  --blue:#136ab6; --stop:#b3261e; --stop-tint:#fcebe9; --go:#1d6f47; --go-tint:#e6f4ec;
+  --ink:#16202a; --soft:#4a5661; --line:#d5dce1; --fog:#f0f3f5; --paper:#fff;
+  --yard:#ffc72c; --stop:#c8281e; --go:#17704a;
+  --sign:"Barlow Condensed","Arial Narrow",sans-serif;
+  --stripes:repeating-linear-gradient(115deg,var(--stop) 0 26px,#fff 26px 52px);
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font:400 1.125rem/1.55 Barlow,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper)}
-.wrap{max-width:68rem;margin:0 auto;padding:0 max(1.25rem,4vw)}
-a{color:var(--blue)}
-a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-h1,h2,h3{line-height:1.12;font-weight:700;letter-spacing:-.012em}
-h1{font-size:clamp(2.7rem,7vw,4.9rem);line-height:1;max-width:11ch}
-h2{font-size:clamp(1.8rem,3.6vw,2.6rem);max-width:24ch}
-h3{font-size:1.35rem}
-p{max-width:62ch}
-section{padding:4.5rem 0}
-.after-head{margin-top:.9rem;color:var(--soft)}
-.back{display:block;padding:.7rem max(1.25rem,4vw);font-size:1rem;border-bottom:1px solid var(--line);text-decoration:none}
-
-/* who does a step. The one key the whole page uses */
-.who{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;font-size:1rem;white-space:nowrap}
-.who::before{content:"";width:.8rem;height:.8rem;flex:none;border:2px solid var(--blue);border-radius:50%}
-.who.auto::before{background:var(--blue)}
-.who.person::before{border-color:var(--ink);border-radius:0;background:var(--ink)}
-.who.later::before{border-color:var(--soft);border-style:dashed}
-.who.later{color:var(--soft)}
+body{font:400 1.2rem/1.5 Barlow,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+.wrap{max-width:72rem;margin:0 auto;padding:0 max(1.25rem,4vw)}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3{font-family:var(--sign);font-weight:700;line-height:1.02;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(2.3rem,5vw,3.6rem)}
+button{font:inherit;color:inherit;cursor:pointer}
+ul,ol{list-style:none;padding:0}
+section{padding:5.5rem 0}
 
 /* top */
-.top{background:var(--tint);padding:3.5rem 0 4rem}
-.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:3rem 4rem;align-items:start}
-.top .say{font-size:1.3rem;line-height:1.45;margin-top:1.4rem;max-width:32ch}
-.top .say+.say{font-size:1.125rem;color:var(--soft)}
+.top{background:var(--yard);padding-bottom:4rem}
+.bar{display:flex;align-items:center;gap:1rem 1.8rem;flex-wrap:wrap;padding-top:1.1rem;padding-bottom:1.1rem;font-weight:500;font-size:1.05rem}
+.bar a{text-decoration:none}
+.bar a:hover{text-decoration:underline}
+.name{display:flex;align-items:center;gap:.6rem;font:700 1.5rem/1 var(--sign);margin-right:auto}
+.name svg{width:2.1rem;height:1.5rem}
+h1{font-size:clamp(3.1rem,8.6vw,7rem);line-height:.93;letter-spacing:-.015em;margin-top:1.4rem}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:3rem;border:3px solid var(--ink);background:var(--paper)}
+.flow li{padding:1.4rem 1.6rem 1.7rem;position:relative}
+.flow li+li{border-left:3px solid var(--ink);padding-left:2.6rem}
+.flow li+li::before{content:"";position:absolute;left:-3px;top:50%;width:26px;height:44px;margin-top:-22px;background:var(--ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+.flow h2{font-size:2.1rem}
+.flow p{margin-top:.5rem}
+.say{max-width:58ch;margin-top:1.1rem}
 
-/* the gate */
-.gate{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--blue);padding:1.4rem 1.4rem 1.5rem}
-.gate.stopped{border-top-color:var(--stop)}
-.gate.through{border-top-color:var(--go)}
-.gate label{font-weight:700;font-size:1.35rem;display:block}
-.gate .hint{color:var(--soft);font-size:1rem;margin:.2rem 0 .8rem}
-.gate textarea{width:100%;font:inherit;line-height:1.45;padding:.8rem;border:1px solid #8a99a8;border-radius:0;color:inherit;resize:vertical;min-height:6.2rem;background:#fff}
-.tries{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0 1.1rem}
-button{font:inherit;cursor:pointer}
-.tries button{font-size:1rem;padding:.35rem .75rem;background:var(--tint);border:1px solid var(--line);color:var(--ink)}
-.tries button:hover{border-color:var(--blue)}
-.verdict{font-weight:700;font-size:1.35rem}
-.stopped .verdict{color:var(--stop)} .through .verdict{color:var(--go)}
-.found{list-style:none;padding:0;margin-top:.7rem}
-.found li{border-top:1px solid var(--line);padding:.75rem 0}
-.found mark,.marked mark{background:var(--stop-tint);color:var(--stop);font-weight:600;padding:0 .2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.found li.ok mark{background:var(--go-tint);color:var(--go)}
-.found p{font-size:1rem;margin-top:.2rem}
-.found input{font:inherit;font-size:1rem;width:100%;margin-top:.5rem;padding:.45rem .6rem;border:1px solid #8a99a8;border-radius:0}
+/* the claim, and the gate across it */
+.claim{background:var(--paper);margin-top:2.2rem;border:3px solid var(--ink)}
+.claim label{display:block;font-weight:600;padding:1.1rem 1.5rem 0}
+.type{position:relative;font:600 clamp(1.7rem,3.9vw,2.9rem)/1.16 var(--sign)}
+.type>*{font:inherit;letter-spacing:0;padding:.35rem 1.5rem 1.2rem;white-space:pre-wrap;overflow-wrap:break-word;width:100%;border:0;margin:0}
+.under{min-height:2.9em}
+.type textarea{position:absolute;inset:0;height:100%;background:none;color:inherit;resize:none;overflow:hidden;border-radius:0}
+.type textarea:focus-visible{outline-offset:-6px}
+.under{color:transparent}
+.under mark{color:transparent;background:#ffd3cf;box-shadow:0 .1em 0 var(--stop)}
+.under mark.ok{background:#cdebdb;box-shadow:0 .1em 0 var(--go)}
+.arm{height:26px;border-block:3px solid var(--ink);background:var(--fog);position:relative}
+.arm::before{content:"";position:absolute;inset:0;background:var(--stripes);transform-origin:right;transition:clip-path .55s cubic-bezier(.6,0,.2,1)}
+.arm::after{content:"";position:absolute;right:0;top:-13px;bottom:-13px;width:18px;background:var(--ink)}
+.open .arm::before{clip-path:inset(0 0 0 calc(100% - 70px))}
+.arm::before{clip-path:inset(0)}
+.result{padding:1.1rem 1.5rem 1.3rem;min-height:9.4rem}
+.verdict{font:700 clamp(1.9rem,3.4vw,2.6rem)/1.05 var(--sign);color:var(--stop)}
+.open .verdict{color:var(--go)}
+.found li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,24rem);gap:.4rem 1.5rem;align-items:center;margin-top:.7rem}
+.found b{font-weight:600}
+.found input{font:inherit;font-size:1.05rem;width:100%;padding:.5rem .7rem;border:2px solid var(--ink);border-radius:0;background:#fff;color:inherit}
+.tries{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1rem;font-weight:500}
+.tries button{background:var(--ink);color:#fff;border:0;padding:.5rem 1rem;font-weight:500;font-size:1.05rem}
+.tries button:hover{background:#33424f}
 
-/* six steps */
-.steps{list-style:none;padding:0;margin-top:2rem;border-top:2px solid var(--ink);counter-reset:s}
-.steps li{display:grid;grid-template-columns:2.2rem minmax(9rem,13rem) minmax(0,1fr) 13.5rem;gap:.3rem 1.2rem;padding:1rem 0;border-bottom:1px solid var(--line);align-items:baseline}
-.steps li::before{counter-increment:s;content:counter(s);font-weight:700;color:var(--blue);font-size:1.35rem}
-.round{margin-top:1.1rem;font-weight:600}
+/* one story, step by step */
+.walk{display:grid;grid-template-columns:15rem minmax(0,1fr);margin-top:2.4rem;border:3px solid var(--ink)}
+.tabs{border-right:3px solid var(--ink);display:flex;flex-direction:column}
+.tabs button{flex:1;display:grid;grid-template-columns:2rem 1fr;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:.7rem 1.1rem;line-height:1.2}
+.tabs button:last-child{border-bottom:0}
+.tabs i{font:700 1.7rem/1 var(--sign)}
+.tabs b{font:700 1.6rem/1.05 var(--sign);display:block}
+.tabs span span{font-size:1rem;color:var(--soft)}
+.tabs button:hover{background:var(--fog)}
+.tabs [aria-selected=true],.tabs [aria-selected=true]:hover{background:var(--yard)}
+.tabs [aria-selected=true] span span{color:var(--ink)}
+.stage{background:var(--fog);padding:2.2rem 2.4rem 1.8rem;min-height:36rem;display:flex;flex-direction:column}
+.stage h3{font-size:clamp(1.9rem,3.4vw,2.7rem)}
+.stage>p{max-width:52ch;margin-top:.8rem}
+.stage .show{margin-top:1.5rem}
+.stage[hidden]{display:none}
+.next{margin-top:auto;padding-top:1.6rem;display:flex;gap:.8rem}
+.next button{background:var(--ink);color:#fff;border:2px solid var(--ink);padding:.6rem 1.4rem;font-weight:600}
+.next .back{background:none;color:var(--ink)}
+.heads li{background:var(--paper);border-bottom:1px solid var(--line);padding:.55rem 1rem;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1.08rem}
+.heads li.hit{background:var(--yard);color:var(--ink);font-weight:600;white-space:normal}
+.heads li:last-child{border:0}
+.ranks{display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--ink);background:var(--paper)}
+.ranks>div{padding:1.4rem 1.5rem 1.6rem}
+.ranks>div+div{background:var(--yard);border-left:3px solid var(--ink)}
+.ranks strong{font:700 clamp(4rem,9vw,6.6rem)/.9 var(--sign);display:block}
+.ranks p{margin-top:.6rem}
+.post{background:var(--paper);border:1px solid var(--line);padding:1.4rem 1.6rem;max-width:42rem}
+.post p+p{margin-top:.8rem}
+.post mark,.versus mark{background:#ffd3cf;color:inherit;box-shadow:0 .1em 0 var(--stop);padding:0}
+.post.tight{font-size:1.12rem;line-height:1.45}
+.post.tight p+p{margin-top:.6rem}
+.asks{border-top:3px solid var(--ink)}
+.asks>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:.3rem 1.5rem;padding:1.2rem 0;border-bottom:1px solid #b9c3ca;align-items:baseline}
+.asks dt{font:700 1.7rem/1.1 var(--sign)}
+.asks dd{margin:0}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.versus>div{background:var(--paper);padding:1.3rem 1.5rem 1.5rem;border-top:8px solid var(--stop)}
+.versus>div+div{border-color:var(--go)}
+.versus h4{font-weight:600;font-size:1.05rem}
+.versus blockquote{margin:.5rem 0 0;font:600 1.75rem/1.15 var(--sign)}
+.note{font-size:1.05rem;color:var(--soft)}
 
-/* the real story */
-.story{background:var(--tint)}
-.trace{margin-top:2.4rem;display:grid;gap:2.6rem}
-.trace>div{display:grid;grid-template-columns:13.5rem minmax(0,1fr);gap:.6rem 2.2rem;align-items:start}
-.trace .who{padding-top:.2rem}
-.trace h3{margin-bottom:.5rem}
-.trace p+p{margin-top:.7rem}
-.sheet{background:var(--paper);border:1px solid var(--line);padding:1.2rem 1.4rem;margin-top:1rem;max-width:44rem}
-.sheet p{max-width:none}
-.sheet p+p{margin-top:.8rem}
-.sheet .from{color:var(--soft);font-size:1rem}
-.rank{display:grid;grid-template-columns:auto 1fr;gap:.35rem .9rem;margin-top:1rem;max-width:44rem}
-.rank dt{font-weight:700;font-size:1.35rem;line-height:1.2;white-space:nowrap}
-.rank dd{margin:0}
-.final{border-left:6px solid var(--go)}
-.cuts{padding-left:1.2rem;margin-top:.7rem;max-width:62ch}
-.cuts li+li{margin-top:.4rem}
-details{margin-top:1rem;max-width:44rem}
-summary{cursor:pointer;color:var(--blue);font-weight:600}
+/* who does what */
+.jobs{background:var(--ink);color:#fff}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.6rem;margin-top:2.6rem}
+.cols h3{font-size:1.9rem;padding-top:1rem;border-top:8px solid var(--yard)}
+.cols>div+div h3{border-color:#fff}
+.cols>div+div+div h3{border-top-style:dashed;border-color:#8b98a3;border-top-width:4px;padding-top:1.25rem}
+.cols li{margin-top:.8rem}
+.cols li b{font-weight:600}
 
-/* got wrong */
-.wrongs{margin-top:2rem;border-top:2px solid var(--ink)}
-.wrongs>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem 2.6rem;padding:1.4rem 0;border-bottom:1px solid var(--line)}
-.wrongs p+p{margin-top:.6rem}
+/* mistakes */
+.miss{margin-top:2.4rem;border-top:3px solid var(--ink)}
+.miss li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:.8rem 3rem;padding:1.8rem 0;border-bottom:1px solid var(--line);align-items:center}
+.miss q{font:600 clamp(1.6rem,3vw,2.2rem)/1.12 var(--sign);quotes:"\201c" "\201d"}
 
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.6rem;margin-top:1.6rem}
-.two ul{padding-left:1.2rem;margin-top:.6rem}
-.two li+li{margin-top:.45rem}
-.next{background:var(--ink);color:#fff}
-.next a{color:#a9d3f5}
-.next .after-head{color:#c5d2df}
-.more{list-style:none;padding:0;margin-top:1.4rem}
-.more li{padding:.7rem 0;border-bottom:1px solid var(--line);max-width:52rem}
-.more a{font-weight:600}
-footer{padding:2.2rem 0 3rem;color:var(--soft);font-size:1rem}
-footer p+p{margin-top:.6rem}
+.own{background:var(--fog)}
+.own .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem;margin-top:2.2rem}
+.own h3{font-size:1.75rem}
+.own .grid p{margin-top:.4rem}
+.own>div>p{max-width:46ch;margin-top:1rem}
+.own .plan{margin-top:2.2rem;font-weight:600}
 
-@media (max-width:52rem){
-  section{padding:3.2rem 0}
-  .top{padding:2.4rem 0 3rem}
-  .top .wrap,.two,.wrongs>div,.trace>div{grid-template-columns:minmax(0,1fr)}
-  .steps li{grid-template-columns:2.2rem minmax(0,1fr)}
-  .steps li>*{grid-column:2}
+footer{background:var(--yard);padding:2.6rem 0 3rem}
+footer ul{display:flex;flex-wrap:wrap;gap:.5rem 1.8rem;font-weight:500}
+footer p{margin-top:1.4rem;font-size:1.05rem;max-width:60ch}
+
+@media (max-width:56rem){
+  section{padding:3.8rem 0}
+  .bar .name{flex-basis:100%}
+  .bar{gap:.6rem 1.3rem}
+  .found li,.miss li,.cols,.flow{grid-template-columns:minmax(0,1fr)}
+  .walk{grid-template-columns:minmax(0,1fr)}
+  .tabs{display:grid;grid-template-columns:repeat(6,1fr);border-right:0;border-bottom:3px solid var(--ink);position:sticky;top:0;background:#fff;z-index:1}
+  .tabs button{display:block;text-align:center;padding:.6rem 0;border-bottom:0;border-right:1px solid var(--line)}
+  .tabs button:last-child{border:0}
+  .tabs button>span{display:none}
+  .stage{padding:1.6rem 1.25rem 1.4rem;min-height:0}
+  .own .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow li+li{border-left:0;border-top:3px solid var(--ink);padding:1.9rem 1.6rem 1.6rem}
+  .flow li+li::before{left:1.5rem;top:-3px;margin:0;width:44px;height:22px;clip-path:polygon(0 0,100% 0,50% 100%)}
+  .versus,.asks>div{grid-template-columns:minmax(0,1fr)}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:34rem){
+  body{font-size:1.125rem}
+  .ranks{grid-template-columns:1fr}
+  .ranks>div+div{border-left:0;border-top:3px solid var(--ink)}
+  .own .grid{grid-template-columns:1fr}
+  .claim label,.result{padding-left:1rem;padding-right:1rem}
+  .type>*{padding-left:1rem;padding-right:1rem}
+}
+@media (prefers-reduced-motion:reduce){.arm::before{transition:none}}
 </style>
 </head>
 <body>
-<a class="back" href="https://wiggy-eth.github.io/Dan-Wignall/">Back to Dan Wignall's portfolio</a>
 
 <header class="top">
+  <nav class="wrap bar" aria-label="Main">
+    <a class="name" href="#top" id="top"><svg viewBox="0 0 42 30" aria-hidden="true"><path fill="#16202a" d="M35 0h7v30h-7z"/><path fill="#fff" stroke="#16202a" stroke-width="2" d="M1 8h34v10H1z"/><path fill="#c8281e" d="M4 9h7l-5 8H2v-5zM17 9h7l-5 8h-7zM30 9h4v5l-2 3h-7z"/></svg>Signal Story Engine</a>
+    <a href="#check">Try the check</a>
+    <a href="#story">See an example</a>
+    <a href="#jobs">Who does what</a>
+    <a href="full-system.html">The full system</a>
+  </nav>
   <div class="wrap">
-    <div>
-      <h1>No source,<br>no story.</h1>
-      <p class="say">Signal Story Engine reads the fleet news every Monday, picks a story and drafts a post. If a claim has no source, it stops.</p>
-      <p class="say">A person decides what goes out. Try the part that says no.</p>
-    </div>
-    <div class="gate" id="gate">
-      <label for="draft">Type a claim about trucks</label>
-      <p class="hint">This is the real check, running on this page. Nothing you type is sent anywhere.</p>
-      <textarea id="draft" rows="3">Most of the footage shows your driver was in the right.</textarea>
-      <div class="tries" role="group" aria-label="Examples">
-        <button type="button" data-t="AI cameras cut collisions 40% in the first year.">A big number</button>
-        <button type="button" data-t="Save up to $6,000 per truck.">An "up to"</button>
-        <button type="button" data-t="Finally, catch bad drivers in the act.">Blaming drivers</button>
-        <button type="button" data-t="The light came on at 6 AM. Who owns it?">A clean line</button>
-      </div>
-      <div aria-live="polite">
+    <h1>Trucking news in.<br>One LinkedIn post out.</h1>
+    <ol class="flow">
+      <li><h2>The news</h2><p>Every Monday it reads the headlines from ten public news feeds about trucks and fuel.</p></li>
+      <li><h2>The story</h2><p>It picks the one headline that matters most to somebody who runs a fleet of trucks.</p></li>
+      <li><h2>The post</h2><p>AI writes a first draft. A person checks it, fixes it and decides if it goes out.</p></li>
+    </ol>
+  </div>
+</header>
+
+<section class="check" id="check">
+  <div class="wrap">
+    <h2>If we can't back it up, we cut it</h2>
+    <p class="say">AI writes sentences that sound true. So a check goes through our draft before anyone reads it. It marks numbers, and phrases like "most drivers", that don't say where they came from. Somebody has to add the source or take the line out.</p>
+
+    <div class="claim" id="gate">
+      <label for="draft">Pretend this is your post. Change it and see what gets stopped.</label>
+      <div class="type"><div class="under" id="under" aria-hidden="true"></div><textarea id="draft" spellcheck="false" maxlength="400">Most of the footage shows your driver was in the right.</textarea></div>
+      <div class="arm" aria-hidden="true"></div>
+      <div class="result" aria-live="polite">
         <p class="verdict" id="verdict"></p>
         <ul class="found" id="found"></ul>
       </div>
     </div>
-  </div>
-</header>
-
-<section>
-  <div class="wrap">
-    <h2>How a news item becomes a conversation</h2>
-    <p class="after-head">Six steps, and the last one feeds the first. The marker shows who does each one today.</p>
-    <ol class="steps">
-      <li><h3>Listen</h3><p>Read ten public fleet news feeds.</p><span class="who auto">Runs by itself</span></li>
-      <li><h3>Sort</h3><p>Score each story. Is it new? Is the source good? Does it touch a problem fleet managers have?</p><span class="who auto">Runs by itself</span></li>
-      <li><h3>Draft</h3><p>Pick one story and write a rough first draft, using saved notes on the reader and the voice.</p><span class="who auto">Runs by itself</span></li>
-      <li><h3>Check</h3><p>Stop any claim that has no source.</p><span class="who auto">Runs by itself</span></li>
-      <li><h3>Decide</h3><p>Is it the right story? Is it true? Open the source, rewrite the draft, then publish it or bin it.</p><span class="who person">A person, always</span></li>
-      <li><h3>Listen again</h3><p>A good reply goes to sales with a short brief. A good question becomes next week's story.</p><span class="who later">Written, not running yet</span></li>
-    </ol>
-    <p class="round">Step 6 hasn't happened, because nothing has been published yet. It needs real readers.</p>
+    <div class="tries" role="group" aria-label="Examples to try">
+      Try
+      <button type="button" data-t="AI cameras cut collisions 40% in the first year.">a big number</button>
+      <button type="button" data-t="Finally, catch bad drivers in the act.">blaming drivers</button>
+      <button type="button" data-t="The light came on at 6 AM. Who owns it?">a line that passes</button>
+    </div>
   </div>
 </section>
 
-<section class="story">
+<section id="story">
   <div class="wrap">
-    <h2>One real story, start to finish</h2>
-    <p class="after-head">From the sweep on Monday, December 21, 2026.</p>
-    <div class="trace">
-      <div>
-        <span class="who auto">Listen and sort</span>
-        <div>
-          <h3>99 stories came in. The best one was near the bottom.</h3>
-          <div class="sheet">
-            <p><b>Start your engines: EPA finalizes truck emissions rules for 2027, ends DEF derates</b></p>
-            <p class="from"><a href="https://www.ccjdigital.com/regulations/emissions/article/16582250/epa-finalizes-2027-heavyduty-truck-emissions-rule-ends-def-derates">CCJ Digital</a>, December 18</p>
-          </div>
-          <p style="margin-top:1rem">A derate is when a diesel truck slows itself down because of an exhaust fluid problem. To a fleet manager, that's "truck's down". The sweep didn't know the word.</p>
-          <dl class="rank">
-            <dt>3 of 12</dt><dd>on Monday, below a rail merger story it had filed under "talking to drivers".</dd>
-            <dt>7 of 12</dt><dd>for the same story after the fix, and first on the list.</dd>
-          </dl>
-        </div>
+    <h2>Watch one real headline become a post</h2>
+    <div class="walk">
+      <div class="tabs" role="tablist" aria-label="Steps" aria-orientation="vertical">
+        <button role="tab" id="t1" aria-controls="s1" aria-label="1, Collect"><i>1</i><span><b>Collect</b><span>Runs by itself</span></span></button>
+        <button role="tab" id="t2" aria-controls="s2" aria-label="2, Pick"><i>2</i><span><b>Pick</b><span>Runs by itself</span></span></button>
+        <button role="tab" id="t3" aria-controls="s3" aria-label="3, Write"><i>3</i><span><b>Write</b><span>Runs by itself</span></span></button>
+        <button role="tab" id="t4" aria-controls="s4" aria-label="4, Check"><i>4</i><span><b>Check</b><span>Runs by itself</span></span></button>
+        <button role="tab" id="t5" aria-controls="s5" aria-label="5, Read"><i>5</i><span><b>Read</b><span>A person</span></span></button>
+        <button role="tab" id="t6" aria-controls="s6" aria-label="6, Post"><i>6</i><span><b>Post</b><span>A person</span></span></button>
       </div>
       <div>
-        <span class="who auto">Draft</span>
-        <div>
-          <h3>The AI picked it and wrote this</h3>
-          <p>Word for word, from the next day's run, on GitHub's own machine. <a href="https://github.com/Wiggy-eth/signal-story-engine/blob/main/drafts/2026-12-22.md">See the file it wrote</a>.</p>
-          <div class="sheet">
-            <p>EPA finalizes truck emissions rules for 2027, ending DEF derates. This change stops trucks from being forced into low-power modes, keeping your units rolling instead of sitting idle.</p>
-            <p>When a truck goes down mid-route, it costs a tow, a load, and a day of three people's attention. That unplanned downtime is exactly what this new rule prevents.</p>
+        <div class="stage" role="tabpanel" id="s1" aria-labelledby="t1">
+          <h3>99 headlines came in</h3>
+          <p>Ten public news feeds, Monday, December 21. One of these matters to somebody who runs trucks.</p>
+          <ul class="heads show">
+            <li>Global seaborne diesel exports recovered in October</li>
+            <li>LA Import Surge in December Could Stretch Peak Into Q1</li>
+            <li>Stevens Transport driver, Army vet wins new Kenworth</li>
+            <li class="hit">Start your engines: EPA finalizes truck emissions rules for 2027, ends DEF derates</li>
+            <li>Paccar Names Kevin Baney Chief Executive Officer</li>
+            <li>Trailer orders cool off in November but remain far above last year's pace</li>
+          </ul>
+        </div>
+        <div class="stage" role="tabpanel" id="s2" aria-labelledby="t2">
+          <h3>It almost missed the best one</h3>
+          <p>A "derate" is when a truck slows itself down because of an exhaust fluid problem. The program didn't know the word.</p>
+          <div class="ranks show">
+            <div><strong>92nd</strong><p>of 99 on Monday</p></div>
+            <div><strong>1st</strong><p>of the same 99, once it learned the word</p></div>
+          </div>
+        </div>
+        <div class="stage" role="tabpanel" id="s3" aria-labelledby="t3">
+          <h3>The AI wrote a post, and got it wrong</h3>
+          <p>Word for word. <a href="https://github.com/Wiggy-eth/signal-story-engine/blob/main/drafts/2026-12-22.md">Here's the file it saved</a>.</p>
+          <div class="post show">
+            <p>EPA finalizes truck emissions rules for 2027, ending DEF derates. This change stops trucks from being forced into low-power modes, <mark>keeping your units rolling</mark> instead of sitting idle.</p>
+            <p>When a truck goes down mid-route, it costs a tow, a load, and a day of three people's attention. <mark>That unplanned downtime is exactly what this new rule prevents.</mark></p>
             <p>How many days last year did your fleet lose revenue because a truck had to be pulled for a DEF-related derate?</p>
           </div>
         </div>
-      </div>
-      <div>
-        <span class="who auto">Check</span>
-        <div>
-          <h3>The gate found nothing to stop. The draft is still wrong.</h3>
-          <p>It has no unsourced number in it, so it passed. But it tells a fleet manager that the trucks they own will keep rolling. The rule doesn't cover them.</p>
-          <p>A program can ask for a source. It can't open one and understand it.</p>
+        <div class="stage" role="tabpanel" id="s4" aria-labelledby="t4">
+          <h3>The check let it through</h3>
+          <p>It looks for claims with no source. It can't tell you whether a sentence is true.</p>
+          <dl class="asks show">
+            <div><dt>Any number with no source?</dt><dd>None found.</dd></div>
+            <div><dt>Any "most fleets" or "studies show"?</dt><dd>None found.</dd></div>
+            <div><dt>Is it true?</dt><dd>A program can't answer that. So the next step is always a person.</dd></div>
+          </dl>
         </div>
-      </div>
-      <div>
-        <span class="who person">Decide</span>
-        <div>
-          <h3>The real source changed the post</h3>
-          <p>The headline says derates are over. <a href="https://www.epa.gov/regulations-emissions-vehicles-and-engines/diesel-exhaust-fluid">The EPA's own page</a> says that's only for newly built trucks. For trucks already on the road, it can only ask manufacturers to offer a software update.</p>
-          <p>For this example, Claude opened the source and rewrote the post from it. It still needs a person's yes.</p>
-          <ul class="cuts">
-            <li>Left out: "$18 billion in savings". It has a source, but it's a second idea.</li>
-            <li>Left out: "up to $6,000 per vehicle". It's the EPA's number, but "up to" never runs.</li>
-          </ul>
+        <div class="stage" role="tabpanel" id="s5" aria-labelledby="t5">
+          <h3>Opening the source changed the story</h3>
+          <div class="versus show">
+            <div><h4>The AI said the rule is</h4><blockquote>"keeping your units rolling"</blockquote></div>
+            <div><h4>The EPA says it's</h4><blockquote>"for newly manufactured diesel highway vehicles"</blockquote></div>
+          </div>
+          <p>New trucks only. The ones already in the yard still slow down, unless the manufacturer offers a software update.</p>
+          <p class="note"><a href="https://www.epa.gov/regulations-emissions-vehicles-and-engines/final-rule-amendments-and-nonconformance-penalties-model">The EPA's rule summary</a> and <a href="https://www.epa.gov/regulations-emissions-vehicles-and-engines/diesel-exhaust-fluid">exhaust fluid page</a>, opened December 22, 2026.</p>
         </div>
-      </div>
-      <div>
-        <span class="who person">Ready to approve</span>
-        <div>
-          <h3>The post</h3>
-          <div class="sheet final">
+        <div class="stage" role="tabpanel" id="s6" aria-labelledby="t6">
+          <h3>The post that's ready to approve</h3>
+          <div class="post tight show">
             <p>On December 18, the U.S. EPA changed what a new diesel truck does when it has a problem with its exhaust fluid.</p>
             <p>Until now the truck had to slow itself down. As low as five miles an hour, by the EPA's own description. New trucks will get a light and a sound instead.</p>
             <p>Good news, with two catches.</p>
@@ -223,15 +277,42 @@ footer p+p{margin-top:.6rem}
             <p>So the job moves from the truck to your shop. The light comes on. Somebody has to hear about it, own it and close it.</p>
             <p>At your place, how does a warning light get from the cab to a work order?</p>
           </div>
-          <p style="margin-top:1rem">Sources: EPA's <a href="https://www.epa.gov/regulations-emissions-vehicles-and-engines/final-rule-amendments-and-nonconformance-penalties-model">final rule summary</a> and <a href="https://www.epa.gov/regulations-emissions-vehicles-and-engines/diesel-exhaust-fluid">exhaust fluid page</a>, opened December 22, 2026. Not published.</p>
+          <p class="note">Claude rewrote it from the EPA's pages. It hasn't been published.</p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="jobs" id="jobs">
+  <div class="wrap">
+    <h2>Who does what</h2>
+    <div class="cols">
       <div>
-        <span class="who later">Listen again</span>
-        <div>
-          <h3>What a reply would do</h3>
-          <p>A made-up example: "Ours goes to the driver's phone and dies there." That goes to sales with one line on what to ask first. If three people say it, it's next week's story.</p>
-        </div>
+        <h3>Runs by itself</h3>
+        <ul>
+          <li>Reads ten news feeds every Monday</li>
+          <li>Picks one story</li>
+          <li>Writes one rough draft</li>
+          <li>Marks claims with no source</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Always a person</h3>
+        <ul>
+          <li>Agrees it's the right story</li>
+          <li>Opens the source</li>
+          <li>Rewrites the draft</li>
+          <li>Presses publish</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Not running yet</h3>
+        <ul>
+          <li>Passing a good reply to sales</li>
+          <li>Turning a good question into next week's story</li>
+          <li>Both need a published post first. There isn't one yet.</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -240,123 +321,128 @@ footer p+p{margin-top:.6rem}
 <section>
   <div class="wrap">
     <h2>What it got wrong, and what changed</h2>
-    <div class="wrongs">
-      <div>
-        <h3>The AI's first pick was a competitor's product launch</h3>
-        <div><p>It also wrote "most systems wait until an incident happens", with no source, and the gate missed it.</p><p>Stories about competitors are off its list now, and the gate knows that phrase.</p></div>
-      </div>
-      <div>
-        <h3>It thought a rail merger was about drivers</h3>
-        <div><p>It was looking for "union", as in a drivers' union. It found "Union Pacific".</p><p>Now it matches whole words, and it notices when several outlets cover one event.</p></div>
-      </div>
-      <div>
-        <h3>It let a claim through because there was no number in it</h3>
-        <div><p>"Most of the footage turns out to show your driver was in the right." It sounds true, and there was no source. The gate only read numbers, so it passed.</p><p>Now it reads words like "most" and "studies show" too. The first time it ran, it stopped 11 lines in five of this project's own files. All of them were cut or sourced.</p></div>
-      </div>
-      <div>
-        <h3>Some sites won't let a program in</h3>
-        <div><p>Eight of the sources on the first list block automatic readers or have no feed. Every digest names them, so the gap is in plain sight. A person has to check those by hand.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="next">
-  <div class="wrap">
-    <h2>What it would need inside a fleet software company</h2>
-    <p class="after-head">Today it only hears public news. The better signals are already inside the building.</p>
-    <div class="two">
-      <div>
-        <h3>Plug in first</h3>
-        <ul>
-          <li>Sales calls: the exact sentence a prospect uses for the problem.</li>
-          <li>Partners: the objection they keep losing on.</li>
-          <li>Support tickets: the question that came in three times this week.</li>
-          <li>Release notes: the fix that answers one of those.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Then measure</h3>
-        <ul>
-          <li>Did the digest ship every week without anyone asking?</li>
-          <li>Did the gate stop anything? If it never does, it's broken.</li>
-          <li>Did a conversation from a post reach a sales calendar?</li>
-        </ul>
-        <p style="margin-top:1rem"><a href="https://github.com/Wiggy-eth/signal-story-engine/blob/main/measurement/60-day-plan.md">Read the 60-day plan</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Look closer</h2>
-    <ul class="more">
-      <li><a href="https://github.com/Wiggy-eth/signal-story-engine/tree/main/digests">Every Monday's digest</a>, exactly as the program wrote it.</li>
-      <li><a href="https://github.com/Wiggy-eth/signal-story-engine/tree/main/drafts">The automatic drafts</a>, with what the gate stopped in each one.</li>
-      <li><a href="https://github.com/Wiggy-eth/signal-story-engine/tree/main/memory">The notes it works from</a>: the reader, the voice, the rules, and what never ships.</li>
-      <li><a href="alerts/">Alert sorter</a>, a side project that puts a fleet's alerts in the order to act on them. Sample data.</li>
-      <li><a href="full-system.html">The full system</a>, the long version, with scoring, seven routines and more sample work.</li>
+    <ul class="miss">
+      <li><q>Union Pacific</q><p>It took a rail company for a drivers' union, and pushed the story up the list. Now it looks for "labour union" instead.</p></li>
+      <li><q>Most of the footage shows your driver was in the right.</q><p>No number in it, so the first check missed it. When the check learned words like "most", it stopped 11 lines in five of this project's own files.</p></li>
+      <li><q>Most systems wait until an incident happens before showing a clip.</q><p>From the AI's first draft, about a competitor's product launch. That phrase now gets stopped, and competitor stories are off its list.</p></li>
     </ul>
+  </div>
+</section>
+
+<section class="own">
+  <div class="wrap">
+    <h2>It could listen to more than the news</h2>
+    <p>A "signal" is anything you hear that could become a story. Today that's only public headlines. A company hears better ones every day, and these are the first four to add.</p>
+    <div class="grid">
+      <div><h3>Sales calls</h3><p>The exact words a prospect uses for the problem.</p></div>
+      <div><h3>Partners</h3><p>The objection they keep losing on.</p></div>
+      <div><h3>Support</h3><p>The question that came in three times this week.</p></div>
+      <div><h3>Releases</h3><p>The fix that answers one of those.</p></div>
+    </div>
+    <p class="plan"><a href="https://github.com/Wiggy-eth/signal-story-engine/blob/main/measurement/60-day-plan.md">Read the 60-day plan</a></p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p>Built by Dan Wignall with Claude, with ZenduIT in mind and no access to its data. Nothing here speaks for ZenduIT or its customers.</p>
-    <p>Free to run: public feeds, an open-source model and GitHub's free tier.</p>
+    <ul>
+      <li><a href="full-system.html">The full system</a></li>
+      <li><a href="https://github.com/Wiggy-eth/signal-story-engine/tree/main/digests">Monday digests</a></li>
+      <li><a href="https://github.com/Wiggy-eth/signal-story-engine/tree/main/drafts">AI drafts</a></li>
+      <li><a href="https://github.com/Wiggy-eth/signal-story-engine/tree/main/memory">The notes it works from</a></li>
+      <li><a href="alerts/">Alert sorter</a></li>
+      <li><a href="https://github.com/Wiggy-eth/signal-story-engine">Code</a></li>
+    </ul>
+    <p>Signal Story Engine is an independent concept by Dan Wignall, built with Claude. It uses public news and an open-source model, and no company's data.</p>
   </div>
 </footer>
 
 <script src="gate/gate.js"></script>
 <script>
 (function () {
-  var box = document.getElementById("gate"), draft = document.getElementById("draft"),
-      verdict = document.getElementById("verdict"), list = document.getElementById("found"),
-      sources = {};
+  var $ = function (id) { return document.getElementById(id); };
+  var box = $("gate"), draft = $("draft"), under = $("under"), verdict = $("verdict"), list = $("found"), sources = {};
 
   function isLink(v) { return /^https?:\/\/[^\s.]+\.[^\s]{2,}/.test((v || "").trim()); }
+  function sourced(f) { return f.sourceable && isLink(sources[f.token]); }
 
   function judge(items) {
-    var open = items.filter(function (f) { return !(f.sourceable && isLink(sources[f.token])); }).length;
-    box.classList.toggle("stopped", open > 0);
-    box.classList.toggle("through", open === 0 && draft.value.trim() !== "");
-    verdict.textContent = !draft.value.trim() ? "" :
-      open ? "Stopped." :
-      items.length ? "Through. Now a person has to open that source and check it's true." :
-      "Through. A person still has to read it.";
-  }
-
-  function row(f, items) {
-    var li = document.createElement("li"), mark = document.createElement("mark"), why = document.createElement("p");
-    mark.textContent = f.token;
-    why.textContent = f.why;
-    li.append(mark, why);
-    if (f.sourceable) {
-      var input = document.createElement("input");
-      input.type = "url";
-      input.placeholder = "Paste a link to the source";
-      input.setAttribute("aria-label", "Link to the source for: " + f.token);
-      input.value = sources[f.token] || "";
-      var paint = function () { li.classList.toggle("ok", isLink(input.value)); };
-      input.addEventListener("input", function () { sources[f.token] = input.value; paint(); judge(items); });
-      paint();
-      li.append(input);
-    }
-    return li;
+    var text = draft.value, at = 0;
+    under.replaceChildren();
+    items.slice().sort(function (a, b) { return a.start - b.start; }).forEach(function (f) {
+      if (f.start < at) return;
+      var m = document.createElement("mark");
+      m.textContent = text.slice(f.start, f.end);
+      m.className = sourced(f) ? "ok" : "";
+      under.append(text.slice(at, f.start), m);
+      at = f.end;
+    });
+    under.append(text.slice(at) + "\u200b");
+    var stopped = items.some(function (f) { return !sourced(f); });
+    box.classList.toggle("open", !stopped && !!text.trim());
+    verdict.textContent = !text.trim() ? "" : stopped ? "Stopped. Back it up or cut it." :
+      items.length ? "Through. Now a person opens that source and checks it." : "Through. Next, a person reads it.";
   }
 
   function check() {
     var items = ClaimGate.scan(draft.value);
-    list.replaceChildren.apply(list, items.map(function (f) { return row(f, items); }));
+    var once = items.filter(function (f, n) { return items.findIndex(function (g) { return g.token === f.token; }) === n; });
+    list.replaceChildren.apply(list, once.map(function (f) {
+      var li = document.createElement("li"), why = document.createElement("p"), b = document.createElement("b");
+      b.textContent = f.token;
+      why.append(b, ": " + f.why);
+      li.append(why);
+      if (f.sourceable) {
+        var input = document.createElement("input");
+        input.type = "url";
+        input.placeholder = "Paste a link to the source";
+        input.setAttribute("aria-label", "Link to the source for: " + f.token);
+        input.value = sources[f.token] || "";
+        input.addEventListener("input", function () { sources[f.token] = input.value; judge(items); });
+        li.append(input);
+      }
+      return li;
+    }));
     judge(items);
   }
-
   draft.addEventListener("input", check);
   document.querySelectorAll("[data-t]").forEach(function (b) {
     b.addEventListener("click", function () { draft.value = b.dataset.t; check(); });
   });
   check();
+
+  var tabs = [].slice.call(document.querySelectorAll("[role=tab]"));
+  function show(i, focus) {
+    tabs.forEach(function (t, n) {
+      t.setAttribute("aria-selected", n === i);
+      t.tabIndex = n === i ? 0 : -1;
+      $(t.getAttribute("aria-controls")).hidden = n !== i;
+    });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(i); });
+    t.addEventListener("keydown", function (e) {
+      var d = /^Arrow(Right|Down)$/.test(e.key) ? 1 : /^Arrow(Left|Up)$/.test(e.key) ? -1 : 0;
+      if (d) { e.preventDefault(); show((i + d + tabs.length) % tabs.length, true); }
+    });
+    var row = document.createElement("div");
+    row.className = "next";
+    [[i - 1, "Back", "back"], [i + 1, i + 1 < tabs.length ? "Next: " + tabs[i + 1].querySelector("b").textContent : "", ""]].forEach(function (x) {
+      if (!tabs[x[0]]) return;
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = x[1]; b.className = x[2];
+      b.addEventListener("click", function () {
+        show(x[0]);
+        var top = document.querySelector(".walk").getBoundingClientRect().top;
+        if (top < 0) scrollBy(0, top);
+        $("s" + (x[0] + 1)).querySelector(".next button:last-child").focus({ preventScroll: true });
+      });
+      row.append(b);
+    });
+    $(t.getAttribute("aria-controls")).append(row);
+  });
+  show(0);
 })();
 </script>
 </body>

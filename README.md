@@ -9,9 +9,9 @@ words, with the claim gate live on the page.
 [![tests](https://github.com/Wiggy-eth/signal-story-engine/actions/workflows/tests.yml/badge.svg)](https://github.com/Wiggy-eth/signal-story-engine/actions/workflows/tests.yml)
 [![signal sweep](https://github.com/Wiggy-eth/signal-story-engine/actions/workflows/signal-sweep.yml/badge.svg)](https://github.com/Wiggy-eth/signal-story-engine/actions/workflows/signal-sweep.yml)
 
-A portfolio piece, applied to **GoZen / ZenduIT**: fleet telematics and AI video,
-sold through resellers and the Geotab Marketplace. Built without access to the
-company's data.
+An independent, open-source concept. The worked example is **ZenduIT**: fleet
+telematics and AI video, sold through resellers and the Geotab Marketplace. Built
+without access to the company's data.
 
 ## What runs, and what doesn't
 
