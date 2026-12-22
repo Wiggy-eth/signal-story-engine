@@ -1,0 +1,1287 @@
+{
+ "swept": "2026-12-22",
+ "signals": [
+  {
+   "id": "S-8BCB04",
+   "title": "Final EPA 2027 Diesel Emissions Rule Sticks Closely to July Proposal",
+   "url": "https://www.truckinginfo.com/news/final-epa-2027-diesel-emissions-rule-sticks-closely-to-july-proposal",
+   "source": "Heavy Duty Trucking",
+   "source_class": "trade_press",
+   "summary": "EPA’s final rule shortens emissions warranty requirements, delays longer useful life standards, and eliminates mandatory DEF derates, while keeping 2027 NOx limits intact.",
+   "pains": [
+    "downtime"
+   ],
+   "also_covered_by": [
+    "CCJ Digital",
+    "Transport Topics"
+   ],
+   "sweep_score": 7,
+   "published": "2026-12-18T19:22:32+00:00"
+  },
+  {
+   "id": "S-ABCD83",
+   "title": "Start your engines: EPA finalizes truck emissions rules for 2027, ends DEF derates",
+   "url": "https://www.ccjdigital.com/regulations/emissions/article/16582250/epa-finalizes-2027-heavyduty-truck-emissions-rule-ends-def-derates",
+   "source": "CCJ Digital",
+   "source_class": "trade_press",
+   "summary": "Expected to trim up to $6,000 from the cost of a new truck, EPA’s final 2027 NOx ruleset replaces mandatory DEF power derates...",
+   "pains": [
+    "downtime"
+   ],
+   "also_covered_by": [
+    "Heavy Duty Trucking",
+    "Transport Topics"
+   ],
+   "sweep_score": 7,
+   "published": "2026-12-18T13:09:20-06:00"
+  },
+  {
+   "id": "S-387CC3",
+   "title": "EU natural gas storage levels are the lowest since 2012",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68645",
+   "source": "EIA petroleum",
+   "source_class": "industry_data",
+   "summary": "EU natural gas inventories are the lowest they've been at this time of year since 2012. Slow injection rates during the refill season are contributing to the low inventories, with EU-wide storage beginning the winter season about 75% full as of October 31 compared with 81% at the same time in 2025, according to data from Gas Infrastructure Europe.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 6,
+   "published": "2026-12-21T09:00:00-05:00"
+  },
+  {
+   "id": "S-7C8B32",
+   "title": "‘Captive meetings’ during unionization push OKd by NLRB in reversal",
+   "url": "https://www.freightwaves.com/news/captive-meetings-during-unionization-push-okd-by-nlrb-in-reversal",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "The National Labor Relations Board delivered a blow to the Teamsters and other unions last week in a decision overturning the so-called Captive Meetings doctrine handed down by a Biden-era board just two years ago. In a split decision, the board overruled the 2024 precedent known as Amazon Services LLC that had found an employer [&#8230;] The post &#8216;Captive meetings&#8217; during unionization push OKd by NLRB in reversal appeared first on FreightWaves .",
+   "pains": [
+    "driver_conversation"
+   ],
+   "also_covered_by": [],
+   "sweep_score": 6,
+   "published": "2026-12-22T15:46:10+00:00"
+  },
+  {
+   "id": "S-09AEFF",
+   "title": "myMechanic Tire routes roadside tire calls by fleet rules",
+   "url": "https://www.freightwaves.com/news/mymechanic-tire-fleet-roadside-calls",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Fleets using myMechanic Tire have cut the time from a breakdown call to a dealer’s commitment by 80%, the company says. The post myMechanic Tire routes roadside tire calls by fleet rules appeared first on FreightWaves .",
+   "pains": [
+    "downtime"
+   ],
+   "also_covered_by": [],
+   "sweep_score": 6,
+   "published": "2026-12-22T15:36:07+00:00"
+  },
+  {
+   "id": "S-A07DBA",
+   "title": "Tow crew spots package after Illinois truck crash, leading police to 110 pounds of suspected drugs",
+   "url": "https://www.freightwaves.com/news/tow-crew-spots-package-after-illinois-truck-crash-leading-police-to-110-pounds-of-suspected-drugs",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "A tractor-trailer hauling freight from California struck a railroad bridge in Illinois. Police recovered 50 packages totaling about 110 pounds of suspected cocaine and fentanyl. The post Tow crew spots package after Illinois truck crash, leading police to 110 pounds of suspected drugs appeared first on FreightWaves .",
+   "pains": [
+    "downtime"
+   ],
+   "also_covered_by": [],
+   "sweep_score": 6,
+   "published": "2026-12-21T21:43:12+00:00"
+  },
+  {
+   "id": "S-BB702D",
+   "title": "Why TQL’s $396M Verdict Changes Freight Liability Forever",
+   "url": "https://www.freightwaves.com/news/why-tqls-396m-verdict-changes-freight-liability-forever",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "TQL faces a massive $396 million nuclear verdict over a double-brokered load, exposing major legal risks for freight brokers and shippers alike. Transportation attorney Rob Moseley breaks down what this landmark ruling means for industry liability, chain of custody, and the changing legal landscape of freight compliance. Show: FW Today A New Mexico jury recently [&#8230;] The post Why TQL&#8217;s $396M Verdict Changes Freight Liability Forever appeared first on FreightWaves .",
+   "pains": [
+    "proving_it"
+   ],
+   "also_covered_by": [],
+   "sweep_score": 6,
+   "published": "2026-12-21T18:54:36+00:00"
+  },
+  {
+   "id": "S-BACF1B",
+   "title": "EPA finalizes heavy-duty truck NOx emissions rule",
+   "url": "https://www.ttnews.com/articles/epa-final-nox-rule-2027",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "The final rule spells out the nonconformance penalties manufacturers must pay for selling engines that exceed the tighter NOx standard.",
+   "pains": [],
+   "also_covered_by": [
+    "CCJ Digital",
+    "FreightWaves",
+    "Heavy Duty Trucking"
+   ],
+   "sweep_score": 6,
+   "published": "2026-12-18T14:10:01-05:00"
+  },
+  {
+   "id": "S-2CA584",
+   "title": "2026’s Top 10 Truck Maintenance Stories",
+   "url": "https://www.truckinginfo.com/articles/2026s-top-10-truck-maintenance-stories",
+   "source": "Heavy Duty Trucking",
+   "source_class": "trade_press",
+   "summary": "Longer oil drains, new oil specifications, DEF problems and brake wear were among the maintenance topics that drew HDT readers this year.",
+   "pains": [
+    "downtime"
+   ],
+   "also_covered_by": [],
+   "sweep_score": 6,
+   "published": "2026-12-21T22:34:45+00:00"
+  },
+  {
+   "id": "S-5EB0B5",
+   "title": "Diesel mechanic launches predictive maintenance platform from 'shop floor' perspective",
+   "url": "https://www.ccjdigital.com/technology/artificial-intelligence/article/16582502/predictive-maintenance-software-aims-to-stop-roadside-events",
+   "source": "CCJ Digital",
+   "source_class": "trade_press",
+   "summary": "Will Chupurdy's Trodeon LLC is designed to alert fleets to an upcoming fault before the yellow light on the dash does.",
+   "pains": [
+    "downtime"
+   ],
+   "also_covered_by": [],
+   "sweep_score": 6,
+   "published": "2026-12-22T05:34:34-06:00"
+  },
+  {
+   "id": "S-A5F937",
+   "title": "An obligation to safety",
+   "url": "https://www.ccjdigital.com/equipment-controls/adas/article/16582602/fleet-safety-best-practices-combining-tech-training-leadership",
+   "source": "CCJ Digital",
+   "source_class": "trade_press",
+   "summary": "To reduce fatal truck crashes, fleets must pair evolving safety technologies like ADAS and telematics with rigorous driver training...",
+   "pains": [
+    "driver_conversation"
+   ],
+   "also_covered_by": [],
+   "sweep_score": 6,
+   "published": "2026-12-21T14:22:04-06:00"
+  },
+  {
+   "id": "S-4A3BBF",
+   "title": "Operators plan to increase nuclear capacity by 1 gigawatt by 2034 from planned uprates",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68644",
+   "source": "EIA petroleum",
+   "source_class": "industry_data",
+   "summary": "U.S. nuclear power plant operators plan to add about 1,049 megawatts of nuclear capacity additions through planned uprates by 2034, according to reports filed to us in our latest Preliminary Monthly Electric Generator Inventory (EIA-860M). The electrical output of the nuclear power plant fleet can increase from either new plants or uprates to operating plants. Uprates generally involve physically modifying the plant to increase its generating capacity.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 5,
+   "published": "2026-12-18T09:00:00-05:00"
+  },
+  {
+   "id": "S-8A0E03",
+   "title": "How can fleet metrics improve fleet efficiency?",
+   "url": "https://gomotive.com/blog/fleet-metrics/",
+   "source": "Motive blog",
+   "source_class": "competitor",
+   "summary": "Learn which fleet metrics reveal reactive work, how to calculate planned maintenance work share, and how Motive helps teams report on costs and safety. The post How can fleet metrics improve fleet efficiency? appeared first on Motive .",
+   "pains": [
+    "downtime"
+   ],
+   "also_covered_by": [],
+   "sweep_score": 5,
+   "published": "2026-12-18T18:06:21+00:00"
+  },
+  {
+   "id": "S-05D330",
+   "title": "7 strategies to lower fleet operating costs and control spend in 2027.",
+   "url": "https://gomotive.com/blog/lower-fleet-operating-costs/",
+   "source": "Motive blog",
+   "source_class": "competitor",
+   "summary": "Cut fleet operating costs in 2027 with 7 strategies for controlling fuel and maintenance spend, insurance costs, downtime, fraud and admin work. The post 7 strategies to lower fleet operating costs and control spend in 2027. appeared first on Motive .",
+   "pains": [
+    "downtime",
+    "proving_it"
+   ],
+   "also_covered_by": [],
+   "sweep_score": 5,
+   "published": "2026-12-15T16:17:28+00:00"
+  },
+  {
+   "id": "S-16AF2B",
+   "title": "Truckload Spot Rates Hit Record $3.81 as Rejections Surge",
+   "url": "https://www.freightwaves.com/news/truckload-spot-rates-hit-record-3-81-as-rejections-surge",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Spot rates rose to $3.81 a mile, their highest reading in the five-year PPI data series, while the rejection rate climbed to 16.47%—its highest since July—and accepted truckload volume dropped to the 7th percentile as the Christmas holiday shutdown begins. This week&#8217;s SONAR Pricing Power Index (PPI): 78 (unchanged). The composite held unchanged as the [&#8230;] The post Truckload Spot Rates Hit Record $3.81 as Rejections Surge appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [
+    "Transport Topics"
+   ],
+   "sweep_score": 5,
+   "published": "2026-12-22T15:46:58+00:00"
+  },
+  {
+   "id": "S-ADF750",
+   "title": "FRA finalizes crew rule targeting Mexico border rail delays, cargo theft",
+   "url": "https://www.freightwaves.com/news/fra-finalizes-crew-rule-targeting-mexico-border-rail-delays-cargo-theft",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "A new U.S. crew rule aims to ease rail congestion and cargo thefts at the border with Mexico. The post FRA finalizes crew rule targeting Mexico border rail delays, cargo theft appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [
+    "Transport Topics"
+   ],
+   "sweep_score": 5,
+   "published": "2026-12-22T14:29:34+00:00"
+  },
+  {
+   "id": "S-80FB5B",
+   "title": "Four Times the Swing: What a Decade of Diesel and CNG Prices Means for Class 7 and 8 Fleets",
+   "url": "https://www.freightwaves.com/news/four-times-the-swing-what-a-decade-of-diesel-and-cng-prices-means-for-class-7-and-8-fleets",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Diesel hit a record $6.53 a gallon in September 2026, while CNG prices rose just 2% between January and July. This white paper analyzes a decade of Department of Energy price data and what it means for your fleet. Download the white paper to learn: Why diesel&#8217;s price swings ran about four times as large [&#8230;] The post Four Times the Swing: What a Decade of Diesel and CNG Prices Means for Class 7 and 8 Fleets appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [
+    "CCJ Digital"
+   ],
+   "sweep_score": 5,
+   "published": "2026-12-21T19:34:50+00:00"
+  },
+  {
+   "id": "S-D13689",
+   "title": "Shippers Panic as Tender Rejections Jump Before Christmas",
+   "url": "https://www.freightwaves.com/news/shippers-panic-as-tender-rejections-jump-before-christmas",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Tender rejections are surging right as the industry hits Christmas week. FreightWaves expert breaks down the latest Tri numbers, national truckload indexes, and what holiday shipping trends mean for carriers and shippers heading into the new year. Freight markets are tightening sharply into Christmas week, with the Outbound Tender Reject Index (STRI) sitting at 16.52% [&#8230;] The post Shippers Panic as Tender Rejections Jump Before Christmas appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [
+    "Transport Topics"
+   ],
+   "sweep_score": 5,
+   "published": "2026-12-21T19:22:07+00:00"
+  },
+  {
+   "id": "S-E8790E",
+   "title": "Amazon enlists Zipline for drone delivery amid slow Prime Air rollout",
+   "url": "https://www.freightwaves.com/news/amazon-enlists-zipline-for-drone-delivery-amid-slow-prime-air-rollout",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Amazon has signed an agreement with Zipline to provide drone delivery service from small fulfillment centers as its own delivery operations face headwinds. The post Amazon enlists Zipline for drone delivery amid slow Prime Air rollout appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [
+    "Transport Topics"
+   ],
+   "sweep_score": 5,
+   "published": "2026-12-21T17:18:32+00:00"
+  },
+  {
+   "id": "S-D9501F",
+   "title": "UniUni on brink of full US shutdown, Christmas parcel deliveries stranded",
+   "url": "https://www.freightwaves.com/news/uniuni-on-brink-of-full-us-shutdown-christmas-parcel-deliveries-stranded",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Startup parcel carrier UniUni is on the verge of shutting down its U.S. operations after deciding to no longer accept new shipments and retail customers complaining about orders languishing in warehouses days before Christmas. The post UniUni on brink of full US shutdown, Christmas parcel deliveries stranded appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [
+    "Transport Topics"
+   ],
+   "sweep_score": 5,
+   "published": "2026-12-21T14:42:10+00:00"
+  },
+  {
+   "id": "S-9EF4CF",
+   "title": "Insider fuel theft costs rise for fleets amid record diesel prices, Relay Payments says",
+   "url": "https://www.freightwaves.com/news/relay-payments-pulse-insider-fuel-theft",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "One stolen fill can now run hundreds of dollars, Relay Payments COO Emily Neuman said, which is pushing fleets toward ELD-linked fuel controls aimed at theft from inside. The post Insider fuel theft costs rise for fleets amid record diesel prices, Relay Payments says appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [
+    "CCJ Digital",
+    "Transport Topics"
+   ],
+   "sweep_score": 5,
+   "published": "2026-12-18T20:52:02+00:00"
+  },
+  {
+   "id": "S-73F95E",
+   "title": "C.H. Robinson request for new trial in Texas nuclear verdict rejected",
+   "url": "https://www.freightwaves.com/news/c-h-robinson-request-for-new-trial-in-texas-nuclear-verdict-rejected",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "The Texas county judge who affirmed the more than $600 million nuclear verdict from July that mostly hit C.H. Robinson has rejected the 3PL giant&#8217;s request for a new trial and for the judgment to be modified. In decisions handed down in the past week in the County Court of Dallas County, Judge Dianne Jones [&#8230;] The post C.H. Robinson request for new trial in Texas nuclear verdict rejected appeared first on FreightWaves .",
+   "pains": [
+    "proving_it"
+   ],
+   "also_covered_by": [],
+   "sweep_score": 5,
+   "published": "2026-12-18T18:58:01+00:00"
+  },
+  {
+   "id": "S-1DD1D1",
+   "title": "Why trucking fleets keep a TMS their dispatchers bypass",
+   "url": "https://www.freightwaves.com/news/beyondtrucks-galland-fleets-tms-dispatch",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Fleets rarely leave a TMS without a disruptive event, Hans Galland says, because buyers rate the software they know over the work it should do, even as AI pitches multiply The post Why trucking fleets keep a TMS their dispatchers bypass appeared first on FreightWaves .",
+   "pains": [
+    "alert_fatigue"
+   ],
+   "also_covered_by": [],
+   "sweep_score": 5,
+   "published": "2026-12-18T17:17:47+00:00"
+  },
+  {
+   "id": "S-34DC45",
+   "title": "Amazon-directed Delivery Act OK’d in NYC; rocky implementation road",
+   "url": "https://www.freightwaves.com/news/amazon-directed-delivery-act-okd-in-nyc-rocky-implementation-road",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "(Editor&#8217;s note: the article has been amended to more accurately described METROSPEEDY.) New York–With the Delivery Protection Act (DPA) clearing the New York City Council by a comfortable margin Thursday, a vote that left some Teamsters members sitting in the Council&#8217;s upper gallery in tears after a battle that seemed like an uphill climb for [&#8230;] The post Amazon-directed Delivery Act OK’d in NYC; rocky implementation road appeared first on FreightWaves .",
+   "pains": [
+    "driver_conversation"
+   ],
+   "also_covered_by": [],
+   "sweep_score": 5,
+   "published": "2026-12-18T02:19:31+00:00"
+  },
+  {
+   "id": "S-F08627",
+   "title": "Lytx launches AI suite that lets fleets build custom video safety detections",
+   "url": "https://www.freightwaves.com/news/lytx-launches-ai-suite-that-lets-fleets-build-custom-video-safety-detections",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Lytx's new AI suite allows fleet managers to create custom video detections using plain-language instructions while adding tools for driver coaching, reporting and fleet data analysis. The post Lytx launches AI suite that lets fleets build custom video safety detections appeared first on FreightWaves .",
+   "pains": [
+    "driver_conversation"
+   ],
+   "also_covered_by": [],
+   "sweep_score": 5,
+   "published": "2026-12-17T21:20:13+00:00"
+  },
+  {
+   "id": "S-1308C4",
+   "title": "U.S. increases van trailer dumping duties on Canada, Utility",
+   "url": "https://www.ttnews.com/articles/us-trailer-dumping-duties",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "The focus now switches to the International Trade Commission, which will examine whether U.S. manufacturers were injured as a result of dumped or subsidized imports.",
+   "pains": [],
+   "also_covered_by": [
+    "CCJ Digital"
+   ],
+   "sweep_score": 5,
+   "published": "2026-12-21T15:32:21-05:00"
+  },
+  {
+   "id": "S-9F0012",
+   "title": "Refrigerated truckload spot rates hit November record",
+   "url": "https://www.ttnews.com/articles/freight-november-2026",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "DAT Freight &amp; Analytics reported that the average spot rate for refrigerated truckload freight rose to a record $3.64 per mile in November.",
+   "pains": [],
+   "also_covered_by": [
+    "FreightWaves"
+   ],
+   "sweep_score": 5,
+   "published": "2026-12-21T13:15:57-05:00"
+  },
+  {
+   "id": "S-66B3C2",
+   "title": "Parcel carrier UniUni suspends deliveries before Christmas",
+   "url": "https://www.ttnews.com/articles/uniuni-suspends-deliveries",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "At least 100,000 packages are stranded at warehouses around the country just days before Christmas, creating a logistical nightmare for both holiday shoppers and online brands.",
+   "pains": [],
+   "also_covered_by": [
+    "FreightWaves"
+   ],
+   "sweep_score": 5,
+   "published": "2026-12-21T09:18:53-05:00"
+  },
+  {
+   "id": "S-378C77",
+   "title": "Oil prices on the rise as Mideast attacks threaten supply",
+   "url": "https://www.ttnews.com/articles/oil-prices-attacks-supply",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "Brent crude rose 0.2% to $90.24 a barrel after rallying more than 6% last week. Producers have largely maintained flows near prewar levels despite mounting threats to supplies.",
+   "pains": [],
+   "also_covered_by": [
+    "FreightWaves"
+   ],
+   "sweep_score": 5,
+   "published": "2026-12-21T08:47:10-05:00"
+  },
+  {
+   "id": "S-EB3627",
+   "title": "Trucking fleets use AI to sharpen driver coaching",
+   "url": "https://www.ttnews.com/articles/fleet-ai-coaching-tools-2027",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "Trucking fleets are using AI to expand driver coaching, identify unsafe behaviors and help safety managers focus on higher-risk drivers and events.",
+   "pains": [
+    "driver_conversation"
+   ],
+   "also_covered_by": [],
+   "sweep_score": 5,
+   "published": "2026-12-19T07:00:00-05:00"
+  },
+  {
+   "id": "S-44876A",
+   "title": "The Expanding Shape of Fleet Protection in 2027",
+   "url": "https://www.truckinginfo.com/articles/the-expanding-shape-of-fleet-protection-in-2027",
+   "source": "Heavy Duty Trucking",
+   "source_class": "trade_press",
+   "summary": "Forward cameras are table stakes, offering a limited view of your fleet’s most vulnerable areas. Today’s fleets need to see everything around the truck.",
+   "pains": [
+    "driver_conversation"
+   ],
+   "also_covered_by": [],
+   "sweep_score": 5,
+   "published": "2026-12-19T08:00:19+00:00"
+  },
+  {
+   "id": "S-45FD7F",
+   "title": "Canadian trailer OEMs hammered in final U.S. dumping margins",
+   "url": "https://www.ccjdigital.com/trucks/trailers/article/16582542/us-sets-final-vantype-trailer-tariffs-on-canada-and-mexico",
+   "source": "CCJ Digital",
+   "source_class": "trade_press",
+   "summary": "U.S. trade officials imposed final dumping and subsidy rates on van-type trailers from Canada and Mexico, leaving only an ITC...",
+   "pains": [],
+   "also_covered_by": [
+    "Transport Topics"
+   ],
+   "sweep_score": 5,
+   "published": "2026-12-21T12:31:16-06:00"
+  },
+  {
+   "id": "S-AED827",
+   "title": "Inside EPA's $29 billion cost shift for small fleets and independent truckers",
+   "url": "https://www.ccjdigital.com/regulations/emissions/article/16582508/2027-emissions-rule-who-really-pays-the-price",
+   "source": "CCJ Digital",
+   "source_class": "trade_press",
+   "summary": "EPA's emissions fix saves manufacturers billions while pushing $29B burden onto small truckers.",
+   "pains": [],
+   "also_covered_by": [
+    "FreightWaves"
+   ],
+   "sweep_score": 5,
+   "published": "2026-12-21T09:24:28-06:00"
+  },
+  {
+   "id": "S-8EF702",
+   "title": "Global seaborne diesel exports recovered in October",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=68624",
+   "source": "EIA petroleum",
+   "source_class": "industry_data",
+   "summary": "Global seaborne diesel flows increased in October and November following disruptions in the Middle East and Russia that kept diesel flows 11% lower from March to September of this year compared with the same period in 2025. Global diesel exports were at their lowest level this year in June because of reductions in the refinery output of diesel in the Middle East and Russia.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-17T09:00:00-05:00"
+  },
+  {
+   "id": "S-F55366",
+   "title": "Bulk hauler Heniff lands additional investor",
+   "url": "https://www.freightwaves.com/news/bulk-hauler-heniff-lands-additional-investor",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Davidson Kempner announced Tuesday an investment in bulk hauler Heniff Transportation Systems as part of a broader balance sheet recapitalization involving existing Heniff shareholder Olympus Partners. The post Bulk hauler Heniff lands additional investor appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-22T17:10:30+00:00"
+  },
+  {
+   "id": "S-378DB9",
+   "title": "The Year In Freight, Told Through The Stories You Couldn’t Stop Reading",
+   "url": "https://www.freightwaves.com/news/the-year-in-freight-told-through-the-stories-you-couldnt-stop-reading",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "If you want to understand what actually happened in freight in 2026, the rate charts will not tell you, because the numbers that moved markets were not the ones that moved readers, and across twelve months the stories our audience spent the most time with were not about contract pricing or capacity cycles but about [&#8230;] The post The Year In Freight, Told Through The Stories You Couldn&#8217;t Stop Reading appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-22T14:56:12+00:00"
+  },
+  {
+   "id": "S-37F7C3",
+   "title": "US Postal Service reports 15.6% revenue growth to start fiscal year",
+   "url": "https://www.freightwaves.com/news/us-postal-service-reports-15-6-revenue-growth-to-start-fiscal-year",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "The U.S. Postal Service is off to a strong financial and operational start compared to previous fiscal years, helped by strong package business. The post US Postal Service reports 15.6% revenue growth to start fiscal year appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-22T14:38:53+00:00"
+  },
+  {
+   "id": "S-4F2C68",
+   "title": "Highway Hustlin’ Christmas Party Brings More Than 250 Trucking Professionals Together in Villa Rica",
+   "url": "https://www.freightwaves.com/news/highway-hustlin-christmas-party-brings-more-than-250-trucking-professionals-together-in-villa-rica",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "More than 250 truck drivers, dispatchers, owner-operators, fleet owners and transportation entrepreneurs gathered at Peach State Truck Centers in Villa Rica, Georgia, on Saturday, December 12, for the 2026 Highway Hustlin&#8217; Christmas Party, an evening built by trucking content creator and industry personality Larry Cothran around recognition, connection and community. It has been a brutal [&#8230;] The post Highway Hustlin&#8217; Christmas Party Brings More Than 250 Trucking Professionals Together in Villa Rica appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-22T14:34:20+00:00"
+  },
+  {
+   "id": "S-0CF8C5",
+   "title": "NLRB complaint, again, says Amazon is joint employer with its DSPs",
+   "url": "https://www.freightwaves.com/news/nlrb-complaint-again-says-amazon-is-joint-employer-with-its-dsps",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Amazon, for the third time, is facing an effort by an individual region of the National Labor Relations Board that the online retail giant is a joint employer with a Delivery Service Partner (DSP), the individually-owned companies that actually deliver parcels and packages. The filing of a complaint in the NLRB’s Region 13 Friday regarding [&#8230;] The post NLRB complaint, again, says Amazon is joint employer with its DSPs appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T21:13:14+00:00"
+  },
+  {
+   "id": "S-8144CC",
+   "title": "Freightos 2027 forecast: Ocean rates likely to ease as overcapacity looms, air cargo holds steady",
+   "url": "https://www.freightwaves.com/news/freightos-2027-forecast-ocean-rates-likely-to-ease-as-overcapacity-looms-air-cargo-holds-steady",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Freightos expects ocean rates to trend lower in 2027 as new capacity arrives, while air cargo prices should stay near 2026 levels The post Freightos 2027 forecast: Ocean rates likely to ease as overcapacity looms, air cargo holds steady appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T20:32:45+00:00"
+  },
+  {
+   "id": "S-2AEA0F",
+   "title": "Why UniUni Shuts Down: The $15M Recovery Lesson",
+   "url": "https://www.freightwaves.com/news/why-uniuni-shuts-down-the-15m-recovery-lesson",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "UniUni&#8217;s near-shutdown left over one million parcel deliveries stranded right before Christmas, exposing major vulnerabilities in retail logistics. Anthony Robinson, CEO of ShipScience, joins FreightWaves Today to break down why alternative carrier risk is surging, how peak season volume spikes trigger massive bottlenecks, and why shippers leave millions in unfiled claims behind. Show: FW Today [&#8230;] The post Why UniUni Shuts Down: The $15M Recovery Lesson appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T19:30:00+00:00"
+  },
+  {
+   "id": "S-82D8A9",
+   "title": "Automating 10,000 Unanswered Emails in Freight",
+   "url": "https://www.freightwaves.com/news/automating-10000-unanswered-emails-in-freight",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Debales AI co-founders Arnav and Sanjay Parihar break down how AI employees are transforming quote-to-cash operations for brokers and 3PLs. Discover why traditional cloud software falls short on adoption and how autonomous agents handle sales quoting, customer service, and freight tracking. Show: FW Today A logistics company sitting on more than 10,000 unanswered customer service [&#8230;] The post Automating 10,000 Unanswered Emails in Freight appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T19:23:39+00:00"
+  },
+  {
+   "id": "S-24B933",
+   "title": "Tender Rejections Hit 15.87%: 1 in 6 Loads Rejected",
+   "url": "https://www.freightwaves.com/news/tender-rejections-hit-15-87-1-in-6-loads-rejected",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Tender rejections just hit 15.87% — roughly 1 in 6 contracted loads are getting turned down as trucking heads into year-end. In this market update, we break down what’s moving in truckload: van, reefer and flatbed tender rejections, falling holiday volumes, and why spot rates are still sitting near record highs. The big story is [&#8230;] The post Tender Rejections Hit 15.87%: 1 in 6 Loads Rejected appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T18:52:16+00:00"
+  },
+  {
+   "id": "S-F91CEB",
+   "title": "Freight Market Alert: Rejection Rates Surge",
+   "url": "https://www.freightwaves.com/news/freight-market-alert-rejection-rates-surge",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Tender rejection rates are climbing toward an 18-19% holiday peak, signaling a major shift in carrier capacity and spot market pricing. Watch the full FreightWaves Today breakdown to see what SONAR data reveals about shipper urgency, volume trends, and what to expect in the freight market next week. Tender rejection rates are climbing sharply heading [&#8230;] The post Freight Market Alert: Rejection Rates Surge appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T18:51:48+00:00"
+  },
+  {
+   "id": "S-1FFD46",
+   "title": "Logistics AI Jobs: What Actually Changes First?",
+   "url": "https://www.freightwaves.com/news/logistics-ai-jobs-what-actually-changes-first",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Logistics AI is already changing freight audit, bill pay and empty-mile planning—and one team found 600 use cases from 200 employees. Odyssey Logistics CIO &#38; Chief Digital Officer Maneet Singh breaks down where AI can actually remove routine work, why he says to start at the edge instead of the core, and how shippers should [&#8230;] The post Logistics AI Jobs: What Actually Changes First? appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T18:49:03+00:00"
+  },
+  {
+   "id": "S-1813D8",
+   "title": "Bank seeks to foreclose on R&R trucking CEO’s $8.5M Florida estate",
+   "url": "https://www.freightwaves.com/news/bank-seeks-to-foreclose-on-rr-trucking-ceos-8-5m-florida-estate",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "R&#038;R Family of Companies’ Richard “Rich” Francis is asking court officials for additional time as a bank pursues foreclosure of his Florida mansion. The post Bank seeks to foreclose on R&R trucking CEO&#8217;s $8.5M Florida estate appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T17:24:21+00:00"
+  },
+  {
+   "id": "S-4269BC",
+   "title": "Trade court extends IEEPA tariff refunds to importers who never sued, opening door to $30 billion",
+   "url": "https://www.freightwaves.com/news/trade-court-extends-ieepa-tariff-refunds-to-importers-who-never-sued-opening-door-to-30-billion",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "A federal trade judge has ordered Customs to refund as much as $30 billion in illegally collected IEEPA tariffs to importers that never filed their own lawsuits. The post Trade court extends IEEPA tariff refunds to importers who never sued, opening door to $30 billion appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T16:16:05+00:00"
+  },
+  {
+   "id": "S-C36CE6",
+   "title": "$110.6 million in cargo thefts and what two cases reveal about carrier vetting",
+   "url": "https://www.freightwaves.com/news/110-6-million-in-cargo-thefts-and-what-two-cases-reveal-about-carrier-vetting",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Some cargo theft victims know their freight disappeared and still can’t explain how. Scott Cornell describes how trained warehouse crews have spotted fake IDs at pickup. The post $110.6 million in cargo thefts and what two cases reveal about carrier vetting appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T15:57:19+00:00"
+  },
+  {
+   "id": "S-7753BD",
+   "title": "Bulk Logistics Is Ripe for AI, but Execution Still Wins",
+   "url": "https://www.freightwaves.com/news/bulk-logistics-is-ripe-for-ai-but-execution-still-wins",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Quantix CEO Nate Gesse explains how the chemical and bulk logistics provider is integrating years of acquisitions into “one Quantix.” He also details how an AI-enabled TMS and a focus on core business lines will shape the company’s growth into 2027. The post Bulk Logistics Is Ripe for AI, but Execution Still Wins appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T14:39:39+00:00"
+  },
+  {
+   "id": "S-E8C916",
+   "title": "STB orders Union Pacific to complete probe into CEO’s retaliation threats",
+   "url": "https://www.freightwaves.com/news/stb-orders-union-pacific-to-complete-probe-into-ceos-retaliation-threats",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "The STB orders Union Pacific to complete an inquiry into its CEO’s threat to retaliate against some shippers. The post STB orders Union Pacific to complete probe into CEO’s retaliation threats appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T14:33:33+00:00"
+  },
+  {
+   "id": "S-6DE71A",
+   "title": "EPA ’27 Promises Truckers Billions In Savings, But Does The Warranty Rollback Shift The Real Risk To Small Carriers?",
+   "url": "https://www.freightwaves.com/news/epa-27-promises-truckers-billions-in-savings-but-does-the-warranty-rollback-shift-the-real-risk-to-small-carriers",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "When the Environmental Protection Agency finalized its EPA &#8217;27 rule on Friday, the number the administration wanted in every headline was a dollar figure, roughly $18 billion in savings for the trucking industry and as much as $6,000 shaved off the price of a new truck, but the figure that actually decides whether a small [&#8230;] The post EPA &#8217;27 Promises Truckers Billions In Savings, But Does The Warranty Rollback Shift The Real Risk To Small Carriers? appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [
+    "CCJ Digital"
+   ],
+   "sweep_score": 4,
+   "published": "2026-12-19T18:33:38+00:00"
+  },
+  {
+   "id": "S-FE5351",
+   "title": "Boston considers NYC-style congestion pricing",
+   "url": "https://www.ttnews.com/articles/boston-congestion-pricing",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "Massachusetts leaders are weighing new revenue sources beyond the transportation funding bonanza powered by the state’s millionaires tax.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-22T10:49:56-05:00"
+  },
+  {
+   "id": "S-CA3549",
+   "title": "Caterpillar heads for weakest year since '18 on AI bust fears",
+   "url": "https://www.ttnews.com/articles/caterpillar-set-weak-year-ai",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "Volatility rips through power equipment manufacturers, chipmakers and other companies involved in data center construction.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-22T09:54:06-05:00"
+  },
+  {
+   "id": "S-33B601",
+   "title": "Holiday sales up 5% in first weeks of shopping season",
+   "url": "https://www.ttnews.com/articles/holiday-sales-up-first-weeks",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "From Nov. 1 through Dec. 20, cash, debit and credit card sales rose 5%, according to Visa’s Consulting &amp; Analytics division. During those seven weeks, e-commerce spending rose 9.8%.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-22T09:11:28-05:00"
+  },
+  {
+   "id": "S-6AB2B3",
+   "title": "Oil prices jump on ship attacks in Middle East",
+   "url": "https://www.ttnews.com/articles/oil-prices-ship-attacks",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "Brent crude climbed 3.2% to $93.48 a barrel, bringing gains over the past five sessions to over 12%, while West Texas Intermediate was above $84.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-22T08:45:03-05:00"
+  },
+  {
+   "id": "S-9AB2FE",
+   "title": "Port truckers face rail backlogs despite import decline",
+   "url": "https://www.ttnews.com/articles/port-truckers-rail-backlogs",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "Descartes Systems Group reported in its monthly global shipping report that U.S. container import volume fell 10% from October’s all-time high.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T14:41:53-05:00"
+  },
+  {
+   "id": "S-233371",
+   "title": "Used Cybertrucks command high prices as production ends",
+   "url": "https://www.ttnews.com/articles/used-cybertrucks-high-prices",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "The average price of a used Cybertruck has surged 21% since CEO Elon Musk said Tesla would end production. Six months ago, a 2024 Cybertruck was fetching about $68,000; today it commands $87,000.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T12:35:49-05:00"
+  },
+  {
+   "id": "S-AC8AEC",
+   "title": "U.S.-Canada auto tariff fight could escalate in January",
+   "url": "https://www.ttnews.com/articles/us-canada-auto-tariff-fight",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "The White House is largely silent on whether it will proceed with President Trump’s threat to slap 50% tariffs on Canadian cars and trucks.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T10:43:05-05:00"
+  },
+  {
+   "id": "S-776676",
+   "title": "Stellantis pulls out of CES as CEO Filosa accelerates cuts",
+   "url": "https://www.ttnews.com/articles/stellantis-pulls-out-ces",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "CEO Antonio Filosa was due to hold a keynote speech at the conference taking place in Las Vegas on Jan. 6 on the topic of human-centered mobility.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T09:56:36-05:00"
+  },
+  {
+   "id": "S-002633",
+   "title": "Brad Jacobs, CKX reported near deal to raise $1.5 billion",
+   "url": "https://www.ttnews.com/articles/brad-jacobs-ckx-deal-jxo",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "The fundraising would be in addition to a $1 billion investment in CKX that Brad Jacobs agreed to lead last month. He plans to use the company to buy and combine businesses in an industry yet to be determined.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T08:16:32-05:00"
+  },
+  {
+   "id": "S-B22F0E",
+   "title": "Protect your business",
+   "url": "https://www.ttnews.com/articles/protect-your-business",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "CMV safety or compliance concern? Know where to report it. The FMCSA Complaint Center provides an official channel for reporting concerns. Learn more about the reporting process.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T00:00:00-05:00"
+  },
+  {
+   "id": "S-ADBC7D",
+   "title": "Who pays what under EPA’s final 2027 NOx rule",
+   "url": "https://www.ttnews.com/articles/epa-nox-exhaust-heater-costs",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "EPA's final 2027 NOx rule raises penalties for noncompliant engines, citing exhaust heater costs, as truck buyers face higher prices.",
+   "pains": [],
+   "also_covered_by": [
+    "Heavy Duty Trucking"
+   ],
+   "sweep_score": 4,
+   "published": "2026-12-18T17:37:16-05:00"
+  },
+  {
+   "id": "S-9694FB",
+   "title": "Amazon enlists rival drone builder Zipline for some deliveries",
+   "url": "https://www.ttnews.com/articles/amazon-zipline-drone-delivery",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "Amazon is turning to Zipline to handle some deliveries, the first time the company has tapped a rival drone builder to help ship packages by air.",
+   "pains": [],
+   "also_covered_by": [
+    "FreightWaves"
+   ],
+   "sweep_score": 4,
+   "published": "2026-12-18T14:40:00-05:00"
+  },
+  {
+   "id": "S-CD8980",
+   "title": "Maverick Leadership Transitions to the Next Generation",
+   "url": "https://www.truckinginfo.com/news/maverick-leadership-transitions-to-the-next-generation",
+   "source": "Heavy Duty Trucking",
+   "source_class": "trade_press",
+   "summary": "Kevin Williams, currently executive vice president of Maverick Transportation LLC, will become president and CEO of the Arkansas-based flatbed company, succeeding his father, Steve Williams.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T13:56:52+00:00"
+  },
+  {
+   "id": "S-A09284",
+   "title": "How Autonomous Trucking Advanced in 2026",
+   "url": "https://www.truckinginfo.com/articles/how-autonomous-trucking-advanced-in-2026",
+   "source": "Heavy Duty Trucking",
+   "source_class": "trade_press",
+   "summary": "Driverless freight operations expanded, fleet agreements grew, and developers tackled inspections, customer facilities, and manufacturing. But deployment remained uneven, with important milestones still ahead.",
+   "pains": [
+    "downtime"
+   ],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-14T21:46:13+00:00"
+  },
+  {
+   "id": "S-93935E",
+   "title": "Federal dyed-diesel relief extended by IRS",
+   "url": "https://www.ccjdigital.com/regulations/article/16582628/federal-dyeddiesel-relief-extended-by-irs",
+   "source": "CCJ Digital",
+   "source_class": "trade_press",
+   "summary": "The penalty and recordkeeping relief was extended through March 31, while the IRS said it won't retroactively impose tax penalties...",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-22T00:37:00-06:00"
+  },
+  {
+   "id": "S-8C6A54",
+   "title": "Trucking companies using EB-3 immigrant visas to bring on non-citizen drivers and avoid non-domiciled CDLs",
+   "url": "https://www.ccjdigital.com/regulations/equipment/article/16582534/motor-carriers-using-eb3-visas-to-hire-noncitizen-drivers",
+   "source": "CCJ Digital",
+   "source_class": "trade_press",
+   "summary": "An immigration lawyer found a way for non-citizens to get regular, unrestricted CDLs on a path to permanent-resident status. He's...",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T15:26:16-06:00"
+  },
+  {
+   "id": "S-01EDF4",
+   "title": "USPS contractor gets prison time for fraud",
+   "url": "https://www.ccjdigital.com/regulations/article/16582391/usps-contractor-gets-prison-time-for-fraud",
+   "source": "CCJ Digital",
+   "source_class": "trade_press",
+   "summary": "The owner and operator of a trucking and brokerage company contracted to haul mail for USPS was sentenced to prison time and to...",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-21T00:01:00-06:00"
+  },
+  {
+   "id": "S-BCFA5A",
+   "title": "Diesel prices set to end 2026 near $5 after record-shattering surge",
+   "url": "https://www.ccjdigital.com/business/outlook-and-benchmarking/article/16581618/us-diesel-prices-in-2026-record-highs-weekly-trends-yearend-drop",
+   "source": "CCJ Digital",
+   "source_class": "trade_press",
+   "summary": "While late-year relief pushed retail diesel down more than $1.50 from fall highs, 2026 will stand as the most expensive year on...",
+   "pains": [],
+   "also_covered_by": [
+    "FreightWaves"
+   ],
+   "sweep_score": 4,
+   "published": "2026-12-18T13:52:00-06:00"
+  },
+  {
+   "id": "S-A7CF59",
+   "title": "Landscaping fleet telematics: What to track beyond GPS.",
+   "url": "https://gomotive.com/blog/landscaping-fleet-telematics-gps-tracking/",
+   "source": "Motive blog",
+   "source_class": "competitor",
+   "summary": "Discover how landscaping fleet telematics and GPS tracking reduce fuel costs, prevent equipment theft, and optimize routes for your lawn care business. The post Landscaping fleet telematics: What to track beyond GPS. appeared first on Motive .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 3,
+   "published": "2026-12-18T15:52:02+00:00"
+  },
+  {
+   "id": "S-AB4A73",
+   "title": "Borderlands Mexico: Cargo theft falls 27.6%, but violent attacks persist",
+   "url": "https://www.freightwaves.com/news/borderlands-mexico-cargo-theft-falls-27-6-but-violent-attacks-persist",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Mexico is reporting significant declines in cargo truck theft, but trucking industry officials warn that increasingly violent attacks continue. The post Borderlands Mexico: Cargo theft falls 27.6%, but violent attacks persist appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 3,
+   "published": "2026-12-20T12:00:00+00:00"
+  },
+  {
+   "id": "S-ADF675",
+   "title": "Why truckload capacity didn’t recover in 2026",
+   "url": "https://www.freightwaves.com/news/why-truckload-capacity-didnt-recover-in-2026",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Carrier capacity does not appear to have recovered this past year despite increasing rates. The post Why truckload capacity didn&#8217;t recover in 2026 appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 3,
+   "published": "2026-12-20T01:30:00+00:00"
+  },
+  {
+   "id": "S-2DE571",
+   "title": "Changes in EPA ‘27 going through with earlier proposals",
+   "url": "https://www.freightwaves.com/news/changes-in-epa-27-going-through-with-earlier-proposals",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "The final rule on the regulation of nitrogen oxide (NoX) emissions known as EPA &#8217;27 has adopted all the proposed major changes first rolled out in the summer. The amendments to the rule that targets NoX emissions in diesel engines starting with model year 2027&#8211;hence, the EPA &#8217;27 name&#8211;had several key shifts when introduced earlier [&#8230;] The post Changes in EPA ‘27 going through with earlier proposals appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 3,
+   "published": "2026-12-18T23:41:02+00:00"
+  },
+  {
+   "id": "S-9C80EB",
+   "title": "Startup pitches trailer ad revenue to carriers squeezed by higher prices",
+   "url": "https://www.freightwaves.com/news/big-rig-partners-trailer-advertising-carriers",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Facing years of higher costs, a Chattanooga startup wants advertisers to put money back in carriers’ pockets by renting the back doors of their trailers. The post Startup pitches trailer ad revenue to carriers squeezed by higher prices appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 3,
+   "published": "2026-12-18T22:38:12+00:00"
+  },
+  {
+   "id": "S-73E5D7",
+   "title": "Moody’s lifts PS Logistics outlook to positive on flatbed rate strength",
+   "url": "https://www.freightwaves.com/news/moodys-lifts-ps-logistics-outlook-to-positive-on-flatbed-rate-strength",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Moody’s has upgraded its outlook for flatbed carrier PS Logistics to positive, supported by favorable pricing dynamics and a modest pickup in demand. The post Moody’s lifts PS Logistics outlook to positive on flatbed rate strength appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 3,
+   "published": "2026-12-18T18:46:01+00:00"
+  },
+  {
+   "id": "S-B64429",
+   "title": "Support statements withdrawn in $85B Union Pacific-Norfolk Southern merger after STB review",
+   "url": "https://www.freightwaves.com/news/support-statements-withdrawn-in-85b-union-pacific-norfolk-southern-merger-after-stb-review",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Union Pacific and Norfolk Southern are withdrawing three statements of support for their rail merger after an STB review. The post Support statements withdrawn in $85B Union Pacific-Norfolk Southern merger after STB review appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 3,
+   "published": "2026-12-18T18:21:10+00:00"
+  },
+  {
+   "id": "S-B8525F",
+   "title": "CMA CGM in $1 billion Pier 300 Expansion at Port of Los Angeles",
+   "url": "https://www.freightwaves.com/news/cma-cgm-in-1-billion-pier-300-expansion-at-port-of-los-angeles",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "CMA CGM and Fenix Marine Services unveiled a $1 billion plan for fully electric terminal expansion at the Port of Los Angeles. The post CMA CGM in $1 billion Pier 300 Expansion at Port of Los Angeles appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 3,
+   "published": "2026-12-18T17:28:04+00:00"
+  },
+  {
+   "id": "S-F271D9",
+   "title": "CloudTrucks turmoil leaves owner-operators facing uncertain future",
+   "url": "https://www.freightwaves.com/news/cloudtrucks-turmoil-leaves-owner-operators-facing-uncertain-future",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "CloudTrucks shows an inactive federal motor carrier registration and reports of drivers transitioning to another trucking company. The post CloudTrucks turmoil leaves owner-operators facing uncertain future appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 3,
+   "published": "2026-12-18T16:47:04+00:00"
+  },
+  {
+   "id": "S-743C12",
+   "title": "FedEx pilots describe hydroplaning on ungrooved runway in Miami mishap",
+   "url": "https://www.freightwaves.com/news/fedex-pilots-describe-hydroplaning-on-ungrooved-runway-in-miami-mishap",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "The National Transportation Safety Board’s initial report on the FedEx plane that overran the runway in Miami last month pointed to water on the runway as a contributing factor. The post FedEx pilots describe hydroplaning on ungrooved runway in Miami mishap appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 3,
+   "published": "2026-12-18T16:05:40+00:00"
+  },
+  {
+   "id": "S-3E00D8",
+   "title": "Port of Los Angeles passes 10 million TEUs in 11 months for the first time",
+   "url": "https://www.freightwaves.com/news/port-of-los-angeles-passes-10-million-teus-in-11-months-for-the-first-time",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "The Port of Los Angeles moved 974,089 TEUs in November, up 25% from a year ago. It also passed 10 million TEUs in 11 months for the first time. The post Port of Los Angeles passes 10 million TEUs in 11 months for the first time appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 3,
+   "published": "2026-12-18T14:31:17+00:00"
+  },
+  {
+   "id": "S-3815BA",
+   "title": "Kuehne+Nagel to buy Nordic motor carrier Freja",
+   "url": "https://www.freightwaves.com/news/kuehnenagel-to-buy-nordic-motor-carrier-freja",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Logistics giant Kuehne+Nagel is making a tuck-in acquisition for its trucking division. The post Kuehne+Nagel to buy Nordic motor carrier Freja appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 3,
+   "published": "2026-12-18T13:28:53+00:00"
+  },
+  {
+   "id": "S-EDF127",
+   "title": "Sysco closes $29B deal following 8-month FTC probe",
+   "url": "https://www.freightwaves.com/news/sysco-closes-29b-deal-following-8-month-ftc-probe",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Following an eight-month investigation by the Federal Trade Commission, food distributor Sysco Corp. announced it closed on the $29 billion acquisition of cash-and-carry food wholesaler Jetro Restaurant Depot. The post Sysco closes $29B deal following 8-month FTC probe appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 3,
+   "published": "2026-12-17T20:20:06+00:00"
+  },
+  {
+   "id": "S-776E21",
+   "title": "No deal at G20: US-Mexico freight braces for more trade uncertainty",
+   "url": "https://www.freightwaves.com/news/no-deal-at-g20-us-mexico-freight-braces-for-more-trade-uncertainty",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Manufacturers continue expanding in Mexico, but tariff uncertainty and unresolved trade issues could discourage new companies from entering the market, trade experts say. The post No deal at G20: US-Mexico freight braces for more trade uncertainty appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 3,
+   "published": "2026-12-17T20:19:19+00:00"
+  },
+  {
+   "id": "S-FC32E0",
+   "title": "US container imports reached 2.41 million TEUs in November, up 10.3% year over year",
+   "url": "https://www.freightwaves.com/news/us-container-imports-reached-2-41-million-teus-in-november-up-10-3-year-over-year",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "U.S. container imports reached 2.41 million TEUs in November, up 10.3% year over year: Descartes. The post US container imports reached 2.41 million TEUs in November, up 10.3% year over year appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 3,
+   "published": "2026-12-17T18:54:01+00:00"
+  },
+  {
+   "id": "S-30162F",
+   "title": "Truckers applaud Congress’ passage of foreign connected vehicle ban",
+   "url": "https://www.freightwaves.com/news/truckers-applaud-congress-passage-of-foreign-connected-vehicle-ban",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Congress passed connected vehicle restrictions Thursday, drawing support from trucking groups concerned about foreign-sourced technology. The post Truckers applaud Congress’ passage of foreign connected vehicle ban appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 3,
+   "published": "2026-12-17T18:26:54+00:00"
+  },
+  {
+   "id": "S-506286",
+   "title": "All Nippon Airways bringing freighter operations under one roof",
+   "url": "https://www.freightwaves.com/news/all-nippon-airways-bringing-freighter-operations-under-one-roof",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Nippon Cargo Airlines is shifting two of its Boeing 747 freighters from an operating contractor in Europe to Atlas Air as it takes more responsibility running freighter operations for parent company All Nippon Airways. The post All Nippon Airways bringing freighter operations under one roof appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 3,
+   "published": "2026-12-17T18:16:39+00:00"
+  },
+  {
+   "id": "S-575FF6",
+   "title": "Trucking turns the corner in 2026",
+   "url": "https://www.ttnews.com/articles/trucking-year-review-2026",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "As the year progressed, early signs of a market rebound grew into clear evidence that a long-awaited freight recovery was underway.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 3,
+   "published": "2026-12-19T07:00:00-05:00"
+  },
+  {
+   "id": "S-00FA18",
+   "title": "California wins court battle over foreign truckers’ CDLs",
+   "url": "https://www.ttnews.com/articles/california-wins-foreign-cdls",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "A court ruled that California can resume issuing non-domiciled commercial driver licenses to foreign truckers and is entitled to $31.2 million withheld by FMCSA.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 3,
+   "published": "2026-12-18T16:50:00-05:00"
+  },
+  {
+   "id": "S-A7C999",
+   "title": "Trailer orders cool off in November but remain far above last year's pace",
+   "url": "https://www.ccjdigital.com/economic-trends/article/16582183/trailer-orders-slip-in-november-but-remain-ahead-of-2025",
+   "source": "CCJ Digital",
+   "source_class": "trade_press",
+   "summary": "Trailer orders dipped from October but still jumped 126% over last year, as fleets worked through delayed replacements.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 3,
+   "published": "2026-12-18T05:39:42-06:00"
+  },
+  {
+   "id": "S-E2A449",
+   "title": "Landscaping time tracking software: How to connect crew hours, job types, and fleet activity.",
+   "url": "https://gomotive.com/blog/landscaping-time-tracking-software/",
+   "source": "Motive blog",
+   "source_class": "competitor",
+   "summary": "A crew lead clocks in at the yard at 6:40 a.m. and forgets to clock out until the drive home. In between, the crew covered five properties, switched from mowing to a bed install after lunch, and swapped trucks when... The post Landscaping time tracking software: How to connect crew hours, job types, and fleet activity. appeared first on Motive .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 2,
+   "published": "2026-12-16T21:21:00+00:00"
+  },
+  {
+   "id": "S-89A297",
+   "title": "Trucks idle about 30% more in winter in northern states, while fuel economy falls.",
+   "url": "https://gomotive.com/blog/winter-truck-idling/",
+   "source": "Motive blog",
+   "source_class": "competitor",
+   "summary": "Key takeaways Winter truck idling spiked significantly in northern states between December 2025 and February 2026. According to Motive fleet data, fleets in the Northeast, Great Lakes, and Upper Midwest logged an average of 30% more idle time per 100... The post Trucks idle about 30% more in winter in northern states, while fuel economy falls. appeared first on Motive .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 2,
+   "published": "2026-12-14T15:45:30+00:00"
+  },
+  {
+   "id": "S-35789C",
+   "title": "The Rail Shippers’ Guide to Choosing the Right TMS",
+   "url": "https://www.freightwaves.com/news/the-rail-shippers-guide-to-choosing-the-right-tms",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Most rail TMS evaluations go wrong the same way: the system tracks shipments but doesn&#8217;t understand rail. This 20-page guide shows you how to tell the difference before you select a vendor. Built for shippers moving bulk and break-bulk freight on Class I, regional, and shortline networks, it gives you a diagnostic of your current [&#8230;] The post The Rail Shippers&#8217; Guide to Choosing the Right TMS appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 2,
+   "published": "2026-12-17T16:08:43+00:00"
+  },
+  {
+   "id": "S-81141E",
+   "title": "UPS orders Boeing 777 freighter aircraft for first time",
+   "url": "https://www.freightwaves.com/news/ups-orders-boeing-777-freighter-aircraft-for-first-time",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "UPS has picked Boeing over Airbus to expand and modernize its cargo fleet, placing an order for 20 777 freighter aircraft. The post UPS orders Boeing 777 freighter aircraft for first time appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 2,
+   "published": "2026-12-17T15:49:46+00:00"
+  },
+  {
+   "id": "S-A202BF",
+   "title": "The Trends That Shaped Trucking in 2026",
+   "url": "https://www.truckinginfo.com/articles/the-trends-that-shaped-trucking-in-2026",
+   "source": "Heavy Duty Trucking",
+   "source_class": "trade_press",
+   "summary": "Freight rates improved, diesel costs surged, and fleets faced changing rules and new technology. Explore the developments that defined trucking in 2026 — and the questions carrying into 2027.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 2,
+   "published": "2026-12-17T00:02:36+00:00"
+  },
+  {
+   "id": "S-CDB16D",
+   "title": "Trimble Transportation Sale: What Fleets Should Know",
+   "url": "https://www.truckinginfo.com/news/trimble-transportation-sale-what-fleets-should-know",
+   "source": "Heavy Duty Trucking",
+   "source_class": "trade_press",
+   "summary": "Trimble announced it's selling off its transportation business to focus on construction. What does that mean for Trimble transportation customers? If you use software such as TMW, TruckMate, TMT, and PCMiler, it's a good time to take a deeper look at your transportation software.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 2,
+   "published": "2026-12-16T23:58:09+00:00"
+  },
+  {
+   "id": "S-52E5DB",
+   "title": "Chevron Updates Delo Oils for PC-12",
+   "url": "https://www.truckinginfo.com/news/chevron-updates-delo-oils-for-pc-12",
+   "source": "Heavy Duty Trucking",
+   "source_class": "trade_press",
+   "summary": "Chevron’s updated Delo oils arrive in January for the new API CL-4 and FB-4 categories. HDT asked what’s changing in the formulations and what fleets need to know.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 2,
+   "published": "2026-12-15T16:10:07+00:00"
+  },
+  {
+   "id": "S-5279D0",
+   "title": "Humble Advances Autonomous Electric Truck Plans",
+   "url": "https://www.truckinginfo.com/news/humble-advances-autonomous-electric-truck-plans",
+   "source": "Heavy Duty Trucking",
+   "source_class": "trade_press",
+   "summary": "A California testing permit and $51 million funding round move Humble Robotics toward its goal of electric, driverless freight service on regional routes.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 2,
+   "published": "2026-12-15T12:00:19+00:00"
+  },
+  {
+   "id": "S-671AB0",
+   "title": "Kodiak Launches Driverless Highway Freight Service",
+   "url": "https://www.truckinginfo.com/news/kodiak-launches-driverless-highway-freight-service",
+   "source": "Heavy Duty Trucking",
+   "source_class": "trade_press",
+   "summary": "Trucks are hauling IKEA products daily between Dallas and Houston with nobody in the cab, following a Dec. 5 launch.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 2,
+   "published": "2026-12-14T22:00:19+00:00"
+  },
+  {
+   "id": "S-38E2EF",
+   "title": "Paccar Names Kevin Baney Chief Executive Officer",
+   "url": "https://www.truckinginfo.com/news/paccar-names-kevin-baney-chief-executive-officer",
+   "source": "Heavy Duty Trucking",
+   "source_class": "trade_press",
+   "summary": "Baney, a 32-year Paccar veteran who started as a Peterbilt engineer and went on to lead Kenworth, will succeed Preston Feight on March 1, 2027.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 2,
+   "published": "2026-12-14T14:57:02+00:00"
+  },
+  {
+   "id": "S-53CF9E",
+   "title": "Emerging Leader Addie Stout: Putting the Dispatch Puzzle Together",
+   "url": "https://www.truckinginfo.com/articles/emerging-leader-addie-stout-putting-the-dispatch-puzzle-together",
+   "source": "Heavy Duty Trucking",
+   "source_class": "trade_press",
+   "summary": "From intern to AI dispatch specialist, this HDT Emerging Leader is helping Grand Island Express put technology to work while keeping drivers' needs in the equation.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 2,
+   "published": "2026-12-14T12:00:19+00:00"
+  }
+ ]
+}
