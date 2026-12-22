@@ -149,7 +149,7 @@ footer p+p{margin-top:.6rem}
     <ol class="steps">
       <li><h3>Listen</h3><p>Read ten public fleet news feeds.</p><span class="who auto">Runs by itself</span></li>
       <li><h3>Sort</h3><p>Score each story. Is it new? Is the source good? Does it touch a problem fleet managers have?</p><span class="who auto">Runs by itself</span></li>
-      <li><h3>Draft</h3><p>Pick one story and write a first draft, using saved notes on who the reader is and how we sound.</p><span class="who auto">Runs by itself</span></li>
+      <li><h3>Draft</h3><p>Pick one story and write a rough first draft, using saved notes on the reader and the voice.</p><span class="who auto">Runs by itself</span></li>
       <li><h3>Check</h3><p>Stop any claim that has no source.</p><span class="who auto">Runs by itself</span></li>
       <li><h3>Decide</h3><p>Is it the right story? Is it true? Open the source, rewrite the draft, then publish it or bin it.</p><span class="who person">A person, always</span></li>
       <li><h3>Listen again</h3><p>A good reply goes to sales with a short brief. A good question becomes next week's story.</p><span class="who later">Written, not running yet</span></li>
@@ -178,13 +178,34 @@ footer p+p{margin-top:.6rem}
           </dl>
         </div>
       </div>
-      <!--DRAFT-->
+      <div>
+        <span class="who auto">Draft</span>
+        <div>
+          <h3>The AI picked it and wrote this</h3>
+          <p>Word for word, from Monday's headlines, run again on December 22 after two fixes. On its first try it picked a competitor's product launch, so it isn't offered those any more.</p>
+          <div class="sheet">
+            <p>EPA finalizes truck emissions rules for 2027, ending DEF derates.</p>
+            <p>Stop waiting for the derate to fail. Treat the new emissions rule as a scheduled maintenance event to prevent roadside breakdowns mid-route.</p>
+            <p>Unplanned downtime costs a tow, a load, and a day of three people's attention. You know which units are the problem. You just need to prove it in a format finance accepts.</p>
+            <p>Don't let a diagnostic trouble code turn into an asset unavailability event.</p>
+            <p>How many of your trucks are currently running on the edge of that derate window?</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="who auto">Check</span>
+        <div>
+          <h3>The gate found nothing to stop. The draft is still wrong.</h3>
+          <p>There's no unsourced number in it, so it passed. But it treats the rule as a repair to book, and it isn't one. It also says "asset unavailability event", which our own notes say never to write.</p>
+          <p>A program can ask for a source. It can't tell you the post makes no sense.</p>
+        </div>
+      </div>
       <div>
         <span class="who person">Decide</span>
         <div>
-          <h3>Then somebody opened the real source</h3>
+          <h3>The real source changed the post</h3>
           <p>The headline says derates are over. <a href="https://www.epa.gov/regulations-emissions-vehicles-and-engines/diesel-exhaust-fluid">The EPA's own page</a> says that's only for newly built trucks. For trucks already on the road, it can only ask manufacturers to offer a software update.</p>
-          <p>No program here would catch that. It changed the whole post.</p>
+          <p>For this example, Claude opened the source and rewrote the post from it. It still needs a person's yes.</p>
           <ul class="cuts">
             <li>Left out: "$18 billion in savings". It has a source, but it's a second idea.</li>
             <li>Left out: "up to $6,000 per vehicle". It's the EPA's number, but "up to" never runs.</li>
