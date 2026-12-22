@@ -1,5 +1,6 @@
 """Tests for the claim gate. The important ones are the FAILING cases: a gate
 that cannot be made to fail is not a gate."""
+import json
 import os
 import sys
 import tempfile
@@ -53,6 +54,30 @@ class TestFailsWhenItShould(unittest.TestCase):
         self.assertIn("percentage", kinds(p))
 
 
+    def test_a_claim_without_a_number_still_needs_a_source(self):
+        """The line that got through for three weeks, because it has no digits."""
+        p = write("---\nclaims: none\n---\n\nMost of the footage turns out to show your driver was in the right.\n")
+        self.assertEqual(kinds(p), ["vague-most"])
+
+    def test_an_excuse_is_not_a_source(self):
+        p = write("---\nclaims:\n  - text: \"most of the footage clears the driver\"\n    class: S\n"
+                  "    handling: Stated as a pattern, not a figure.\n---\n\nMost of the footage clears the driver.\n")
+        self.assertEqual(kinds(p), ["claim-without-source", "vague-most"])
+
+    def test_source_none_is_not_a_source(self):
+        p = write("---\nclaims:\n  - text: \"61% of codes\"\n    class: A\n    source: NONE — needs D-01\n---\n\n61% of codes.\n")
+        self.assertEqual(kinds(p), ["claim-without-source", "percentage"])
+
+    def test_a_word_count_cannot_vouch_for_a_claim(self):
+        p = write("---\nword_count: 171\nclaims: none\n---\n\nWe asked 171 fleets.\n")
+        self.assertEqual(kinds(p), ["count"])
+
+    def test_up_to_fails_even_with_a_source(self):
+        p = write("---\nclaims:\n  - text: \"up to $6,000 per new vehicle\"\n    class: C\n    source: EPA\n---\n\n"
+                  "Save up to $6,000 a truck.\n")
+        self.assertEqual(kinds(p), ["up-to"])
+
+
 class TestPassesWhenItShould(unittest.TestCase):
     def test_number_backed_by_claim_table_passes(self):
         p = write(
@@ -63,11 +88,11 @@ class TestPassesWhenItShould(unittest.TestCase):
         self.assertEqual(kinds(p), [])
 
     def test_comma_and_currency_forms_normalise_to_the_same_number(self):
-        p = write("---\nclaims:\n  - text: \"median 1840 dollars\"\n    class: C\n---\n\nA tow runs $1,840.\n")
+        p = write("---\nclaims:\n  - text: \"median 1840 dollars\"\n    class: C\n    source: ATRI 2024, Table 7\n---\n\nA tow runs $1,840.\n")
         self.assertEqual(kinds(p), [])
 
     def test_en_dash_range_in_table_covers_a_single_figure_in_body(self):
-        p = write("---\nclaims:\n  - text: \"20–40% fewer collisions, unsourced\"\n    class: S\n---\n\n"
+        p = write("---\nclaims:\n  - text: \"20–40% fewer collisions, a vendor figure\"\n    class: S\n    source: vendor page, opened 2026-12-22\n---\n\n"
                   "Somebody quoted 40% at me.\n")
         self.assertEqual(kinds(p), [])
 
@@ -94,6 +119,20 @@ class TestPassesWhenItShould(unittest.TestCase):
         p = write("---\nstatus: template — no customer attached\n---\n\nBaseline 19 tows, 7 after.\n")
         found = cc.check_file(p)
         self.assertTrue(all(f["blocked_asset"] for f in found))
+
+
+class TestSharedRules(unittest.TestCase):
+    def test_same_answers_as_the_browser_version(self):
+        """gate/gate.test.js runs these same examples through the page's copy."""
+        with open(os.path.join(HERE, "..", "..", "gate", "cases.json"), encoding="utf-8") as fh:
+            for case in json.load(fh):
+                with self.subTest(case["text"]):
+                    self.assertEqual([f["kind"] for f in cc.scan(case["text"])], case["expect"])
+
+    def test_folded_and_quoted_claim_entries_are_read(self):
+        front = 'claims:\n  - text: "a, b"\n    class: S\n    source: >\n      ATRI,\n      2023\n  - text: c\nstatus: x\n'
+        self.assertEqual(cc.claim_entries(front),
+                         [{"text": "a, b", "class": "S", "source": "ATRI, 2023"}, {"text": "c"}])
 
 
 class TestHelpers(unittest.TestCase):

@@ -1,23 +1,29 @@
 #!/usr/bin/env python3
 """Routine 04 — the Claim Gate, as a CI check.
 
-Scans the content assets in outputs/ and fails the build when a factual-looking
-number appears in the body of an asset without a matching entry in that asset's
-claim table.
+Scans the content assets in outputs/ and fails the build when a claim in the
+body has no source behind it. Three kinds of thing stop an asset:
 
-Every asset must also DECLARE its claims — either a `claims:` block or an
-explicit `claims: none`. An asset that simply omits the question fails, because
-silence is how unsourced numbers get published.
+  numbers   percentages, money, multiples, counts of 100 or more
+  words     claims with the number left out: "most footage", "studies show"
+  never     things no source can fix: "up to 40%", catching drivers, hype
 
-It is deliberately narrow. It flags three shapes of number — percentages,
-currency, and counts of 100 or more — because those are the ones that assert
-something about the world. It does not flag word counts, scores out of 35, or
-years. A checker that cried wolf would be switched off within a week, and a
-switched-off gate is worse than no gate.
+The rules live in gate/rules.json, shared with the box on the public page.
+
+A claim counts as sourced only when the asset's `claims:` block has an entry
+that contains it AND that entry names a `source:`. Every asset must declare its
+claims, either with a block or an explicit `claims: none`, because silence is
+how unsourced numbers get published.
+
+Two holes this version closes, both found in this repository on 2026-12-22:
+  - It used to read only digits, so "most of the footage turns out to show your
+    driver was in the right" went straight through with no source at all.
+  - It used to accept any number anywhere in the front matter, so a word count
+    of 171 could vouch for "171 fleets", and a claim listed with an excuse
+    instead of a source still passed.
 
 What it cannot do: tell you whether a sourced claim is TRUE. That needs a human
-opening the primary source. This checks that every number is *accounted for*,
-which is the part a machine can own.
+opening the primary source.
 
 Standard library only.
 """
@@ -33,12 +39,15 @@ FM = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.S)
 FENCE = re.compile(r"^\s*(```|~~~)")
 IGNORE = re.compile(r"<!--\s*claim-check:\s*ignore\s+(?P<reason>[^>]+?)\s*-->")
 
-CLAIM_SHAPES = [
-    ("percentage", re.compile(r"\b\d{1,3}(?:\.\d+)?\s?%")),
-    ("currency",   re.compile(r"[$£€]\s?\d[\d,]*(?:\.\d+)?")),
-    ("multiple",   re.compile(r"\b\d{1,3}(?:\.\d+)?x\b")),
-    ("count",      re.compile(r"\b\d{1,3}(?:,\d{3})+\b|\b\d{3,}\b")),
-]
+RULES_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "gate", "rules.json")
+with open(RULES_PATH, encoding="utf-8") as _fh:
+    RULES = json.load(_fh)
+for _group in ("never", "words", "numbers"):
+    for _rule in RULES[_group]:
+        _rule["rx"] = re.compile(_rule["pattern"], re.I)
+
+NUMBER_WHY = "A number needs a source you can name and open."
+NOT_A_SOURCE = re.compile(r"^\W*(?:none|n/?a|tbd|todo|unknown|needs?|pending)\b", re.I)
 
 YEARISH = re.compile(r"^(?:19|20)\d{2}$")
 
@@ -56,6 +65,62 @@ def numbers(text: str) -> set[str]:
 def normalise(token: str) -> str:
     n = re.sub(r"[^\d.]", "", token).replace(",", "")
     return n[:-2] if n.endswith(".0") else n
+
+
+def scan(text: str) -> list[dict]:
+    """Every claim-shaped thing in the text. Overlaps are removed, so
+    "up to 40%" is one problem. gate/gate.js does exactly the same."""
+    found: list[dict] = []
+    for group in ("never", "words", "numbers"):
+        for rule in RULES[group]:
+            for m in rule["rx"].finditer(text):
+                if rule["kind"] == "count" and YEARISH.match(m.group()):
+                    continue
+                if any(m.start() < f["end"] and m.end() > f["start"] for f in found):
+                    continue
+                found.append({"kind": rule["kind"], "group": group, "token": m.group().strip(),
+                              "why": rule.get("why", NUMBER_WHY), "start": m.start(), "end": m.end()})
+    return sorted(found, key=lambda f: f["start"])
+
+
+def claim_entries(front: str) -> list[dict]:
+    """The `claims:` block as a list of {text, class, source, ...}.
+
+    Reads the small slice of YAML these files use: a list of flat entries whose
+    values may be quoted, or folded over several lines with `>`.
+    """
+    m = re.search(r"^claims\s*:[^\S\n]*\n((?:[^\S\n]+.*\n?|\s*\n)+)", front, re.M)
+    entries: list[dict] = []
+    key = None
+    for line in (m.group(1).splitlines() if m else []):
+        item = re.match(r"\s*-\s+(\w+)\s*:\s*(.*)$", line)
+        field = re.match(r"\s+(\w+)\s*:\s*(.*)$", line)
+        if item:
+            entries.append({})
+        if (item or field) and entries:
+            key, value = (item or field).groups()
+            entries[-1][key] = "" if value in (">", "|") else value.strip()
+        elif key and entries:
+            entries[-1][key] = (entries[-1][key] + " " + line.strip()).strip()
+    return [{k: v.strip("\"'") for k, v in e.items()} for e in entries]
+
+
+def has_source(entry: dict) -> bool:
+    src = entry.get("source", "")
+    return bool(src) and not NOT_A_SOURCE.match(src)
+
+
+def is_backed(finding: dict, entries: list[dict]) -> bool:
+    if finding["group"] == "never":
+        return False
+    for e in entries:
+        if not has_source(e):
+            continue
+        if finding["group"] == "words" and finding["token"].lower() in e.get("text", "").lower():
+            return True
+        if finding["group"] == "numbers" and normalise(finding["token"]) in numbers(e.get("text", "")):
+            return True
+    return False
 
 
 def split_front_matter(src: str) -> tuple[str, str, int]:
@@ -91,7 +156,13 @@ def check_file(path: str) -> list[dict]:
         return findings
 
     blocked = is_blocked(front)
-    backed = numbers(front)
+    entries = claim_entries(front)
+    for e in entries:
+        if e.get("class") != "not-a-claim" and not has_source(e):
+            findings.append({"file": rel, "line": 1, "kind": "claim-without-source",
+                             "token": e.get("text", "")[:60],
+                             "detail": "listed in the claims block, but no source is named",
+                             "blocked_asset": blocked})
     in_fence = False
 
     for i, line in enumerate(body.splitlines(), start=offset + 1):
@@ -102,18 +173,14 @@ def check_file(path: str) -> list[dict]:
             continue
         if IGNORE.search(line):
             continue
-        for kind, rx in CLAIM_SHAPES:
-            for tok in rx.findall(line):
-                n = normalise(tok)
-                if not n or (kind == "count" and YEARISH.match(n)):
-                    continue
-                if n in backed:
-                    continue
-                findings.append({
-                    "file": rel, "line": i, "kind": kind, "token": tok.strip(),
-                    "detail": line.strip()[:110],
-                    "blocked_asset": blocked,
-                })
+        for f in scan(line):
+            if is_backed(f, entries):
+                continue
+            findings.append({
+                "file": rel, "line": i, "kind": f["kind"], "token": f["token"],
+                "why": f["why"], "detail": line.strip()[:110],
+                "blocked_asset": blocked,
+            })
     if not has_claim_table(front) and not declares_no_claims(front) and not blocked:
         findings.insert(0, {"file": rel, "line": 1, "kind": "no-claim-declaration",
                             "detail": "asset declares neither a claims: block nor claims: none",
@@ -153,8 +220,8 @@ def main() -> int:
 
     print(f"claim gate: {len(files)} assets checked")
     if not all_findings:
-        print("\nall numbers accounted for.\n")
-        print("Note: this means every number is traceable to a claim entry. It does")
+        print("\nevery claim it can recognise has a source.\n")
+        print("Note: this means each one is traceable to a claim entry. It does")
         print("NOT mean the claims are true — that needs a human opening the source.")
         return 0
 
@@ -170,11 +237,11 @@ def main() -> int:
             print(f"    {mark}  line {it['line']}  {it['kind']}{tok}")
             print(f"          {it['detail']}")
 
-    print(f"\n{len(failing)} unaccounted number(s) across {len(by_file)} file(s).")
+    print(f"\n{len(failing)} unsourced claim(s) across {len(by_file)} file(s).")
     if failing:
-        print("\nTo resolve, pick one — do not reword the sentence to hide the number:")
+        print("\nTo resolve, pick one — do not reword the sentence to hide the claim:")
         print("  1. add the claim to the asset's claims: block with its class and source")
-        print("  2. cut the number")
+        print("  2. cut the claim")
         print("  3. mark the asset BLOCKED with the data request it needs")
         print("  4. if it genuinely is not a claim, append on that line:")
         print("     <!-- claim-check: ignore <why> -->")
