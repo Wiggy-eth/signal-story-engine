@@ -20,7 +20,7 @@ assumptions — is the exact failure mode the claim gate is built to stop.
    half the available stories.
 
 ## About the signals
-5. Which of the eight taps actually exist today — call recording, ticket
+5. Which of the nine taps actually exist today — call recording, ticket
    system, CRM, product analytics — and who owns access to each?
 6. Is there anonymised aggregate telemetry across the connected-vehicle base
    that marketing is allowed to query? This is the single highest-value

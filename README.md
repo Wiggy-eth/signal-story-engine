@@ -1,72 +1,67 @@
-# Signal → Story Engine
+# Signal Story Engine
 
-An AI content operation that turns what a company hears into content, and turns
-the conversations that content starts back into signals.
+Reads the fleet news every Monday, picks a story, drafts a post, and stops any
+claim that has no source. A person decides what goes out.
 
-**→ [Read the full system](https://wiggy-eth.github.io/signal-story-engine/)**
+**[See it work](https://wiggy-eth.github.io/signal-story-engine/)**, in plain
+words, with the claim gate live on the page.
 
 [![tests](https://github.com/Wiggy-eth/signal-story-engine/actions/workflows/tests.yml/badge.svg)](https://github.com/Wiggy-eth/signal-story-engine/actions/workflows/tests.yml)
 [![signal sweep](https://github.com/Wiggy-eth/signal-story-engine/actions/workflows/signal-sweep.yml/badge.svg)](https://github.com/Wiggy-eth/signal-story-engine/actions/workflows/signal-sweep.yml)
 
-Built as a working portfolio piece, with a case study applied to
-**GoZen / ZenduIT** — fleet telematics, driver-facing AI video and IoT, sold
-through a reseller channel and the Geotab Marketplace.
+A portfolio piece, applied to **GoZen / ZenduIT**: fleet telematics and AI video,
+sold through resellers and the Geotab Marketplace. Built without access to the
+company's data.
 
----
+## What runs, and what doesn't
 
-## What actually runs
-
-Three things, not slideware. Each one is code with tests, and each one can fail
-visibly.
-
-| | What it does | Where it runs |
+| Step | What happens | Who does it |
 |---|---|---|
-| **[Signal sweep](tools/)** | Reads 10 public feeds, dedupes across sources, pre-scores mechanically, commits a dated digest. Emails it if you add SMTP secrets. | GitHub Actions, Mondays |
-| **[Claim gate](tools/)** | Fails the build when a number appears in an asset without a matching claim entry. | GitHub Actions, every push |
-| **[Alert triage](alerts/)** | Ranks fleet alerts by time-to-consequence, consequence, actionability and trust. Shows the arithmetic for every one. | [Live tool](https://wiggy-eth.github.io/signal-story-engine/alerts/) |
+| 1. Listen | Reads 10 public news feeds | Runs by itself, Mondays |
+| 2. Sort | Merges repeats, scores each story out of 12, writes a [digest](digests/) | Runs by itself |
+| 3. Draft | A free open-source model picks one story and writes a [first draft](drafts/) | Runs by itself |
+| 4. Check | The [claim gate](gate/) marks every claim with no source | Runs by itself, and on every push |
+| 5. Decide | Right story? True? Open the source, rewrite, publish or bin | A person, always |
+| 6. Listen again | Replies go to sales, or become next week's story | Written as a routine, not running |
 
-**70 tests.** `cd tools/tests && python3 -m unittest discover` (47) and
-`node alerts/triage.test.js` (23).
+Nothing has been published from this yet, so step 6 has nothing to listen to.
+Nothing in the repository can publish by itself.
 
-Three things they caught. The sweep tests found that an ElementTree element
-with no children is falsy, so an `or` chain was silently dropping every
-description and date. The claim gate failed on four of this repository's own
-assets the first time it ran. And the first **live** run disagreed with all of
-them: eight of sixteen feeds were shut to automated clients, which no offline
-test could have known. That is written down in
-[`tools/feeds.json`](tools/feeds.json) with the reason and the date probed,
-rather than quietly patched over.
+There is also an [alert sorter](https://wiggy-eth.github.io/signal-story-engine/alerts/),
+a side project that ranks sample fleet alerts by what to act on first.
 
-## The loop
+## What it got wrong
 
-```
-         ┌──────────────────────────────────────────────┐
-         │                                              │
-         ▼                                              │
-  1. SWEEP        nine signal taps, deduped, daily      │
-  2. COUNCIL      scored on seven dimensions, weekly    │
-  3. DRAFT        posts, kits, newsletter, video        │
-  4. GATE         every claim verified. blocking.       │
-  5. PUBLISH                                            │
-  6. HARVEST      replies → sales, or → new signal ─────┘
-```
-
-Step 6 feeding step 1 is what makes it an engine rather than a content calendar.
+- **It read "Union Pacific" as a drivers' union.** The sweep matched parts of
+  phrases, so rail merger news ranked high and a rule about trucks slowing
+  themselves down ranked near the bottom. It now matches whole words, counts how
+  many outlets covered one event, and knows the word "derate".
+- **The gate only read numbers.** "Most of the footage turns out to show your
+  driver was in the right" had no source and no digits, so it passed. The gate
+  now reads phrases like "most fleets" and "studies show". Its first run stopped
+  11 lines in five of this repository's own files. The older version had failed
+  four.
+- **Eight of the first sixteen feeds were shut to programs.** They are listed in
+  [`tools/feeds.json`](tools/feeds.json) with the reason and the date checked,
+  and every digest reports the count.
 
 ## What's in here
 
 | Folder | What it holds |
 |---|---|
 | [`memory/`](memory/) | What the assistant knows and never re-learns: audience, voice, provable claims, banned claims, the signal map, the running ledger |
-| [`routines/`](routines/) | Seven scheduled routines. Each states what it reads, what it writes, when it runs, and where a human has to sign |
-| [`outputs/`](outputs/) | Worked examples the routines produced — including one deliberately blocked |
+| [`routines/`](routines/) | Seven routines, written as instructions for an assistant. Each states what it reads, what it writes, when it should run, and where a person has to sign |
+| [`outputs/`](outputs/) | Worked examples written with Claude, including one deliberately blocked |
 | [`measurement/`](measurement/) | Attribution model, both funnels, the handoff brief format, and a 60-day plan |
 | [`SYSTEM.md`](SYSTEM.md) | Full architecture notes |
 | [`OPEN-QUESTIONS.md`](OPEN-QUESTIONS.md) | What I couldn't verify, listed rather than guessed |
-| [`tools/`](tools/) | The sweep and the claim gate, as programs, with their tests |
+| [`tools/`](tools/) | The sweep, the drafter and the claim gate, as programs, with their tests |
+| [`gate/`](gate/) | The gate's word and number rules, shared by the program and the page |
 | [`alerts/`](alerts/) | The alert triage tool: engine, UI, sample data, tests |
-| [`digests/`](digests/) | Where the scheduled sweep lands |
-| `index.html` | The portfolio page, served by GitHub Pages |
+| [`digests/`](digests/) | Where the Monday sweep lands |
+| [`drafts/`](drafts/) | Where the automatic first drafts land. Nobody has approved these |
+| `index.html` | The page, in plain words |
+| `full-system.html` | The long version: scoring, taps, routines, sample work |
 
 ## The part worth looking at first, if you only look at one
 
@@ -97,15 +92,11 @@ Canadian fleets:
 - **G — partner / ecosystem.** Any claim about Geotab or a partner needs that
   partner's own current published material.
 
+A program finds claims with no source. Only a person opening the source can say
+whether it's true.
+
 The gate reports what it **cut**, not what it passed. A week where nothing was
 cut means the gate isn't working, and that gets flagged.
-
-## Running live
-
-Routine 02, the story council, runs every Monday at 8:12 ET. Each run is a
-fresh session: it sweeps public signals, scores them, applies the gate, and
-publishes a dated digest. The guardrails are carried in the routine itself, so
-nothing depends on a conversation surviving.
 
 ## Provenance
 

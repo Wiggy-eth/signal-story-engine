@@ -1,7 +1,10 @@
-# Signal → Story Engine
+# Signal Story Engine: how it fits together
 
-An AI content operation for a fleet software company. Signals in, published
-content out, conversations back in as new signals.
+The full design for a content operation at a fleet software company. Signals in,
+published content out, conversations back in as new signals. This is the plan.
+**What runs by itself today** is routine 01 on public feeds, one first draft a
+week from routine 03, and the claim gate from routine 04. The rest are written
+instructions waiting for a person to use them. See the table in `README.md`.
 
 Built for **GoZen / ZenduIT** (Mississauga) — fleet telematics, AI video and
 IoT, sold through a reseller channel and the Geotab Marketplace.
@@ -33,18 +36,21 @@ memory/                 What the assistant knows and never re-learns
   claim-rules.md        The fact-check gate. Blocking.
   proof-library.md      Every claim we're allowed to make, with its source
   no-go-list.md         Topics, phrasings and competitors we stay off
-  signal-sources.md     The eight signal taps and how each is read
+  signal-sources.md     The nine signal taps and how each is read
   story-ledger.md       Running record: signal → story → asset → conversation
 OPEN-QUESTIONS.md       What I could not verify, listed instead of assumed
-routines/               The scheduled AI routines
-  01-signal-sweep.md    Daily. Collects and dedupes into the ledger.
+routines/               The routines, with the times they are meant to run
+  01-signal-sweep.md    Collects and dedupes. Weekly on public feeds today.
   02-story-council.md   Weekly. Scores signals, picks the week's stories.
   03-draft-factory.md   Weekly. Drafts posts, newsletter, case study.
   04-claim-gate.md      Per-asset. Blocks anything unverified.
   05-video-build.md     Per-story. Higgsfield/Canva brief + shot list.
   06-conversation-harvest.md  Twice weekly. Replies → sales handoff → signals.
   07-impact-report.md   Monthly. What the work influenced.
-outputs/                Worked examples, produced by the routines above
+outputs/                Worked examples, written with Claude
+digests/                What the Monday sweep found
+drafts/                 The automatic first drafts, not approved
+gate/                   The claim gate's rules, shared by program and page
 measurement/            Attribution model, both funnels, and the 60-day plan
 ```
 

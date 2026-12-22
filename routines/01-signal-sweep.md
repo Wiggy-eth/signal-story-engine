@@ -9,7 +9,7 @@ human_gate: none
 # Routine 01 — Signal Sweep
 
 ## Job
-Collect from all eight taps, dedupe against the last 30 days, write to the
+Collect from all nine taps, dedupe against the last 30 days, write to the
 ledger. Produce no content. Make no judgements about quality.
 
 ## Steps

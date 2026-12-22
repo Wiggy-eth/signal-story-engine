@@ -1,7 +1,8 @@
 # tools/
 
-Two programs. Both standard library only, so CI needs no install step and
-neither can break because a dependency moved.
+Three programs. The sweep and the gate use the standard library only, so they
+can't break because a dependency moved. The drafter adds one package to run the
+model, pinned in `model/package-lock.json`.
 
 ## `signal_sweep.py` — routine 01, as code
 
@@ -32,6 +33,9 @@ Design notes worth knowing:
   empty page that looks like a successful week.
 - Competitor-sourced signals are labelled in the output: a signal about the
   market, never a source for our own claims.
+- Words match whole. `strike*` matches "strikes"; `union pacific` never counts
+  as a drivers' union.
+- `digests/latest.json` holds the same stories for the drafter to read.
 - Dedupe keeps the most authoritative copy as canonical, so if a regulator and
   a competitor blog both carry a story, the regulator's link survives.
 
@@ -51,8 +55,9 @@ file. Settings → Secrets and variables → Actions:
 
 ## `claim_check.py` — routine 04, as a CI check
 
-Fails the build when a factual-looking number appears in the body of an asset
-in `outputs/` without a matching entry in that asset's claim table.
+Fails the build when a number, or a phrase that stands in for one, appears in
+the body of an asset in `outputs/` without a sourced entry in that asset's
+claim list.
 
 ```bash
 python3 tools/claim_check.py                  # check outputs/
@@ -60,16 +65,19 @@ python3 tools/claim_check.py --allow-blocked  # what CI runs
 python3 tools/claim_check.py --json           # machine-readable
 ```
 
-It flags three shapes — percentages, currency, and counts of 100 or more —
-because those assert something about the world. It does not flag word counts,
-scores out of 35, or years. **A checker that cried wolf would be switched off
+The rules live in `../gate/rules.json`, and the web page uses the same ones.
+They cover numbers (percentages, currency, ratios, multiples, counts of 100 or
+more), phrases that hide a number ("most fleets", "studies show"), and things
+that never run ("up to", blaming drivers, hype, named competitors). They don't
+flag word counts, scores or years. After changing a rule, run
+`node gate/sync.js`. **A checker that cried wolf would be switched off
 within a week, and a switched-off gate is worse than no gate.**
 
 Every asset must also *declare* its claims, with either a `claims:` block or an
 explicit `claims: none`. Omitting the question fails, because silence is how
 unsourced numbers get published.
 
-Four ways to resolve a finding, and rewording the sentence to hide the number
+Four ways to resolve a finding, and rewording the sentence to hide the claim
 is not one of them:
 
 1. add the claim to the asset's `claims:` block with its class and source
@@ -89,11 +97,28 @@ all, and the weekly digest had no front matter. All four are fixed in the commit
 that introduced the checker. That is the gate working, and it is the reason the
 gate exists.
 
+### And eleven more when it learned to read words
+
+On 22 December 2026 the gate started reading phrases as well as numbers. It
+stopped 11 lines in five files here. Each was cut or given a source.
+
+## `draft.py`: a first draft, every Monday
+
+Reads the latest sweep, asks a free open-source model (Qwen3.5-9B, Apache 2.0)
+to pick one story and draft a post from the notes in `memory/`, runs the gate on
+it, and gives the model one chance to fix what the gate stopped. The result goes
+to `drafts/`, headed "Not approved". It runs on GitHub's own machine, with no
+paid service and no key.
+
+It will pick badly some weeks, and it only sees the headline and summary, never
+the article. That's why a person opens the source before anything else happens.
+
 ## Tests
 
 ```bash
-cd tools/tests && python3 -m unittest discover -v     # 47 tests
-node alerts/triage.test.js                            # 23 tests
+(cd tools/tests && python3 -m unittest discover -v)   # sweep, gate, drafter
+node gate/gate.test.js                                # page and program agree
+node alerts/triage.test.js                            # alert sorter
 ```
 
 The sweep tests run entirely offline against fixture feeds, so they prove the
