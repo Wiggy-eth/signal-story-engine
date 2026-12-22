@@ -19,23 +19,6 @@
    "published": "2026-12-18T19:22:32+00:00"
   },
   {
-   "id": "S-ABCD83",
-   "title": "Start your engines: EPA finalizes truck emissions rules for 2027, ends DEF derates",
-   "url": "https://www.ccjdigital.com/regulations/emissions/article/16582250/epa-finalizes-2027-heavyduty-truck-emissions-rule-ends-def-derates",
-   "source": "CCJ Digital",
-   "source_class": "trade_press",
-   "summary": "Expected to trim up to $6,000 from the cost of a new truck, EPA’s final 2027 NOx ruleset replaces mandatory DEF power derates...",
-   "pains": [
-    "downtime"
-   ],
-   "also_covered_by": [
-    "Heavy Duty Trucking",
-    "Transport Topics"
-   ],
-   "sweep_score": 7,
-   "published": "2026-12-18T13:09:20-06:00"
-  },
-  {
    "id": "S-387CC3",
    "title": "EU natural gas storage levels are the lowest since 2012",
    "url": "https://www.eia.gov/todayinenergy/detail.php?id=68645",
@@ -46,6 +29,20 @@
    "also_covered_by": [],
    "sweep_score": 6,
    "published": "2026-12-21T09:00:00-05:00"
+  },
+  {
+   "id": "S-DF06CA",
+   "title": "A fleet manager’s guide to lowering total cost of ownership.",
+   "url": "https://gomotive.com/blog/fleet-total-cost-of-ownership/",
+   "source": "Motive blog",
+   "source_class": "competitor",
+   "summary": "Fleet managers can lower vehicle ownership costs by tracking total cost of ownership (TCO): linking each expense to the right vehicle and comparing costs over a consistent period. Normalize costs by miles or engine hours to see what it costs... The post A fleet manager’s guide to lowering total cost of ownership. appeared first on Motive .",
+   "pains": [
+    "proving_it"
+   ],
+   "also_covered_by": [],
+   "sweep_score": 6,
+   "published": "2026-12-22T16:12:36+00:00"
   },
   {
    "id": "S-7C8B32",
@@ -104,22 +101,6 @@
    "published": "2026-12-21T18:54:36+00:00"
   },
   {
-   "id": "S-BACF1B",
-   "title": "EPA finalizes heavy-duty truck NOx emissions rule",
-   "url": "https://www.ttnews.com/articles/epa-final-nox-rule-2027",
-   "source": "Transport Topics",
-   "source_class": "trade_press",
-   "summary": "The final rule spells out the nonconformance penalties manufacturers must pay for selling engines that exceed the tighter NOx standard.",
-   "pains": [],
-   "also_covered_by": [
-    "CCJ Digital",
-    "FreightWaves",
-    "Heavy Duty Trucking"
-   ],
-   "sweep_score": 6,
-   "published": "2026-12-18T14:10:01-05:00"
-  },
-  {
    "id": "S-2CA584",
    "title": "2026’s Top 10 Truck Maintenance Stories",
    "url": "https://www.truckinginfo.com/articles/2026s-top-10-truck-maintenance-stories",
@@ -160,6 +141,22 @@
    "also_covered_by": [],
    "sweep_score": 6,
    "published": "2026-12-21T14:22:04-06:00"
+  },
+  {
+   "id": "S-ABCD83",
+   "title": "Start your engines: EPA finalizes truck emissions rules for 2027, ends DEF derates",
+   "url": "https://www.ccjdigital.com/regulations/emissions/article/16582250/epa-finalizes-2027-heavyduty-truck-emissions-rule-ends-def-derates",
+   "source": "CCJ Digital",
+   "source_class": "trade_press",
+   "summary": "Expected to trim up to $6,000 from the cost of a new truck, EPA’s final 2027 NOx ruleset replaces mandatory DEF power derates...",
+   "pains": [
+    "downtime"
+   ],
+   "also_covered_by": [
+    "Heavy Duty Trucking"
+   ],
+   "sweep_score": 6,
+   "published": "2026-12-18T13:09:20-06:00"
   },
   {
    "id": "S-4A3BBF",
@@ -215,20 +212,6 @@
    ],
    "sweep_score": 5,
    "published": "2026-12-22T15:46:58+00:00"
-  },
-  {
-   "id": "S-ADF750",
-   "title": "FRA finalizes crew rule targeting Mexico border rail delays, cargo theft",
-   "url": "https://www.freightwaves.com/news/fra-finalizes-crew-rule-targeting-mexico-border-rail-delays-cargo-theft",
-   "source": "FreightWaves",
-   "source_class": "trade_press",
-   "summary": "A new U.S. crew rule aims to ease rail congestion and cargo thefts at the border with Mexico. The post FRA finalizes crew rule targeting Mexico border rail delays, cargo theft appeared first on FreightWaves .",
-   "pains": [],
-   "also_covered_by": [
-    "Transport Topics"
-   ],
-   "sweep_score": 5,
-   "published": "2026-12-22T14:29:34+00:00"
   },
   {
    "id": "S-80FB5B",
@@ -530,6 +513,18 @@
    "published": "2026-12-22T14:34:20+00:00"
   },
   {
+   "id": "S-ADF750",
+   "title": "FRA finalizes crew rule targeting Mexico border rail delays, cargo theft",
+   "url": "https://www.freightwaves.com/news/fra-finalizes-crew-rule-targeting-mexico-border-rail-delays-cargo-theft",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "A new U.S. crew rule aims to ease rail congestion and cargo thefts at the border with Mexico. The post FRA finalizes crew rule targeting Mexico border rail delays, cargo theft appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-22T14:29:34+00:00"
+  },
+  {
    "id": "S-0CF8C5",
    "title": "NLRB complaint, again, says Amazon is joint employer with its DSPs",
    "url": "https://www.freightwaves.com/news/nlrb-complaint-again-says-amazon-is-joint-employer-with-its-dsps",
@@ -686,6 +681,18 @@
    ],
    "sweep_score": 4,
    "published": "2026-12-19T18:33:38+00:00"
+  },
+  {
+   "id": "S-DC1C75",
+   "title": "Trucking bills see wins, setbacks as Congress adjourns",
+   "url": "https://www.ttnews.com/articles/trucking-bills-119-congress",
+   "source": "Transport Topics",
+   "source_class": "trade_press",
+   "summary": "Many bills will have to be reintroduced next year in a very different political environment, with Democratic majorities in the House and Senate.",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 4,
+   "published": "2026-12-22T13:15:07-05:00"
   },
   {
    "id": "S-FE5351",
@@ -1104,18 +1111,6 @@
    "published": "2026-12-17T18:26:54+00:00"
   },
   {
-   "id": "S-506286",
-   "title": "All Nippon Airways bringing freighter operations under one roof",
-   "url": "https://www.freightwaves.com/news/all-nippon-airways-bringing-freighter-operations-under-one-roof",
-   "source": "FreightWaves",
-   "source_class": "trade_press",
-   "summary": "Nippon Cargo Airlines is shifting two of its Boeing 747 freighters from an operating contractor in Europe to Atlas Air as it takes more responsibility running freighter operations for parent company All Nippon Airways. The post All Nippon Airways bringing freighter operations under one roof appeared first on FreightWaves .",
-   "pains": [],
-   "also_covered_by": [],
-   "sweep_score": 3,
-   "published": "2026-12-17T18:16:39+00:00"
-  },
-  {
    "id": "S-575FF6",
    "title": "Trucking turns the corner in 2026",
    "url": "https://www.ttnews.com/articles/trucking-year-review-2026",
@@ -1174,6 +1169,18 @@
    "also_covered_by": [],
    "sweep_score": 2,
    "published": "2026-12-14T15:45:30+00:00"
+  },
+  {
+   "id": "S-506286",
+   "title": "All Nippon Airways bringing freighter operations under one roof",
+   "url": "https://www.freightwaves.com/news/all-nippon-airways-bringing-freighter-operations-under-one-roof",
+   "source": "FreightWaves",
+   "source_class": "trade_press",
+   "summary": "Nippon Cargo Airlines is shifting two of its Boeing 747 freighters from an operating contractor in Europe to Atlas Air as it takes more responsibility running freighter operations for parent company All Nippon Airways. The post All Nippon Airways bringing freighter operations under one roof appeared first on FreightWaves .",
+   "pains": [],
+   "also_covered_by": [],
+   "sweep_score": 2,
+   "published": "2026-12-17T18:16:39+00:00"
   },
   {
    "id": "S-35789C",
