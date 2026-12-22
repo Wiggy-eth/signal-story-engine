@@ -36,8 +36,9 @@ SHORTLIST = 15
 PICK = """Below are this week's fleet news stories. Pick the ONE that matters most to the \
 fleet manager described in your notes: someone who runs safety or maintenance for 40 to 400 vehicles.
 
-Prefer a story that touches one of the four pains and changes something in the yard. Skip \
-company earnings, mergers, freight rates, politics and anything about one named carrier.
+Prefer a story where something changed for the yard: a rule, a deadline, a recall, a cost, a \
+finding. It should touch one of the four pains. Skip product launches, vendor announcements, \
+company earnings, mergers, freight rates, politics and anything about one named company.
 
 {stories}
 
@@ -87,9 +88,11 @@ def memory_notes() -> str:
 
 
 def shortlist(signals: list[dict], n: int = SHORTLIST) -> list[dict]:
-    """Best-scoring stories, minus competitors': those are news about the
-    market, never something to write from."""
-    return [s for s in signals if s["source_class"] != "competitor"][:n]
+    """Best-scoring stories, minus the ones from competitors or about them:
+    those are news about the market, never something to write from."""
+    def about_competitor(s):
+        return any(f["kind"] == "competitor" for f in claim_check.scan(s["title"]))
+    return [s for s in signals if s["source_class"] != "competitor" and not about_competitor(s)][:n]
 
 
 def format_stories(stories: list[dict]) -> str:

@@ -56,6 +56,11 @@ class TestDraft(unittest.TestCase):
         draft.run(ask, DATA, "notes")
         self.assertEqual(ask.calls[0][1]["properties"]["pick"]["enum"], ["S-2", "S-3"])
 
+    def test_a_trade_story_about_a_competitor_is_not_offered_either(self):
+        """The first real draft picked a rival's product launch from the trade press."""
+        launch = signal(1, title="Lytx launches AI suite for custom video detections")
+        self.assertEqual([s["id"] for s in draft.shortlist([launch, signal(2)])], [signal(2)["id"]])
+
     def test_every_draft_says_nobody_approved_it(self):
         r = draft.run(scripted(CHOICE, "Fine."), DATA, "notes")
         self.assertIn("Not approved. Nobody has read this yet.", draft.render(r, "m"))

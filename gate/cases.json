@@ -9,6 +9,7 @@
   {"text": "1 in 6 loads was turned away.", "expect": ["ratio"]},
   {"text": "Most of the footage turns out to show your driver was in the right.", "expect": ["vague-most"]},
   {"text": "Most fleets never look at them.", "expect": ["vague-most"]},
+  {"text": "Most systems wait until an incident happens before showing a clip.", "expect": ["vague-most"]},
   {"text": "Most reviewed footage shows the driver was not at fault.", "expect": ["vague-most"]},
   {"text": "The majority of drivers agree.", "expect": ["vague-most"]},
   {"text": "Studies show cameras work.", "expect": ["vague-source"]},

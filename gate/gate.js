@@ -35,7 +35,7 @@
   "words": [
     {
       "kind": "vague-most",
-      "pattern": "\\b(?:most|the (?:vast )?majority|nearly all|almost all|nine out of ten)(?: of)?(?: (?:the|your|our|all|these|that))?(?: (?:reviewed|recorded|dash ?cam|camera|commercial|video|truck))?(?: of)? (?:fleets?|drivers?|footage|clips?|videos?|managers?|companies|vendors?|rollouts?|trucks?|accidents?|collisions?|crashes|claims|alerts?|customers?)\\b",
+      "pattern": "\\b(?:most|the (?:vast )?majority|nearly all|almost all|nine out of ten)(?: of)?(?: (?:the|your|our|all|these|that))?(?: (?:reviewed|recorded|dash ?cam|camera|commercial|video|truck))?(?: of)? (?:fleets?|drivers?|footage|clips?|videos?|managers?|companies|vendors?|rollouts?|trucks?|accidents?|collisions?|crashes|claims|alerts?|customers?|systems?|cameras?|carriers?|shops?|programs?|programmes?|people)\\b",
       "why": "\"Most\" is a number with the digits left out. Who counted?"
     },
     {
