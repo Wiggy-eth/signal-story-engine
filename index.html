@@ -110,6 +110,7 @@ h1{font-size:clamp(3.1rem,8.6vw,7rem);line-height:.93;letter-spacing:-.015em;mar
 .versus h4{font-weight:600;font-size:1.05rem}
 .versus blockquote{margin:.5rem 0 0;font:600 1.75rem/1.15 var(--sign)}
 .note{font-size:1.05rem;color:var(--soft)}
+.link{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.2em;font-weight:600;color:var(--ink)}
 
 /* who does what */
 .jobs{background:var(--ink);color:#fff}
@@ -277,7 +278,7 @@ footer p{margin-top:1.4rem;font-size:1.05rem;max-width:60ch}
             <p>So the job moves from the truck to your shop. The light comes on. Somebody has to hear about it, own it and close it.</p>
             <p>At your place, how does a warning light get from the cab to a work order?</p>
           </div>
-          <p class="note">Claude rewrote it from the EPA's pages. It hasn't been published.</p>
+          <p class="note">Claude rewrote it from the EPA's pages. It hasn't been published. <button type="button" class="link" id="save">Save this story for ZenStudio</button> to turn it into a video.</p>
         </div>
       </div>
     </div>
@@ -443,6 +444,30 @@ footer p{margin-top:1.4rem;font-size:1.05rem;max-width:60ch}
     $(t.getAttribute("aria-controls")).append(row);
   });
   show(0);
+
+  // The story as a file ZenStudio can open. Made here, on this page, and sent nowhere.
+  $("save").addEventListener("click", function () {
+    var rule = "https://www.epa.gov/regulations-emissions-vehicles-and-engines/final-rule-amendments-and-nonconformance-penalties-model",
+        fluid = "https://www.epa.gov/regulations-emissions-vehicles-and-engines/diesel-exhaust-fluid";
+    var story = {
+      story: 1,
+      title: "New trucks get a warning light instead of slowing down",
+      why: "The warning only helps if somebody in the shop hears about it, owns it and closes it.",
+      source: { name: "U.S. EPA", url: rule },
+      date: "2026-12-21",
+      facts: [
+        { text: "On December 18, 2026, the EPA ended required slowdowns for exhaust fluid problems on newly manufactured diesel highway vehicles.", source: "U.S. EPA, final rule summary, 2026", url: rule },
+        { text: "New trucks will use a light and a sound instead.", source: "U.S. EPA, final rule summary, 2026", url: rule },
+        { text: "The slowdown could go as low as five miles an hour.", source: "U.S. EPA, exhaust fluid page, 2026", url: fluid }
+      ],
+      post: [].map.call(document.querySelectorAll("#s6 .post p"), function (p) { return p.textContent; }).join("\n\n")
+    };
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(story, null, 2)], { type: "application/json" }));
+    a.download = "warning-light-story.json";
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
 })();
 </script>
 </body>
