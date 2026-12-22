@@ -145,5 +145,6 @@ jobs:
           git commit -m "Draft $(date -u +%Y-%m-%d), not approved
 
           Written by tools/draft.py from this week's sweep. Nobody has read it."
+          git pull --rebase   # drafting takes minutes, so main may have moved
           git push
           cat "$(ls -1 drafts/20*.md | tail -1)" >> "$GITHUB_STEP_SUMMARY"
